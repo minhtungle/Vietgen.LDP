@@ -12,7 +12,7 @@ import Tabs, { type TabItem } from "@/components/ui/Tabs";
 import { COURSES, getCourse, groupUrl, LANG_NAME, type Entry, type LangKey } from "@/data/courses";
 import { FEEDBACK_IMAGES } from "@/data/content";
 import { FAQ_GROUPS } from "@/data/faq";
-import { CONTACT } from "@/data/site";
+import { CONTACT, SHOW_FEE } from "@/data/site";
 import { TEACHERS } from "@/data/teachers";
 
 export const dynamicParams = false;
@@ -138,7 +138,9 @@ export default async function CoursePage({ params }: Props) {
     c.sessions && { icon: "fa-clock-o", label: "Số buổi", value: c.sessions.replace(/\.$/, "") },
     { icon: "fa-user-o", label: "Hình thức", value: c.format },
     { icon: "fa-calendar-o", label: "Lịch học", value: c.schedule },
-    { icon: "fa-money", label: "Học phí", value: c.feeLabel },
+    SHOW_FEE
+      ? { icon: "fa-money", label: "Học phí", value: c.feeLabel }
+      : { icon: "fa-graduation-cap", label: "Học thử", value: "Có, đăng ký để xếp lớp" },
   ].filter(Boolean) as { icon: string; label: string; value: string }[];
 
   return (
@@ -155,7 +157,7 @@ export default async function CoursePage({ params }: Props) {
           <div className="row clearfix">
             <div className="col-lg-8 md-mb-50">
               <div className="intro-info-tabs">
-                <div className="ldp-course-head">
+                <div className="ldp-detail-head">
                   <span className="ldp-chip">{g.langName} · {g.short}</span>
                   <h2>{c.title}</h2>
                   <ul className="ldp-meta">
@@ -170,7 +172,7 @@ export default async function CoursePage({ params }: Props) {
             <div className="video-column col-lg-4">
               <div className="inner-column ldp-sticky">
                 <div className="intro-video media-icon">
-                  <img className="video-img" src={`/images/${g.flag}`} alt={g.name} />
+                  <img className="video-img" src={`/images/dest/${g.photo}`} alt={g.name} />
                   <h4>{c.name}</h4>
                 </div>
                 <div className="course-features-info">
@@ -182,7 +184,7 @@ export default async function CoursePage({ params }: Props) {
                         <span className="value">{f.value}</span>
                       </li>
                     ))}
-                    {c.fee && c.feePromo && (
+                    {SHOW_FEE && c.fee && c.feePromo && (
                       <li className="lectures-feature ldp-promo">
                         <i className="fa fa-gift" />
                         <span className="label">Ưu đãi</span>

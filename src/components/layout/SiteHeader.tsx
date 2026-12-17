@@ -55,6 +55,7 @@ export default function SiteHeader() {
     const classes = [
       hasChildren ? "menu-item-has-children" : "",
       openKeys.includes(key) ? "vg-submenu-open" : "",
+      item.highlight ? "vg-nav-highlight" : "",
     ]
       .filter(Boolean)
       .join(" ");

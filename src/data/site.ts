@@ -9,7 +9,7 @@ export const CONTACT = {
   whatsapp: "https://wa.me/840866538942",
 } as const;
 
-export type NavItem = { label: string; to: string; children?: NavItem[] };
+export type NavItem = { label: string; to: string; children?: NavItem[]; /** Nút nổi bật (cam, nhún nhẹ) trên thanh menu. */ highlight?: boolean };
 
 /**
  * Menu chính. Ở P1 chỉ trỏ tới các trang đang có; các mục Tin tức / Liên hệ /
@@ -17,6 +17,7 @@ export type NavItem = { label: string; to: string; children?: NavItem[] };
  */
 export const NAV_ITEMS: NavItem[] = [
   { label: "Trang chủ", to: "/" },
+  { label: "Test trình độ", to: "/test-trinh-do", highlight: true },
   {
     label: "Giới thiệu",
     to: "/gioi-thieu/ve-chung-toi",
@@ -50,7 +51,6 @@ export const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { label: "Cảm nhận", to: "/cam-nhan-hoc-vien" },
   { label: "Tuyển dụng", to: "/tuyen-dung" },
 ];
 
@@ -58,6 +58,7 @@ export const FOOTER_LINKS = {
   explore: [
     { label: "Về chúng tôi", to: "/gioi-thieu/ve-chung-toi" },
     { label: "Câu hỏi thường gặp", to: "/gioi-thieu/cau-hoi-thuong-gap" },
+    { label: "Test trình độ miễn phí", to: "/test-trinh-do" },
     { label: "Cảm nhận học viên", to: "/cam-nhan-hoc-vien" },
     { label: "Tuyển dụng", to: "/tuyen-dung" },
   ],
@@ -76,3 +77,9 @@ export const FOOTER_LINKS = {
     "Học online toàn quốc",
   ],
 } as const;
+
+/**
+ * Hiện học phí (giá/buổi, ưu đãi tháng) ở thẻ khóa và trang chi tiết hay không.
+ * Đang tắt: dữ liệu giá vẫn nằm trong src/data/programs/*, bật lại bằng `true`.
+ */
+export const SHOW_FEE = false;

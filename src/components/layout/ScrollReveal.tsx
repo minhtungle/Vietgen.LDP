@@ -17,7 +17,7 @@ const TARGETS = [
   ".team-item",
   ".testimonial-item",
   ".blog-item",
-  ".rs-categories .categories-item",
+  ".rs-categories .ldp-cat-panel",
   ".footer-widget",
 ];
 

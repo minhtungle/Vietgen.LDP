@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tin-tuc",
     "/tuyen-dung",
     "/lien-he",
+    "/test-trinh-do",
   ];
   const urls = [
     ...fixed,

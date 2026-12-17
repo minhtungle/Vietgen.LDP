@@ -143,6 +143,117 @@ app.post('/api/register', async (req, res) => {
   res.json({ ok: true, message: 'Cảm ơn bạn! VIETGEN sẽ liên hệ tư vấn trong thời gian sớm nhất.' })
 })
 
+/**
+ * Kết quả bài test trình độ: gửi bản kết quả cho học viên và thông tin lead cho trung tâm.
+ * Mail nội bộ hỏng thì chỉ ghi log, vì học viên đã làm xong bài và cần xem điểm.
+ */
+app.post('/api/test-result', async (req, res) => {
+  const body = req.body && typeof req.body === 'object' ? req.body : {}
+
+  const name = clean(body.name)
+  const email = clean(body.email)
+  const phone = clean(body.phone, 40)
+  const course = clean(body.course)
+  const language = clean(body.language, 40) || 'ngoại ngữ'
+  const score = clean(body.score, 40)
+  const percent = clean(body.percent, 20)
+  const level = clean(body.level, 120)
+  // Nội dung do trình duyệt gửi lên: giữ xuống dòng nhưng bỏ ký tự điều khiển khác.
+  const summary = String(body.summary ?? '')
+    .replace(/[^\P{C}\n]+/gu, '')
+    .slice(0, 5000)
+
+  if (!name || !phone || !isValidEmail(email)) {
+    return res
+      .status(400)
+      .json({ ok: false, message: 'Vui lòng nhập đầy đủ họ tên, email và số điện thoại hợp lệ.' })
+  }
+
+  const studentBody = [
+    `Chào ${name},`,
+    '',
+    `Cảm ơn bạn đã hoàn thành bài test trình độ ${language.toLowerCase()} của VIETGEN.`,
+    'Dưới đây là kết quả của bạn:',
+    '',
+    '========================================',
+    summary,
+    '========================================',
+    '',
+    'Lưu ý: bài test này đánh giá Ngữ pháp, Từ vựng và Đọc hiểu.',
+    'Các kỹ năng Nghe, Nói, Viết sẽ được giáo viên kiểm tra trực tiếp',
+    'khi bạn học thử tại trung tâm.',
+    '',
+    `Tư vấn viên của VIETGEN sẽ liên hệ với bạn qua số ${phone}`,
+    'để trao đổi về lộ trình học phù hợp.',
+    '',
+    'Mọi thắc mắc xin liên hệ:',
+    'Hotline: 0866.538.942',
+    `Email: ${RECIPIENT}`,
+    'Website: https://www.vietgeneducation.edu.vn',
+    '',
+    'Trân trọng,',
+    'VIETGEN Language Education',
+  ].join('\n')
+
+  let studentSent = false
+  try {
+    await sendMail({
+      to: email,
+      subject: `Kết quả test trình độ ${language.toLowerCase()} của bạn - VIETGEN`,
+      text: studentBody,
+      replyTo: { name: 'VIETGEN', address: RECIPIENT },
+    })
+    studentSent = true
+  } catch (err) {
+    console.error('[test-result] Gửi mail học viên thất bại:', err.message)
+  }
+
+  // Nghỉ một nhịp trước phiên SMTP thứ hai: máy chủ hay từ chối khi nhận nhiều kết nối dồn dập.
+  await sleep(2000)
+
+  const adminLines = [
+    'Học viên vừa hoàn thành bài test trình độ trên website.',
+    '',
+    'THÔNG TIN LIÊN HỆ',
+    `Họ và tên: ${name}`,
+    `Email: ${email}`,
+    `Số điện thoại: ${phone}`,
+    `Ngôn ngữ làm test: ${language}`,
+  ]
+  if (course) adminLines.push(`Khóa học hệ thống gợi ý: ${course}`)
+  adminLines.push(
+    '',
+    'KẾT QUẢ BÀI TEST',
+    `Điểm: ${score} (${percent})`,
+    `Trình độ: ${level}`,
+    '',
+    summary,
+    '',
+    `Email kết quả gửi cho học viên: ${studentSent ? 'thành công' : 'THẤT BẠI'}`,
+    `Thời gian: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}`,
+    '',
+    '--',
+    'Gửi tự động từ trang test trình độ trên website VIETGEN.',
+  )
+
+  try {
+    await sendMail({
+      to: RECIPIENT,
+      subject: `Kết quả test ${language.toLowerCase()} - ${name} (${score})`,
+      text: adminLines.join('\n'),
+      replyTo: { name, address: email },
+    })
+  } catch (err) {
+    console.error('[test-result] Gửi mail nội bộ thất bại:', err.message)
+  }
+
+  if (studentSent) {
+    res.json({ ok: true, message: 'Đã gửi kết quả vào email của bạn.' })
+  } else {
+    res.status(500).json({ ok: false, message: 'Không gửi được email kết quả.' })
+  }
+})
+
 // Phục vụ bản build tĩnh của Next.js (thư mục out/). URL sạch: /gioi-thieu/ve-chung-toi -> ve-chung-toi.html
 const outDir = path.join(rootDir, 'out')
 // Thư mục trùng tên trang (vd. out/gioi-thieu/ve-chung-toi/) chỉ chứa dữ liệu RSC, nên tự ánh xạ sang file .html

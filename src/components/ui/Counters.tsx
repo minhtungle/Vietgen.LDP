@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type CounterStat = { value: number; label: string };
+export type CounterStat = { value: number; label: string; suffix?: string; icon?: string };
 
-function CountTo({ to }: { to: number }) {
-  const ref = useRef<HTMLHeadingElement>(null);
+function CountTo({ to, suffix, as: Tag = "h2" }: { to: number; suffix?: string; as?: "h2" | "div" }) {
+  const ref = useRef<HTMLHeadingElement & HTMLDivElement>(null);
   const [v, setV] = useState(to); // hiện số cuối ngay từ đầu để không nhảy bố cục / không phụ thuộc JS
 
   useEffect(() => {
@@ -39,9 +39,10 @@ function CountTo({ to }: { to: number }) {
   }, [to]);
 
   return (
-    <h2 ref={ref} className="rs-count">
+    <Tag ref={ref} className="rs-count">
       {v.toLocaleString("vi-VN")}
-    </h2>
+      {suffix && <span className="ldp-stat-plus">{suffix}</span>}
+    </Tag>
   );
 }
 
@@ -58,12 +59,35 @@ export default function Counters({ stats, cols = "col-md-3 col-6", bgImages }: {
               </div>
             )}
             <div className="counter-text">
-              <CountTo to={s.value} />
+              <CountTo to={s.value} suffix={s.suffix} />
               <h4 className="title mb-0">{s.label}</h4>
             </div>
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Dải số liệu nổi ngay dưới banner trang chủ. */
+export function StatsBand({ stats }: { stats: CounterStat[] }) {
+  return (
+    <div className="ldp-stats">
+      <div className="container">
+        <div className="ldp-stats-card">
+          {stats.map((s) => (
+            <div className="ldp-stat" key={s.label}>
+              <span className="ldp-stat-ico">
+                <i className={`fa ${s.icon ?? "fa-star"}`} aria-hidden="true" />
+              </span>
+              <div className="ldp-stat-body">
+                <CountTo to={s.value} suffix={s.suffix} as="div" />
+                <div className="ldp-stat-label">{s.label}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
