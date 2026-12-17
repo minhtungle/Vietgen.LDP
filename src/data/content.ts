@@ -1,10 +1,18 @@
 /** Nội dung dùng chung nhiều trang (số liệu, đối tác, cảm nhận). Lấy từ các trang cũ của site. */
 
 export const STATS = [
-  { value: 16250, label: "Đăng ký học thử" },
-  { value: 6730, label: "Học viên tiếng Anh" },
-  { value: 9140, label: "Học viên tiếng Đức" },
-  { value: 16, label: "Đơn vị hợp tác" },
+  { value: 12000, label: "Học viên đã theo học", suffix: "+" },
+  { value: 7200, label: "Học viên tiếng Anh", suffix: "+" },
+  { value: 4800, label: "Học viên tiếng Đức", suffix: "+" },
+  { value: 16, label: "Đơn vị hợp tác", suffix: "" },
+];
+
+/** Dải số liệu nổi dưới banner trang chủ. */
+export const HOME_STATS = [
+  { value: 10, suffix: "+", label: "Năm kinh nghiệm", icon: "fa-trophy" },
+  { value: 7200, suffix: "+", label: "Học viên tiếng Anh", icon: "fa-graduation-cap" },
+  { value: 4800, suffix: "+", label: "Học viên tiếng Đức", icon: "fa-users" },
+  { value: 16, suffix: "", label: "Đơn vị hợp tác", icon: "fa-handshake-o" },
 ];
 
 export const PARTNER_LOGOS = [1, 2, 3, 4, 5, 6].map((i) => ({ src: `/images/clients/client${i}.png`, alt: `Đối tác ${i}` }));

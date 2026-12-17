@@ -8,7 +8,7 @@ import { CONTACT } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Câu hỏi thường gặp",
-  description: "Giải đáp các thắc mắc thường gặp khi đăng ký học tại VIETGEN: chương trình, học phí, lịch học, tuyển dụng.",
+  description: "Giải đáp các thắc mắc thường gặp khi đăng ký học tại VIETGEN: chương trình, thanh toán, lịch học, tuyển dụng.",
   alternates: { canonical: "/gioi-thieu/cau-hoi-thuong-gap" },
 };
 

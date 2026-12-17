@@ -1,0 +1,8 @@
+Ảnh minh họa chương trình học — tải từ Unsplash, dùng theo Unsplash License (miễn phí, không bắt buộc ghi nguồn):
+london.jpg     Tom Athawes        https://unsplash.com/photos/Wb6smx3Z9uI
+toronto.jpg    mwangi gatheca     https://unsplash.com/photos/qlKaN7eqay8
+ottawa.jpg     Jason Hafso        https://unsplash.com/photos/C2keINMOhIE
+berlin.jpg     Maximilian Brol    https://unsplash.com/photos/A9dp22dRULI
+munich.jpg     Vinicius           https://unsplash.com/photos/5RDljV1fXJE
+reichstag.jpg  Aron Marinelli     https://unsplash.com/photos/Zy1W0uJwfTs
+study.jpg      Kelly Sikkema      https://unsplash.com/photos/-OP6XsPyrmM

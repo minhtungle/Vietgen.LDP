@@ -80,7 +80,7 @@ export default function OfferCountdown() {
     <div className="vg-offer-bar" role="region" aria-label="Ưu đãi có hạn">
       <div className="vg-offer-inner">
         <div className="vg-offer-text">
-          <span className="vg-offer-headline">Nhận ưu đãi học phí ngay hôm nay</span>
+          <span className="vg-offer-headline">Nhận ưu đãi khai giảng ngay hôm nay</span>
         </div>
         <div className="vg-offer-clock" aria-label={`Còn ${hours} giờ ${minutes} phút`}>
           <span className="vg-offer-unit">

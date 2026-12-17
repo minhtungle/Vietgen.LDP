@@ -5,13 +5,13 @@ import CourseCard from "@/components/blocks/CourseCard";
 import Newsletter from "@/components/blocks/Newsletter";
 import { HeadRow, SecTitle, SecTitle2 } from "@/components/blocks/Section";
 import TeamCard from "@/components/blocks/TeamCard";
-import Counters from "@/components/ui/Counters";
+import { StatsBand } from "@/components/ui/Counters";
 import ConsultTrigger from "@/components/ui/ConsultTrigger";
 import SwiperRow from "@/components/ui/SwiperRow";
 import TypingWord from "@/components/ui/TypingWord";
 import { BLOG_POSTS_SORTED } from "@/data/blog";
 import { COURSES, GROUPS, groupUrl } from "@/data/courses";
-import { PARTNER_LOGOS, PARTNER_QUOTES, STATS } from "@/data/content";
+import { HOME_STATS, PARTNER_LOGOS, PARTNER_QUOTES } from "@/data/content";
 import { CONTACT } from "@/data/site";
 import { TEACHERS } from "@/data/teachers";
 
@@ -31,7 +31,17 @@ const featured = [
   COURSES.find((c) => c.slug === "lid")!,
 ];
 
-const CAT_ICONS = ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png", "1.png"];
+const LANGS = [
+  { lang: "tieng-anh", name: "Tiếng Anh", flag: "co_nuoc_anh.jpg", tone: "uk" },
+  { lang: "tieng-duc", name: "Tiếng Đức", flag: "co_nuoc_duc.jpg", tone: "de" },
+];
+const CAT_ICON: Record<string, string> = {
+  "giao-tiep": "fa-comments-o",
+  ielts: "fa-graduation-cap",
+  celpip: "fa-file-text-o",
+  "chung-chi": "fa-certificate",
+  "quoc-tich": "fa-id-card-o",
+};
 
 const FORMATS = [
   { img: "zoom.jpg", overlay: "vg-overlay-orange", big: ["1 KÈM 1", "ONLINE"], small: "Zoom / Meet", title: "Học trực tuyến 1 kèm 1", desc: "Một giáo viên – một học viên, trao đổi trực tiếp, sửa lỗi ngay trong buổi học." },
@@ -58,7 +68,7 @@ export default function HomePage() {
         <div className="container">
           <div className="banner-content text-center">
             <h1 className="banner-title capitalize vg-type-title">
-              Hơn 4 năm đào tạo <br />
+              10 năm đồng hành cùng người Việt chinh phục <br />
               <TypingWord words={["Tiếng Anh", "Tiếng Đức", "CELPIP", "Ôn thi quốc tịch"]} />
             </h1>
             <div className="desc mb-35">
@@ -68,24 +78,26 @@ export default function HomePage() {
             </div>
             <div className="banner-btn">
               <ConsultTrigger className="readon banner-style">Đăng Ký Tư Vấn</ConsultTrigger>{" "}
-              <Link className="readon banner-style vg-btn-outline" href="/chuong-trinh-hoc">
-                Xem Chương Trình
+              <Link className="readon banner-style vg-btn-outline" href="/test-trinh-do">
+                Test Trình Độ
               </Link>
             </div>
           </div>
         </div>
       </div>
 
+      <StatsBand stats={HOME_STATS} />
+
       <div id="rs-about" className="vg-intro-schedule pt-80 pb-80 md-pt-55 md-pb-55">
         <div className="container">
           <div className="row">
-            <div className="col-lg-7 md-mb-40">
+            <div className="col-lg-6 md-mb-40">
               <div className="about-part">
                 <div className="sec-title mb-30">
                   <div className="sub-title primary">Về VIETGEN</div>
                   <h2 className="title">Đồng hành cùng người Việt chinh phục ngoại ngữ</h2>
                   <div className="desc">
-                    VIETGEN đào tạo tiếng Anh và tiếng Đức trực tuyến theo mô hình 1 giáo viên – 1 học viên, giúp bạn hoàn thiện toàn diện 4 kỹ năng nghe, nói, đọc, viết và chuẩn bị cho các kỳ thi chứng chỉ, quốc tịch. Với hơn 4 năm kinh nghiệm đào tạo hàng chục ngàn học viên người Việt trên khắp thế giới, chúng tôi luôn lắng nghe và thấu hiểu từng học viên để cải thiện chất lượng mỗi ngày.
+                    VIETGEN đào tạo tiếng Anh và tiếng Đức trực tuyến theo mô hình 1 giáo viên – 1 học viên, giúp bạn hoàn thiện toàn diện 4 kỹ năng nghe, nói, đọc, viết và chuẩn bị cho các kỳ thi chứng chỉ, quốc tịch. Với hơn 10 năm kinh nghiệm đào tạo hàng chục ngàn học viên người Việt trên khắp thế giới, chúng tôi luôn lắng nghe và thấu hiểu từng học viên để cải thiện chất lượng mỗi ngày.
                   </div>
                 </div>
                 <div className="btn-part mt-25">
@@ -124,7 +136,7 @@ export default function HomePage() {
         <div className="container">
           <div className="vg-cert-box">
             <div className="row align-items-center">
-              <div className="col-lg-7 md-mb-40">
+              <div className="col-lg-6 md-mb-40">
                 <h2 className="vg-cert-title">Chứng chỉ &amp; Ôn thi quốc tịch</h2>
                 <h4 className="vg-cert-subtitle">Chọn đúng kỳ thi, học đúng lộ trình</h4>
                 <p className="vg-cert-desc">VIETGEN luyện thi các chứng chỉ ngôn ngữ và ôn thi quốc tịch cho người Việt, bám sát cấu trúc đề thi của từng kỳ thi.</p>
@@ -141,7 +153,7 @@ export default function HomePage() {
                 </ul>
                 <ConsultTrigger className="readon banner-style uppercase">Nhận tư vấn lộ trình</ConsultTrigger>
               </div>
-              <div className="col-lg-5">
+              <div className="col-lg-6">
                 <div className="vg-cert-img">
                   <CertSlider
                     slides={[
@@ -159,20 +171,50 @@ export default function HomePage() {
       <div id="rs-categories" className="rs-categories gray-bg style1 pt-94 pb-70 md-pt-64 md-pb-40">
         <div className="container">
           <HeadRow sub="Chương trình" title="Chọn Nhóm Chương Trình" action={<ConsultTrigger className="readon">Tư vấn miễn phí</ConsultTrigger>} />
-          <div className="row justify-content-center">
-            {GROUPS.map((g, i) => (
-              <div className="col-lg-3 col-md-6 mb-30" key={g.lang + g.slug}>
-                <Link className="categories-item" href={groupUrl(g)}>
-                  <div className="icon-part">
-                    <img src={`/assets/images/categories/icons/${CAT_ICONS[i]}`} alt="" />
+          <div className="row">
+            {LANGS.map((l, li) => {
+              const groups = GROUPS.filter((g) => g.lang === l.lang);
+              const total = groups.reduce((n, g) => n + g.raw.length, 0);
+              return (
+                <div className={"col-lg-6" + (li === 0 ? " md-mb-30" : "")} key={l.lang}>
+                  <div className="ldp-cat-panel">
+                    <div className={`ldp-course-head tone-${l.tone}`}>
+                      <img src={`/images/${l.flag}`} alt="" loading="lazy" />
+                      <span>
+                        <small>{total} khóa học</small>
+                        <b>{l.name}</b>
+                      </span>
+                    </div>
+                    <ul className="ldp-cat-list">
+                      {groups.map((g) => (
+                        <li key={g.slug}>
+                          <Link href={groupUrl(g)} className="ldp-cat-row">
+                            <span className="ico"><i className={`fa ${CAT_ICON[g.slug]}`} /></span>
+                            <span className="txt">
+                              <b>{g.lang === "tieng-anh" && g.slug === "quoc-tich" ? "Quốc tịch Canada/Mỹ" : g.short}</b>
+                              <small>{g.raw.length} khóa</small>
+                            </span>
+                            <i className="fa fa-angle-right go" />
+                          </Link>
+                        </li>
+                      ))}
+                      {groups.length < 4 && (
+                        <li>
+                          <Link href="/chuong-trinh-hoc" className="ldp-cat-row all">
+                            <span className="ico"><i className="fa fa-th-large" /></span>
+                            <span className="txt">
+                              <b>Xem tất cả chương trình</b>
+                              <small>{COURSES.length} khóa học</small>
+                            </span>
+                            <i className="fa fa-angle-right go" />
+                          </Link>
+                        </li>
+                      )}
+                    </ul>
                   </div>
-                  <div className="content-part">
-                    <h4 className="title">{g.name}</h4>
-                    <span className="courses">{g.raw.length} khóa · {g.langName}</span>
-                  </div>
-                </Link>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -228,6 +270,22 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="ldp-test-band">
+        <div className="container">
+          <div className="ldp-test-band-inner">
+            <div className="txt">
+              <span className="tag">Miễn phí · 20 – 25 phút</span>
+              <h3>Chưa biết bắt đầu từ khóa nào?</h3>
+              <p>Làm bài test trình độ để biết ngay mình đang ở mức nào và nhận gợi ý khóa học phù hợp.</p>
+            </div>
+            <div className="btns">
+              <Link className="readon banner-style" href="/test-trinh-do?ngon-ngu=tieng-anh">Test Tiếng Anh</Link>
+              <Link className="readon banner-style vg-btn-outline" href="/test-trinh-do?ngon-ngu=tieng-duc">Test Tiếng Đức</Link>
+            </div>
           </div>
         </div>
       </div>
@@ -319,10 +377,6 @@ export default function HomePage() {
             ))}
           />
         </div>
-      </div>
-
-      <div className="rs-counter ldp-counters pt-80 pb-80">
-        <div className="container"><Counters stats={STATS} /></div>
       </div>
 
       <div className="bg2">

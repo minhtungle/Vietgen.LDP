@@ -19,6 +19,8 @@ export type Group = {
   /** Nhãn ngắn dùng trong menu, bộ lọc. */
   short: string;
   flag: string;
+  /** Ảnh minh họa của nhóm (public/images/dest). */
+  photo: string;
   blurb: string;
   who: string[];
   courseSlugs: string[];
@@ -51,43 +53,43 @@ export const LANG_NAME: Record<LangKey, string> = { "tieng-anh": "Tiếng Anh", 
 
 export const GROUPS: Group[] = [
   {
-    lang: "tieng-anh", langName: "Tiếng Anh", slug: "giao-tiep", name: "Tiếng Anh giao tiếp", short: "Giao tiếp", flag: "co_nuoc_anh.jpg",
+    lang: "tieng-anh", langName: "Tiếng Anh", slug: "giao-tiep", name: "Tiếng Anh giao tiếp", short: "Giao tiếp", flag: "co_nuoc_anh.jpg", photo: "london.jpg",
     raw: anhGiaoTiep, courseSlugs: ["lv1", "lv2", "lv3", "lv4"], courseNames: ["Tiếng Anh LV1", "Tiếng Anh LV2", "Tiếng Anh LV3", "Tiếng Anh LV4"],
     blurb: "Xây nền từ con số 0, mở rộng vốn từ, củng cố ngữ pháp và luyện phản xạ giao tiếp 1 kèm 1 với giáo viên.",
     who: ["Người mới bắt đầu hoặc mất gốc", "Người muốn tự tin giao tiếp trong công việc, đời sống", "Người cần lộ trình riêng, lịch học linh động"],
   },
   {
-    lang: "tieng-anh", langName: "Tiếng Anh", slug: "ielts", name: "IELTS", short: "IELTS", flag: "co_nuoc_anh.jpg",
+    lang: "tieng-anh", langName: "Tiếng Anh", slug: "ielts", name: "IELTS", short: "IELTS", flag: "co_nuoc_anh.jpg", photo: "study.jpg",
     raw: anhIelts, courseSlugs: ["ielts-0-3", "ielts-3-5", "ielts-5-6", "ielts-6-7"], courseNames: ["IELTS 0.0 → 3.0", "IELTS 3.0 → 5.0", "IELTS 5.0 → 6.0", "IELTS 6.0 → 7+"],
     blurb: "Lộ trình IELTS chia theo mốc band điểm, học 1 kèm 1 online.",
     who: ["Người cần chứng chỉ IELTS để du học, định cư, công việc", "Người muốn đi từng bước theo band điểm mục tiêu"],
   },
   {
-    lang: "tieng-anh", langName: "Tiếng Anh", slug: "celpip", name: "CELPIP", short: "CELPIP", flag: "co_nuoc_canada.jpg",
+    lang: "tieng-anh", langName: "Tiếng Anh", slug: "celpip", name: "CELPIP", short: "CELPIP", flag: "co_nuoc_canada.jpg", photo: "toronto.jpg",
     raw: anhCelpip, courseSlugs: ["celpip-0-2", "celpip-2-4", "celpip-4-6", "celpip-6-8", "celpip-8-9"], courseNames: ["CELPIP 0-2", "CELPIP 2-4", "CELPIP 4-6", "CELPIP 6-8", "CELPIP 8-9+"],
     blurb: "Luyện thi CELPIP theo từng mốc điểm, dành cho người Việt định cư, làm việc hoặc xin quốc tịch Canada.",
     who: ["Người Việt tại Canada hoặc dự định sang Canada", "Người cần điểm CELPIP để định cư, quốc tịch, công việc", "Người muốn nâng điểm theo từng kỹ năng"],
   },
   {
-    lang: "tieng-anh", langName: "Tiếng Anh", slug: "quoc-tich", name: "Ôn thi quốc tịch Canada/Mỹ", short: "Quốc tịch", flag: "co_nuoc_canada.jpg",
+    lang: "tieng-anh", langName: "Tiếng Anh", slug: "quoc-tich", name: "Ôn thi quốc tịch Canada/Mỹ", short: "Quốc tịch", flag: "co_nuoc_canada.jpg", photo: "ottawa.jpg",
     raw: anhQuocTich, courseSlugs: ["on-thi-quoc-tich-canada-my"], courseNames: ["Ôn thi quốc tịch Canada/Mỹ"],
     blurb: "Ôn thi quốc tịch bằng tiếng Anh cho người Việt, học 1 kèm 1 online.",
     who: ["Người Việt chuẩn bị thi quốc tịch Canada hoặc Mỹ"],
   },
   {
-    lang: "tieng-duc", langName: "Tiếng Đức", slug: "giao-tiep", name: "Tiếng Đức giao tiếp", short: "Giao tiếp", flag: "co_nuoc_duc.jpg",
+    lang: "tieng-duc", langName: "Tiếng Đức", slug: "giao-tiep", name: "Tiếng Đức giao tiếp", short: "Giao tiếp", flag: "co_nuoc_duc.jpg", photo: "berlin.jpg",
     raw: ducGiaoTiep, courseSlugs: ["a1", "a2", "b1", "nails", "coaching-1-1"], courseNames: ["Tiếng Đức A1 giao tiếp", "Tiếng Đức A2 giao tiếp", "Tiếng Đức B1 giao tiếp", "Tiếng Đức ngành Nails", "Coaching giao tiếp 1-1"],
     blurb: "Từ A1 đến B1, học giao tiếp theo chủ đề thực tế; có khóa chuyên ngành Nails và coaching 1 kèm 1.",
     who: ["Người mới bắt đầu hoặc mất gốc", "Người làm Nails hoặc cần giao tiếp trong công việc", "Người rất bận, cần lịch học linh động"],
   },
   {
-    lang: "tieng-duc", langName: "Tiếng Đức", slug: "chung-chi", name: "Tiếng Đức chứng chỉ", short: "Chứng chỉ", flag: "co_nuoc_duc.jpg",
+    lang: "tieng-duc", langName: "Tiếng Đức", slug: "chung-chi", name: "Tiếng Đức chứng chỉ", short: "Chứng chỉ", flag: "co_nuoc_duc.jpg", photo: "munich.jpg",
     raw: ducChungChi, courseSlugs: ["a1", "a2", "b1", "b2"], courseNames: ["Tiếng Đức A1 chứng chỉ", "Tiếng Đức A2 chứng chỉ", "Tiếng Đức B1 chứng chỉ", "Tiếng Đức B2"],
     blurb: "Luyện thi chứng chỉ tiếng Đức (Goethe, telc, ECL) từ A1 đến B2, bám cấu trúc đề thi.",
     who: ["Người cần chứng chỉ để định cư, du học, làm việc tại Đức", "Người muốn ôn đủ 4 kỹ năng theo đề thi"],
   },
   {
-    lang: "tieng-duc", langName: "Tiếng Đức", slug: "quoc-tich", name: "Tiếng Đức quốc tịch", short: "Quốc tịch", flag: "co_nuoc_duc.jpg",
+    lang: "tieng-duc", langName: "Tiếng Đức", slug: "quoc-tich", name: "Tiếng Đức quốc tịch", short: "Quốc tịch", flag: "co_nuoc_duc.jpg", photo: "reichstag.jpg",
     raw: ducQuocTich, courseSlugs: ["on-thi", "lid"], courseNames: ["Ôn thi quốc tịch Đức", "Luyện thi Leben in Deutschland (LiD)"],
     blurb: "Ôn thi quốc tịch Đức và luyện thi Leben in Deutschland (LiD) cho người Việt.",
     who: ["Người Việt chuẩn bị nhập quốc tịch Đức", "Người cần thi Leben in Deutschland"],
