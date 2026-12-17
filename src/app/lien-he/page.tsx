@@ -17,45 +17,46 @@ export default function ContactPage() {
       <PageHeader title="Liên Hệ" />
       <div className="contact-page-section pt-100 pb-100 md-pt-70 md-pb-70">
         <div className="container">
-          <div className="rs-contact-img mb-90">
-            <div className="row">
-              <div className="col-lg-6 md-mb-30">
-                <div className="img-part"><img src="/images/banner/banner4.png" alt="VIETGEN" loading="lazy" /></div>
-              </div>
-              <div className="col-lg-6 pl-50 md-pl-15">
-                <div className="contact-map3">
-                  <iframe
-                    title="Bản đồ VIETGEN"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    style={{ border: 0, width: "100%", height: 340, borderRadius: 8 }}
-                    src="https://www.google.com/maps?q=58+T%E1%BB%91+H%E1%BB%AFu,+H%C3%A0+%C4%90%C3%B4ng,+H%C3%A0+N%E1%BB%99i&output=embed"
-                  />
-                </div>
-              </div>
-            </div>
+          <div className="ldp-contact-tiles">
+            {[
+              { icon: "fa-phone", label: "Hotline tư vấn", value: CONTACT.phone, href: `tel:${CONTACT.phoneRaw}`, note: "Gọi để được tư vấn ngay" },
+              { icon: "fa-envelope-o", label: "Email tuyển sinh", value: CONTACT.email, href: `mailto:${CONTACT.email}`, note: "Gửi câu hỏi hoặc hồ sơ cần tư vấn" },
+              { icon: "fa-comments-o", label: "Nhắn tin trực tiếp", value: "Zalo · Facebook", href: CONTACT.zalo, note: "Chat với tư vấn viên" },
+            ].map((t) => (
+              <a className="ldp-contact-tile" href={t.href} key={t.label} {...(t.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <span className="ldp-contact-ico"><i className={`fa ${t.icon}`} aria-hidden="true" /></span>
+                <span className="ldp-contact-txt">
+                  <small>{t.label}</small>
+                  <b>{t.value}</b>
+                  <em>{t.note}</em>
+                </span>
+              </a>
+            ))}
           </div>
 
-          <div className="row mb-90 md-mb-50">
-            {BRANCHES.map((b, i) => (
-              <div className={"col-lg-4 col-md-12" + (i < 2 ? " md-mb-30" : "")} key={b.name}>
-                <div className="rs-contact-wrap">
-                  <div className="inner-part text-center"><h2 className="title2">{b.name}</h2></div>
-                  <div className="address-item">
-                    <div className="address-icon"><i className="flaticon-location" /></div>
-                    <div className="address-text"><span className="label">Địa chỉ</span><span className="des">{b.address}</span></div>
-                  </div>
-                  <div className="address-item">
-                    <div className="address-icon"><i className="flaticon-call" /></div>
-                    <div className="address-text"><span className="label">Hotline</span><span className="des"><a href={`tel:${CONTACT.phoneRaw}`}>{CONTACT.phone}</a></span></div>
-                  </div>
-                  <div className="address-item">
-                    <div className="address-icon"><i className="flaticon-email" /></div>
-                    <div className="address-text"><span className="label">Email</span><span className="des"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></span></div>
-                  </div>
-                </div>
+          <div className="row ldp-contact-where">
+            <div className="col-lg-5 md-mb-30">
+              <h3 className="ldp-contact-h">Cơ sở &amp; hình thức học</h3>
+              <ul className="ldp-branch-list">
+                {BRANCHES.map((b, i) => (
+                  <li key={b.name}>
+                    <span className="ldp-branch-ico"><i className={`fa ${i === 2 ? "fa-laptop" : "fa-map-marker"}`} aria-hidden="true" /></span>
+                    <div><b>{b.name}</b><span>{b.address}</span></div>
+                  </li>
+                ))}
+              </ul>
+              <p className="ldp-contact-note">Học viên ở bất kỳ đâu đều có thể học 1 kèm 1 trực tuyến. Đăng ký để được xếp lịch học thử.</p>
+            </div>
+            <div className="col-lg-7">
+              <div className="ldp-contact-map">
+                <iframe
+                  title="Bản đồ VIETGEN"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=58+T%E1%BB%91+H%E1%BB%AFu,+H%C3%A0+%C4%90%C3%B4ng,+H%C3%A0+N%E1%BB%99i&output=embed"
+                />
               </div>
-            ))}
+            </div>
           </div>
 
           <div className="rs-quick-contact">

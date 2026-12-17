@@ -31,27 +31,23 @@ export default function BlogExplorer({ posts, categories }: { posts: BlogPost[];
         onChange={setCat}
         options={[{ key: "all", label: "Tất cả", count: posts.length }, ...categories.map((c) => ({ key: c, label: c }))]}
       />
-      <div className="row">
-        {shown.map((p) => (
-          <div className="col-12 mb-60" key={p.slug}>
-            <div className="blog-item">
-              <div className="blog-img">
-                <Link href={`/tin-tuc/${p.slug}`}><img src={p.image} alt={p.imageAlt} loading="lazy" /></Link>
+      <div className="ldp-news-grid">
+        {shown.map((p, idx) => (
+          <article className={"ldp-news-card" + (idx === 0 && cat === "all" && !q.trim() ? " is-featured" : "")} key={p.slug}>
+            <Link className="ldp-news-img" href={`/tin-tuc/${p.slug}`} tabIndex={-1} aria-hidden="true">
+              <img src={p.image} alt={p.imageAlt} loading="lazy" />
+              <span className="ldp-news-cat">{p.category}</span>
+            </Link>
+            <div className="ldp-news-body">
+              <div className="ldp-news-meta">
+                <span><i className="fa fa-calendar-check-o" /> {formatBlogDate(p.date)}</span>
+                <span><i className="fa fa-user-o" /> {p.author}</span>
               </div>
-              <div className="blog-content">
-                <h3 className="blog-title"><Link href={`/tin-tuc/${p.slug}`}>{p.title}</Link></h3>
-                <div className="blog-meta">
-                  <ul className="btm-cate">
-                    <li><div className="blog-date"><i className="fa fa-calendar-check-o" /> {formatBlogDate(p.date)}</div></li>
-                    <li><div className="author"><i className="fa fa-user-o" /> {p.author}</div></li>
-                    <li><div className="tag-line"><i className="fa fa-book" /><a href="#" onClick={(e) => { e.preventDefault(); setCat(p.category); }}>{p.category}</a></div></li>
-                  </ul>
-                </div>
-                <div className="blog-desc">{p.excerpt}</div>
-                <div className="blog-button"><Link className="blog-btn" href={`/tin-tuc/${p.slug}`}>Đọc tiếp</Link></div>
-              </div>
+              <h3 className="ldp-news-title"><Link href={`/tin-tuc/${p.slug}`}>{p.title}</Link></h3>
+              <p className="ldp-news-desc">{p.excerpt}</p>
+              <Link className="ldp-news-more" href={`/tin-tuc/${p.slug}`}>Đọc tiếp <i className="fa fa-long-arrow-right" /></Link>
             </div>
-          </div>
+          </article>
         ))}
       </div>
       {shown.length === 0 && <div className="ldp-empty">Không có bài viết phù hợp.</div>}
