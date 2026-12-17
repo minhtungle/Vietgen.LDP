@@ -8,7 +8,7 @@ type Variant = "banner" | "page" | "testimonial" | "team";
 function Arrow({ dir, className, onClick }: { dir: "left" | "right"; className?: string; onClick?: () => void }) {
   return (
     <button type="button" className={`carousel-control ${dir} ${className ?? ""}`} aria-label="carousel-control" onClick={onClick}>
-      <i className={`fas fa-chevron-${dir}`} />
+      <i className={`fa fa-chevron-${dir}`} />
     </button>
   );
 }

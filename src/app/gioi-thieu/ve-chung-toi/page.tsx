@@ -276,28 +276,28 @@ export default function VeChungToiPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-facebook-f"></i>
+                          <i className="fa fa-facebook"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-twitter"></i>
+                          <i className="fa fa-twitter"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-google-plus"></i>
+                          <i className="fa fa-google-plus"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-linkedin"></i>
+                          <i className="fa fa-linkedin"></i>
                         </a>
                       </div>
                     </div>
@@ -328,21 +328,21 @@ export default function VeChungToiPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-facebook-f"></i>
+                          <i className="fa fa-facebook"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-twitter"></i>
+                          <i className="fa fa-twitter"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-linkedin"></i>
+                          <i className="fa fa-linkedin"></i>
                         </a>
                       </div>
                     </div>
@@ -373,21 +373,21 @@ export default function VeChungToiPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-twitter"></i>
+                          <i className="fa fa-twitter"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-google-plus"></i>
+                          <i className="fa fa-google-plus"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-linkedin"></i>
+                          <i className="fa fa-linkedin"></i>
                         </a>
                       </div>
                     </div>
@@ -418,28 +418,28 @@ export default function VeChungToiPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-facebook-f"></i>
+                          <i className="fa fa-facebook"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-twitter"></i>
+                          <i className="fa fa-twitter"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-google-plus"></i>
+                          <i className="fa fa-google-plus"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-linkedin"></i>
+                          <i className="fa fa-linkedin"></i>
                         </a>
                       </div>
                     </div>
@@ -470,21 +470,21 @@ export default function VeChungToiPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-twitter"></i>
+                          <i className="fa fa-twitter"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-google-plus"></i>
+                          <i className="fa fa-google-plus"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-linkedin"></i>
+                          <i className="fa fa-linkedin"></i>
                         </a>
                       </div>
                     </div>
@@ -514,28 +514,28 @@ export default function VeChungToiPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-facebook-f"></i>
+                          <i className="fa fa-facebook"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-twitter"></i>
+                          <i className="fa fa-twitter"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-google-plus"></i>
+                          <i className="fa fa-google-plus"></i>
                         </a>{" "}
                         <a
                           href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <i className="fab fa-linkedin"></i>
+                          <i className="fa fa-linkedin"></i>
                         </a>
                       </div>
                     </div>

@@ -48,7 +48,7 @@ export default function HomePage() {
           className="banner-carousel-item"
           style={{ backgroundImage: "url(/images/banner/banner2.png)" }}
         >
-          <div className="slider-content text-left">
+          <div className="slider-content text-start">
             <div className="container h-100">
               <div className="row align-items-center h-100">
                 <div className="col-md-12">
@@ -78,7 +78,7 @@ export default function HomePage() {
           className="banner-carousel-item"
           style={{ backgroundImage: "url(/images/banner/banner3.png)" }}
         >
-          <div className="slider-content text-right">
+          <div className="slider-content text-end">
             <div className="container h-100">
               <div className="row align-items-center h-100">
                 <div className="col-md-12">
@@ -89,7 +89,7 @@ export default function HomePage() {
                     Học thử trải nghiệm
                   </h3>
                   <p
-                    className="slider-description lead text-shadow text-right"
+                    className="slider-description lead text-shadow text-end"
                     data-animation-in="slideInRight"
                   >
                     Hỗ trợ học viên 24/7
@@ -113,7 +113,7 @@ export default function HomePage() {
         <div className="container">
           <div className="action-style-box" style={{ borderRadius: "1rem" }}>
             <div className="row align-items-center">
-              <div className="col-md-8 text-center text-md-left">
+              <div className="col-md-8 text-center text-md-start">
                 <div className="call-to-action-text">
                   <h2 className="action-title fa-fade">
                     <span className="text-danger">
@@ -123,7 +123,7 @@ export default function HomePage() {
                   </h2>
                 </div>
               </div>
-              <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
+              <div className="col-md-4 text-center text-md-end mt-3 mt-md-0">
                 <div className="call-to-action-btn">
                   <a
                     href="https://www.facebook.com/vietgeneducation"
@@ -161,7 +161,7 @@ export default function HomePage() {
                   <div className="ts-service-box">
                     <span className="ts-service-icon">🌱</span>
                     <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-left">Người mới bắt đầu</h3>
+                      <h3 className="service-box-title text-start">Người mới bắt đầu</h3>
                     </div>
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export default function HomePage() {
                   <div className="ts-service-box">
                     <span className="ts-service-icon">📈</span>
                     <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-left">Muốn cải thiện trình độ</h3>
+                      <h3 className="service-box-title text-start">Muốn cải thiện trình độ</h3>
                     </div>
                   </div>
                 </div>
@@ -179,7 +179,7 @@ export default function HomePage() {
                   <div className="ts-service-box">
                     <span className="ts-service-icon">🏃</span>
                     <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-left">Không có nhiều thời gian</h3>
+                      <h3 className="service-box-title text-start">Không có nhiều thời gian</h3>
                     </div>
                   </div>
                 </div>
@@ -187,7 +187,7 @@ export default function HomePage() {
                   <div className="ts-service-box">
                     <span className="ts-service-icon">📚</span>
                     <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-left">Cần lộ trình riêng, sát nhất</h3>
+                      <h3 className="service-box-title text-start">Cần lộ trình riêng, sát nhất</h3>
                     </div>
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export default function HomePage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="index_collapseOne"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         <span>📛</span> Bảo mật thông tin tuyệt đối
@@ -233,7 +233,7 @@ export default function HomePage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="index_collapseThree"
-                        className="btn btn-block text-left collapsed"
+                        className="btn w-100 text-start collapsed"
                         type="button"
                       >
                         <span>️🥇</span> Phương pháp đào tạo độc quyền
@@ -264,7 +264,7 @@ export default function HomePage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="index_collapseTwo"
-                        className="btn btn-block text-left collapsed"
+                        className="btn w-100 text-start collapsed"
                         type="button"
                       >
                         <span>💯</span> Lộ trình thiết kế riêng
@@ -299,7 +299,7 @@ export default function HomePage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="index_collapseFour"
-                        className="btn btn-block text-left collapsed"
+                        className="btn w-100 text-start collapsed"
                         type="button"
                       >
                         <span>⏰</span> Linh hoạt thời gian
@@ -320,7 +320,7 @@ export default function HomePage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="index_collapse_5"
-                        className="btn btn-block text-left collapsed"
+                        className="btn w-100 text-start collapsed"
                         type="button"
                       >
                         <span>🎓</span> Đội ngũ giảng viên chuyên nghiệp
@@ -361,7 +361,7 @@ export default function HomePage() {
         <div className="container">
           <div className="action-style-box" style={{ borderRadius: "1rem" }}>
             <div className="row align-items-center">
-              <div className="col-md-8 text-center text-md-right">
+              <div className="col-md-8 text-center text-md-end">
                 <div className="call-to-action-text">
                   <h3 className="action-title">
                     <span className="text-danger">
@@ -373,7 +373,7 @@ export default function HomePage() {
                   </h3>
                 </div>
               </div>
-              <div className="col-md-4 text-center text-md-left mt-3 mt-md-0">
+              <div className="col-md-4 text-center text-md-start mt-3 mt-md-0">
                 <a
                   href="https://www.facebook.com/vietgeneducation"
                   target="_blank"

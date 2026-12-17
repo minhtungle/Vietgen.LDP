@@ -23,7 +23,7 @@ export default function IeltsPage() {
                       <h2 className="mb-0">
                         <CollapseToggle
                           target="ielts_collapse_lv1"
-                          className="btn btn-block text-left collapsed"
+                          className="btn w-100 text-start collapsed"
                           type="button"
                         >
                           📣 Lộ trình 0.0 ➡️ 3.0
@@ -69,7 +69,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_lv1_noidung_1"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nghe
@@ -106,7 +106,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_2"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nói
@@ -142,7 +142,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_3"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng đọc
@@ -178,7 +178,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_4"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng viết
@@ -206,12 +206,12 @@ export default function IeltsPage() {
                         <div className="gap-40"></div>
                         <div className="call-to-action classic">
                           <div className="row align-items-center">
-                            <div className="col-md-8 text-center text-md-left">
+                            <div className="col-md-8 text-center text-md-start">
                               <div className="call-to-action-text">
                                 <h3 className="action-title">Lộ trình này có phù hợp với bạn ?</h3>
                               </div>
                             </div>
-                            <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
+                            <div className="col-md-4 text-center text-md-end mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
                                   href="https://www.facebook.com/vietgeneducation"
@@ -233,7 +233,7 @@ export default function IeltsPage() {
                       <h2 className="mb-0">
                         <CollapseToggle
                           target="ielts_collapse_lv2"
-                          className="btn btn-block text-left collapsed"
+                          className="btn w-100 text-start collapsed"
                           type="button"
                         >
                           📣 LỘ TRÌNH 3.0 ➡️ 5.0
@@ -278,7 +278,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_lv2_noidung_1"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nghe
@@ -316,7 +316,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_2__2"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nói
@@ -352,7 +352,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_3__2"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng đọc
@@ -388,7 +388,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_4__2"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng viết
@@ -422,12 +422,12 @@ export default function IeltsPage() {
                         <div className="gap-40"></div>
                         <div className="call-to-action classic">
                           <div className="row align-items-center">
-                            <div className="col-md-8 text-center text-md-left">
+                            <div className="col-md-8 text-center text-md-start">
                               <div className="call-to-action-text">
                                 <h3 className="action-title">Lộ trình này có phù hợp với bạn ?</h3>
                               </div>
                             </div>
-                            <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
+                            <div className="col-md-4 text-center text-md-end mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
                                   href="https://www.facebook.com/vietgeneducation"
@@ -449,7 +449,7 @@ export default function IeltsPage() {
                       <h2 className="mb-0">
                         <CollapseToggle
                           target="ielts_collapse_lv3"
-                          className="btn btn-block text-left collapsed"
+                          className="btn w-100 text-start collapsed"
                           type="button"
                         >
                           📣 LỘ TRÌNH 5.0 ➡️ 6.0
@@ -488,7 +488,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_lv3_noidung_1"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nghe
@@ -523,7 +523,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_2__3"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nói
@@ -556,7 +556,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_3__3"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng đọc
@@ -592,7 +592,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_4__3"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng viết
@@ -626,12 +626,12 @@ export default function IeltsPage() {
                         <div className="gap-40"></div>
                         <div className="call-to-action classic">
                           <div className="row align-items-center">
-                            <div className="col-md-8 text-center text-md-left">
+                            <div className="col-md-8 text-center text-md-start">
                               <div className="call-to-action-text">
                                 <h3 className="action-title">Lộ trình này có phù hợp với bạn ?</h3>
                               </div>
                             </div>
-                            <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
+                            <div className="col-md-4 text-center text-md-end mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
                                   href="https://www.facebook.com/vietgeneducation"
@@ -653,7 +653,7 @@ export default function IeltsPage() {
                       <h2 className="mb-0">
                         <CollapseToggle
                           target="ielts_collapse_lv4"
-                          className="btn btn-block text-left collapsed"
+                          className="btn w-100 text-start collapsed"
                           type="button"
                         >
                           📣 LỘ TRÌNH 6.0 ➡️ 7 +
@@ -692,7 +692,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_lv4_noidung_1"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nghe
@@ -730,7 +730,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_2__4"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng nói
@@ -770,7 +770,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_3__4"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng đọc
@@ -809,7 +809,7 @@ export default function IeltsPage() {
                                   <h2 className="mb-0">
                                     <CollapseToggle
                                       target="ielts_collapse_noidung_4__4"
-                                      className="btn btn-block text-left"
+                                      className="btn w-100 text-start"
                                       type="button"
                                     >
                                       📌 Kỹ năng viết
@@ -847,12 +847,12 @@ export default function IeltsPage() {
                         <div className="gap-40"></div>
                         <div className="call-to-action classic">
                           <div className="row align-items-center">
-                            <div className="col-md-8 text-center text-md-left">
+                            <div className="col-md-8 text-center text-md-start">
                               <div className="call-to-action-text">
                                 <h3 className="action-title">Lộ trình này có phù hợp với bạn ?</h3>
                               </div>
                             </div>
-                            <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
+                            <div className="col-md-4 text-center text-md-end mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
                                   href="https://www.facebook.com/vietgeneducation"

@@ -76,7 +76,7 @@ function CourseResults({ course, id }: { course: Course; id: string }) {
             <div className="card" key={rid}>
               <div className="card-header p-0 bg-transparent" id={`heading_${rid}`}>
                 <h2 className="mb-0">
-                  <CollapseToggle target={rid} className="btn btn-block text-left" type="button">
+                  <CollapseToggle target={rid} className="btn w-100 text-start" type="button">
                     📌 {result.title}
                   </CollapseToggle>
                 </h2>
@@ -107,12 +107,12 @@ function ConsultCta() {
   return (
     <div className="call-to-action classic">
       <div className="row align-items-center">
-        <div className="col-md-8 text-center text-md-left">
+        <div className="col-md-8 text-center text-md-start">
           <div className="call-to-action-text">
             <h3 className="action-title">Lộ trình này có phù hợp với bạn ?</h3>
           </div>
         </div>
-        <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
+        <div className="col-md-4 text-center text-md-end mt-3 mt-md-0">
           <div className="call-to-action-btn">
             <a
               href={FACEBOOK_URL}
@@ -147,7 +147,7 @@ export default function ProgramAccordion({ slug, courses }: { slug: string; cour
           <div className="card" key={id}>
             <div className="card-header p-0 bg-transparent" id={`heading_${id}`}>
               <h2 className="mb-0">
-                <CollapseToggle target={id} className="btn btn-block text-left" type="button">
+                <CollapseToggle target={id} className="btn w-100 text-start" type="button">
                   📣 {course.title}
                 </CollapseToggle>
               </h2>

@@ -145,7 +145,7 @@ export default function ConsultModal({ open, onClose }: { open: boolean; onClose
 
   return (
     <div
-      className="vg-popup-overlay"
+      className="vg-popup-overlay vg-popup-active"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -155,10 +155,10 @@ export default function ConsultModal({ open, onClose }: { open: boolean; onClose
           &times;
         </button>
 
-        <div className="row no-gutters">
+        <div className="row g-0">
           <div className="col-lg-6 vg-popup-left">
             <div className="vg-popup-badge">
-              <i className="fas fa-gift" /> ƯU ĐÃI KHAI GIẢNG
+              <i className="fa fa-gift" /> ƯU ĐÃI KHAI GIẢNG
             </div>
             <h3 className="vg-popup-title">
               HỌC 1 KÈM 1
@@ -168,10 +168,10 @@ export default function ConsultModal({ open, onClose }: { open: boolean; onClose
             <div className="vg-popup-subtitle">TIẾNG ANH &amp; TIẾNG ĐỨC TRỰC TUYẾN</div>
             <ul className="vg-popup-tags">
               <li>
-                <i className="fas fa-graduation-cap" /> Giao tiếp, luyện thi chứng chỉ
+                <i className="fa fa-graduation-cap" /> Giao tiếp, luyện thi chứng chỉ
               </li>
               <li>
-                <i className="fas fa-passport" /> Ôn thi quốc tịch, định cư
+                <i className="fa fa-id-card-o" /> Ôn thi quốc tịch, định cư
               </li>
             </ul>
             <div className="vg-popup-img">
@@ -264,7 +264,7 @@ export default function ConsultModal({ open, onClose }: { open: boolean; onClose
             )}
 
             <div className="vg-popup-note">
-              <i className="fas fa-shield-alt" /> Thông tin của bạn được bảo mật tuyệt đối
+              <i className="fa fa-shield" /> Thông tin của bạn được bảo mật tuyệt đối
             </div>
           </div>
         </div>

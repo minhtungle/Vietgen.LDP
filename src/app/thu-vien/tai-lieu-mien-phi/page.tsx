@@ -21,18 +21,18 @@ export default function TaiLieuMienPhiPage() {
                   <div className="entry-header">
                     <div className="post-meta">
                       <span className="post-author">
-                        <i className="far fa-user"></i>
+                        <i className="fa fa-user-o"></i>
                         <a href="#">Admin</a>
                       </span>{" "}
                       <span className="post-cat">
-                        <i className="far fa-folder-open"></i>
+                        <i className="fa fa-folder-open-o"></i>
                         <a href="#">News</a>
                       </span>{" "}
                       <span className="post-meta-date">
-                        <i className="far fa-calendar"></i> June 14, 2016
+                        <i className="fa fa-calendar-o"></i> June 14, 2016
                       </span>{" "}
                       <span className="post-comment">
-                        <i className="far fa-comment"></i> 03
+                        <i className="fa fa-comment-o"></i> 03
                         <a href="#" className="comments-link">
                           Comments
                         </a>
@@ -60,9 +60,9 @@ export default function TaiLieuMienPhiPage() {
               </div>
               <div className="post">
                 <div className="post-media post-video">
-                  <div className="embed-responsive embed-responsive-16by9">
+                  <div className="ratio ratio-16x9">
                     <iframe
-                      className="embed-responsive-item"
+                      
                       src="//player.vimeo.com/video/153089270?title=0&amp;byline=0&amp;portrait=0&amp;color=8aba56"
                       allowFullScreen
                     ></iframe>
@@ -72,18 +72,18 @@ export default function TaiLieuMienPhiPage() {
                   <div className="entry-header">
                     <div className="post-meta">
                       <span className="post-author">
-                        <i className="far fa-user"></i>
+                        <i className="fa fa-user-o"></i>
                         <a href="#">Admin</a>
                       </span>{" "}
                       <span className="post-cat">
-                        <i className="far fa-folder-open"></i>
+                        <i className="fa fa-folder-open-o"></i>
                         <a href="#">News</a>
                       </span>{" "}
                       <span className="post-meta-date">
-                        <i className="far fa-calendar"></i> June 14, 2016
+                        <i className="fa fa-calendar-o"></i> June 14, 2016
                       </span>{" "}
                       <span className="post-comment">
-                        <i className="far fa-comment"></i> 03
+                        <i className="fa fa-comment-o"></i> 03
                         <a href="#" className="comments-link">
                           Comments
                         </a>
@@ -124,18 +124,18 @@ export default function TaiLieuMienPhiPage() {
                   <div className="entry-header">
                     <div className="post-meta">
                       <span className="post-author">
-                        <i className="far fa-user"></i>
+                        <i className="fa fa-user-o"></i>
                         <a href="#">Admin</a>
                       </span>{" "}
                       <span className="post-cat">
-                        <i className="far fa-folder-open"></i>
+                        <i className="fa fa-folder-open-o"></i>
                         <a href="#">News</a>
                       </span>{" "}
                       <span className="post-meta-date">
-                        <i className="far fa-calendar"></i> June 14, 2016
+                        <i className="fa fa-calendar-o"></i> June 14, 2016
                       </span>{" "}
                       <span className="post-comment">
-                        <i className="far fa-comment"></i> 03
+                        <i className="fa fa-comment-o"></i> 03
                         <a href="#" className="comments-link">
                           Comments
                         </a>
@@ -168,7 +168,7 @@ export default function TaiLieuMienPhiPage() {
                 <ul className="pagination">
                   <li className="page-item">
                     <a className="page-link" href="#">
-                      <i className="fas fa-angle-double-left"></i>
+                      <i className="fa fa-angle-double-left"></i>
                     </a>
                   </li>
                   <li className="page-item">
@@ -188,7 +188,7 @@ export default function TaiLieuMienPhiPage() {
                   </li>
                   <li className="page-item">
                     <a className="page-link" href="#">
-                      <i className="fas fa-angle-double-right"></i>
+                      <i className="fa fa-angle-double-right"></i>
                     </a>
                   </li>
                 </ul>
