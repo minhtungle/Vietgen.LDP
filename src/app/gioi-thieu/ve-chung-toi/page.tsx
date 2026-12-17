@@ -272,28 +272,28 @@ export default function VeChungToiPage() {
                       <p className="ts-description">5 🌟</p>
                       <div className="team-social-icons">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-facebook-f"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-twitter"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-google-plus"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -324,21 +324,21 @@ export default function VeChungToiPage() {
                       <p className="ts-description">5 🌟</p>
                       <div className="team-social-icons">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-facebook-f"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-twitter"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -369,21 +369,21 @@ export default function VeChungToiPage() {
                       <p className="ts-description">5 🌟</p>
                       <div className="team-social-icons">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-twitter"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-google-plus"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -414,28 +414,28 @@ export default function VeChungToiPage() {
                       <p className="ts-description">5 🌟</p>
                       <div className="team-social-icons">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-facebook-f"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-twitter"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-google-plus"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -466,21 +466,21 @@ export default function VeChungToiPage() {
                       <p className="ts-description">5 🌟</p>
                       <div className="team-social-icons">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-twitter"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-google-plus"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -510,28 +510,28 @@ export default function VeChungToiPage() {
                       <p className="ts-description">5 🌟</p>
                       <div className="team-social-icons">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-facebook-f"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-twitter"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <i className="fab fa-google-plus"></i>
                         </a>{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >

@@ -214,7 +214,7 @@ export default function IeltsPage() {
                             <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
-                                  href="https://www.facebook.com/vietgenacademy"
+                                  href="https://www.facebook.com/vietgeneducation"
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="btn btn-primary"
@@ -430,7 +430,7 @@ export default function IeltsPage() {
                             <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
-                                  href="https://www.facebook.com/vietgenacademy"
+                                  href="https://www.facebook.com/vietgeneducation"
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="btn btn-primary"
@@ -634,7 +634,7 @@ export default function IeltsPage() {
                             <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
-                                  href="https://www.facebook.com/vietgenacademy"
+                                  href="https://www.facebook.com/vietgeneducation"
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="btn btn-primary"
@@ -855,7 +855,7 @@ export default function IeltsPage() {
                             <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
                               <div className="call-to-action-btn">
                                 <a
-                                  href="https://www.facebook.com/vietgenacademy"
+                                  href="https://www.facebook.com/vietgeneducation"
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="btn btn-primary"

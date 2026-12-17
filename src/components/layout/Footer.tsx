@@ -14,12 +14,23 @@ export default function Footer() {
           <div className="row justify-content-between">
             <div className="col-lg-4 col-md-6 footer-widget footer-about">
               <h3 className="widget-title">Doanh nghiệp</h3>
-              <img loading="lazy" width="200px" className="footer-logo" src="/images/footer-logo.png" alt="Constra" />
+              <img
+                loading="lazy"
+                width="200px"
+                className="footer-logo"
+                src="/images/footer-logo.png"
+                alt="Constra"
+              />
               <div className="footer-social">
                 <ul>
                   {SOCIALS.map((s) => (
                     <li key={s.label}>
-                      <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                      <a
+                        href={FACEBOOK_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={s.label}
+                      >
                         <i className={s.icon}></i>
                       </a>
                     </li>
@@ -37,13 +48,20 @@ export default function Footer() {
               <h3 className="widget-title">Liên hệ</h3>
               <ul className="list-arrow">
                 <li>
-                  <a href="mailto:tuyensinh@vietgenacademy.edu.vn">📧 tuyensinh@vietgenacademy.edu.vn</a>
+                  <a href="mailto:tuyensinh@vietgeneducation.edu.vn">
+                    📧 tuyensinh@vietgeneducation.edu.vn
+                  </a>
                 </li>
                 <li>
-                  <a href="mailto:tuyendung@vietgenacademy.edu.vn">📧 tuyendung@vietgenacademy.edu.vn</a>
+                  <a href="mailto:tuyendung@vietgeneducation.edu.vn">
+                    📧 tuyendung@vietgeneducation.edu.vn
+                  </a>
                 </li>
                 <li>
-                  <a href="/#">🏢 Tầng 24 tòa văn phòng A3 - Chung cư Ecolife - 58 Tố Hữu - Nam Từ Liêm - Hà Nội</a>
+                  <a href="/#">
+                    🏢 Tầng 24 tòa văn phòng A3 - Chung cư Ecolife - 58 Tố Hữu - Nam Từ Liêm - Hà
+                    Nội
+                  </a>
                 </li>
               </ul>
             </div>

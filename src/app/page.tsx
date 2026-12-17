@@ -126,7 +126,7 @@ export default function HomePage() {
               <div className="col-md-4 text-center text-md-right mt-3 mt-md-0">
                 <div className="call-to-action-btn">
                   <a
-                    href="https://www.facebook.com/vietgenacademy"
+                    href="https://www.facebook.com/vietgeneducation"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="slider btn btn-primary border"
@@ -375,7 +375,7 @@ export default function HomePage() {
               </div>
               <div className="col-md-4 text-center text-md-left mt-3 mt-md-0">
                 <a
-                  href="https://www.facebook.com/vietgenacademy"
+                  href="https://www.facebook.com/vietgeneducation"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="slider btn btn-primary border"

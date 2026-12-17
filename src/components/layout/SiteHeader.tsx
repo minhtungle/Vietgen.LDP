@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-type ActiveKey = "trang_chu" | "gioi_thieu" | "chuong_trinh_hoc" | "cam_nhan_hoc_vien" | "tuyen_dung" | null;
+type ActiveKey =
+  "trang_chu" | "gioi_thieu" | "chuong_trinh_hoc" | "cam_nhan_hoc_vien" | "tuyen_dung" | null;
 
 function activeFor(pathname: string): { key: ActiveKey; sub?: string } {
   if (pathname === "/") return { key: "trang_chu" };
@@ -71,7 +72,12 @@ export default function SiteHeader() {
             <div className="row align-items-center">
               <div className="logo col-lg-3 text-center text-lg-left mb-3 mb-md-5 mb-lg-0">
                 <Link className="d-block" href="/">
-                  <img className="logo" loading="lazy" src="/images/header-logo.png" alt="VIETGEN" />
+                  <img
+                    className="logo"
+                    loading="lazy"
+                    src="/images/header-logo.png"
+                    alt="VIETGEN"
+                  />
                 </Link>
               </div>
 
@@ -81,7 +87,9 @@ export default function SiteHeader() {
                     <div className="info-box">
                       <div className="info-box-content">
                         <p className="info-box-title text-sm-left text-center">Tuyển sinh</p>
-                        <p className="info-box-subtitle text-sm-left text-center">tuyensinh@vietgenacademy.edu.vn</p>
+                        <p className="info-box-subtitle text-sm-left text-center">
+                          tuyensinh@vietgeneducation.edu.vn
+                        </p>
                       </div>
                     </div>
                   </li>
@@ -89,7 +97,9 @@ export default function SiteHeader() {
                     <div className="info-box last">
                       <div className="info-box-content">
                         <p className="info-box-title text-sm-left text-center">Tuyển dụng</p>
-                        <p className="info-box-subtitle text-sm-left text-center">tuyendung@vietgenacademy.edu.vn</p>
+                        <p className="info-box-subtitle text-sm-left text-center">
+                          tuyendung@vietgeneducation.edu.vn
+                        </p>
                       </div>
                     </div>
                   </li>
@@ -122,13 +132,19 @@ export default function SiteHeader() {
                   style={isMobile ? { maxHeight: `calc(100vh - ${navHeight}px)` } : undefined}
                 >
                   <ul className="nav navbar-nav mr-auto">
-                    <li className={"nav-item" + (key === "trang_chu" ? " active" : "")} data-site="trangchu">
+                    <li
+                      className={"nav-item" + (key === "trang_chu" ? " active" : "")}
+                      data-site="trangchu"
+                    >
                       <Link href="/" className="nav-link" style={linkStyle}>
                         Trang chủ
                       </Link>
                     </li>
 
-                    <li className={"nav-item dropdown" + (key === "gioi_thieu" ? " active" : "")} data-site="gioi_thieu">
+                    <li
+                      className={"nav-item dropdown" + (key === "gioi_thieu" ? " active" : "")}
+                      data-site="gioi_thieu"
+                    >
                       <a
                         className="nav-link dropdown-toggle"
                         role="button"
@@ -149,14 +165,25 @@ export default function SiteHeader() {
                         <li className={sub === "/gioi-thieu/ve-chung-toi" ? "active" : undefined}>
                           <Link href="/gioi-thieu/ve-chung-toi">Về chúng tôi</Link>
                         </li>
-                        <li className={sub === "/gioi-thieu/cau-hoi-thuong-gap" ? "active" : undefined}>
+                        <li
+                          className={
+                            sub === "/gioi-thieu/cau-hoi-thuong-gap" ? "active" : undefined
+                          }
+                        >
                           <Link href="/gioi-thieu/cau-hoi-thuong-gap">Câu hỏi thường gặp</Link>
                         </li>
                       </ul>
                     </li>
 
-                    <li className={"nav-item" + (key === "chuong_trinh_hoc" ? " active" : "")} data-site="chuong_trinh_hoc">
-                      <Link href="/chuong-trinh-hoc/tieng-anh/giao-tiep" className="nav-link" style={linkStyle}>
+                    <li
+                      className={"nav-item" + (key === "chuong_trinh_hoc" ? " active" : "")}
+                      data-site="chuong_trinh_hoc"
+                    >
+                      <Link
+                        href="/chuong-trinh-hoc/tieng-anh/giao-tiep"
+                        className="nav-link"
+                        style={linkStyle}
+                      >
                         <span className="fa-fade" style={{ fontSize: "larger" }}>
                           🎁
                         </span>{" "}
@@ -164,13 +191,19 @@ export default function SiteHeader() {
                       </Link>
                     </li>
 
-                    <li className={"nav-item" + (key === "cam_nhan_hoc_vien" ? " active" : "")} data-site="cam_nhan_hoc_vien">
+                    <li
+                      className={"nav-item" + (key === "cam_nhan_hoc_vien" ? " active" : "")}
+                      data-site="cam_nhan_hoc_vien"
+                    >
                       <Link href="/cam-nhan-hoc-vien" className="nav-link" style={linkStyle}>
                         Cảm nhận học viên
                       </Link>
                     </li>
 
-                    <li className={"nav-item" + (key === "tuyen_dung" ? " active" : "")} data-site="tuyen_dung">
+                    <li
+                      className={"nav-item" + (key === "tuyen_dung" ? " active" : "")}
+                      data-site="tuyen_dung"
+                    >
                       <Link href="/tuyen-dung" className="nav-link" style={linkStyle}>
                         Tuyển dụng
                       </Link>
