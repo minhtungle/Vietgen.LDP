@@ -11,3 +11,6 @@ npm-debug.log
 # Biến môi trường chứa mật khẩu SMTP
 .env
 server/node_modules
+
+# Bản mô phỏng sinh ra từ mockup/build.mjs
+mockup/site
