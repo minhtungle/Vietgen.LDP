@@ -1,6 +1,7 @@
 # Thiết kế: dựng lại toàn bộ web VIETGEN theo template dự án VSTEP
 
-> Trạng thái: **bản thiết kế để duyệt, chưa viết code.**
+> Trạng thái: **đã triển khai** — P0, P1 (PR #5), P2, P3, P5 xong; **P4 (bài test trình độ) hoãn** theo đề xuất Q5.
+> Đã áp dụng các đề xuất mặc định cho các câu hỏi còn mở (Q1: 25 trang chi tiết; Q2: ảnh cờ nước; Q8: hộp "Vì sao chọn VIETGEN"; Q9: giữ IELTS; Q10: không bật CustomCursor; Q11: "Liên hệ tư vấn" khi chưa có học phí; trang `thu-vien/tai-lieu-mien-phi` đã bỏ và chuyển hướng về `/`).
 > Nguồn template: `~/Documents/GiapTex/GiapTech.VietgenVstepLDP` (gọi tắt là **VSTEP**).
 > Đích: dự án này (Next.js 16), gọi tắt là **LDP**.
 > Nguyên tắc chốt với chủ dự án: *lấy toàn bộ khung giao diện/bố cục/thành phần của VSTEP, chỉ thay nội dung bằng các khóa học hiện tại của LDP.*

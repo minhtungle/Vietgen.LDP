@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { API_URL, CONSULT_ENDPOINT, PROGRAM_OPTIONS } from "@/lib/config";
+import { COURSES, GROUPS } from "@/data/courses";
+import { EMAIL_RE, isPhone, submitRegistration } from "@/lib/register";
 
 type Lang = "anh" | "duc";
 
@@ -17,12 +18,6 @@ const STATS = [
   ["Miễn phí", "Tư vấn lộ trình"],
 ];
 
-/** Máy chủ mail có thể mất cả phút mới gửi xong, nên chờ đủ lâu trước khi báo lỗi. */
-const API_TIMEOUT_MS = 180_000;
-const SEND_ERROR = "Không gửi được thông tin. Vui lòng kiểm tra kết nối và thử lại.";
-
-const PHONE_RE = /^(\+?84|0)\d{8,10}$/;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Values = { hoTen: string; soDienThoai: string; email: string; chuongTrinhHoc: string };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -32,7 +27,7 @@ function validate(v: Values): Errors {
   const errors: Errors = {};
   if (!v.hoTen.trim()) errors.hoTen = "Vui lòng nhập họ và tên";
   if (!v.soDienThoai.trim()) errors.soDienThoai = "Vui lòng nhập số điện thoại";
-  else if (!PHONE_RE.test(v.soDienThoai.replace(/[\s.\-()]/g, ""))) errors.soDienThoai = "Số điện thoại không hợp lệ";
+  else if (!isPhone(v.soDienThoai)) errors.soDienThoai = "Số điện thoại không hợp lệ";
   if (!v.email.trim()) errors.email = "Vui lòng nhập email";
   else if (!EMAIL_RE.test(v.email.trim())) errors.email = "Email không hợp lệ";
   if (!v.chuongTrinhHoc) errors.chuongTrinhHoc = "Vui lòng chọn chương trình quan tâm";
@@ -40,7 +35,9 @@ function validate(v: Values): Errors {
 }
 
 /** Popup "Đăng ký nhận tư vấn": cột trái giới thiệu, cột phải là form. */
-export default function ConsultModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export type ConsultPrefill = { course?: string; phone?: string };
+
+export default function ConsultModal({ open, onClose, prefill }: { open: boolean; onClose: () => void; prefill?: ConsultPrefill }) {
   const [lang, setLang] = useState<Lang>("anh");
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -66,10 +63,18 @@ export default function ConsultModal({ open, onClose }: { open: boolean; onClose
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
+  // Mở từ nút "Đăng ký khóa này" / ô nhập số điện thoại nhanh thì điền sẵn thông tin.
+  useEffect(() => {
+    if (!open || !prefill) return;
+    const course = COURSES.find((c) => c.name === prefill.course);
+    if (course) setLang(course.group.lang === "tieng-duc" ? "duc" : "anh");
+    setValues((v) => ({ ...v, chuongTrinhHoc: course?.name ?? v.chuongTrinhHoc, soDienThoai: prefill.phone ?? v.soDienThoai }));
+  }, [open, prefill]);
+
   if (!open) return null;
 
   const current = LANGS.find((l) => l.key === lang)!;
-  const options = PROGRAM_OPTIONS.filter((p) => p.startsWith(current.prefix));
+  const groups = GROUPS.filter((g) => g.langName === current.prefix);
 
   const set = (key: keyof Values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
@@ -91,53 +96,21 @@ export default function ConsultModal({ open, onClose }: { open: boolean; onClose
 
     setSending(true);
     setFeedback({ text: "Đang gửi thông tin...", error: false });
-    const info = {
-      hoTen: values.hoTen.trim(),
-      soDienThoai: values.soDienThoai.trim(),
+    // Ghi Google Sheet, rồi server gửi mail về trung tâm và mail xác nhận cho khách.
+    const result = await submitRegistration({
+      name: values.hoTen.trim(),
+      phone: values.soDienThoai.trim(),
       email: values.email.trim(),
-      chuongTrinhHoc: values.chuongTrinhHoc,
-    };
-
-    // Ghi thêm vào Google Sheet như trước. Apps Script không trả CORS nên dùng no-cors và không chờ kết quả.
-    fetch(CONSULT_ENDPOINT, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ thoiGian: new Date().toLocaleString("vi-VN"), ...info, noiDung: "" }),
-    }).catch((err) => console.error("Ghi Google Sheet thất bại", err));
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
-    try {
-      // Server gửi email về hộp thư tuyển sinh và email xác nhận cho khách.
-      const res = await fetch(`${API_URL}/api/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: info.hoTen,
-          phone: info.soDienThoai,
-          email: info.email,
-          course: info.chuongTrinhHoc,
-        }),
-        signal: controller.signal,
-      });
-      const data: { message?: string } = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setFeedback({ text: data.message || SEND_ERROR, error: true });
-        return;
-      }
-      setFeedback({ text: data.message || "Cảm ơn bạn! VIETGEN sẽ liên hệ tư vấn trong thời gian sớm nhất.", error: false });
+      course: values.chuongTrinhHoc,
+    });
+    setSending(false);
+    setFeedback({ text: result.message, error: !result.ok });
+    if (result.ok) {
       setValues(EMPTY);
       closeTimer.current = setTimeout(() => {
         setFeedback(null);
         onClose();
       }, 2500);
-    } catch (err) {
-      console.error("Gửi đăng ký tư vấn thất bại", err);
-      setFeedback({ text: SEND_ERROR, error: true });
-    } finally {
-      clearTimeout(timer);
-      setSending(false);
     }
   }
 
@@ -244,10 +217,14 @@ export default function ConsultModal({ open, onClose }: { open: boolean; onClose
               <div className="vg-popup-field">
                 <select className={field("chuongTrinhHoc")} value={values.chuongTrinhHoc} onChange={set("chuongTrinhHoc")}>
                   <option value="">Chương trình bạn quan tâm</option>
-                  {options.map((p) => (
-                    <option key={p} value={p}>
-                      {p}
-                    </option>
+                  {groups.map((g) => (
+                    <optgroup key={g.lang + g.slug} label={g.name}>
+                      {COURSES.filter((c) => c.group === g).map((c) => (
+                        <option key={c.url} value={c.name}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
                 {errors.chuongTrinhHoc && <div className="vg-popup-error">{errors.chuongTrinhHoc}</div>}

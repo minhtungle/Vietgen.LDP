@@ -12,5 +12,3 @@ npm-debug.log
 .env
 server/node_modules
 
-# Bản mô phỏng sinh ra từ mockup/build.mjs
-mockup/site

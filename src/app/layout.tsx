@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 // Thứ tự nạp CSS phải giữ đúng như template VSTEP: quy tắc sau ghi đè quy tắc trước.
-// legacy.scss (theme Constra cũ) chỉ còn phục vụ nội dung các trang chưa dựng lại (P2–P3);
-// nạp ngay sau Bootstrap nhưng TRƯỚC CSS VSTEP để khung mới luôn thắng.
 import "@/styles/vstep/bootstrap.min.css";
-import "@/styles/legacy.scss";
 import "@/styles/vstep/font-awesome.min.css";
 import "@/styles/vstep/animate.css";
 import "@/styles/vstep/linea-fonts.css";
@@ -15,9 +12,8 @@ import "@/styles/vstep/rs-spacing.css";
 import "@/styles/vstep/style.css";
 import "@/styles/vstep/responsive.css";
 import "@/styles/vstep/vietgen-fix.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import "toastify-js/src/toastify.css";
+import "swiper/css";
+import "swiper/css/pagination";
 import "@/styles/vstep/app.css";
 import "@/styles/vstep/ldp.css";
 import "@/styles/consult-popup.scss";
@@ -38,7 +34,7 @@ const IMAGE = "/images/social-logo.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
+  title: { default: TITLE, template: "%s | VIETGEN" },
   description: DESCRIPTION,
   keywords:
     "Học tiếng Anh trực tuyến, Học tiếng Đức trực tuyến, Gia sư tiếng Anh cá nhân, Gia sư tiếng Đức cá nhân, Bài học tiếng Anh một kèm một trực tuyến, Bài học tiếng Đức một kèm một trực tuyến, Giảm giá gia sư",
@@ -81,11 +77,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <div className="body-inner">
+          <a className="ldp-skip" href="#main">Bỏ qua, đến nội dung chính</a>
           <ConsultProvider>
             <ScrollToTop />
             <ScrollReveal />
             <SiteHeader />
-            <div className="main-content">{children}</div>
+            <main id="main" className="main-content">{children}</main>
             <Footer />
             <FloatingContact />
             <OfferCountdown />

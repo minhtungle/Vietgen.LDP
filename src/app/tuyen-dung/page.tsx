@@ -1,230 +1,51 @@
+import type { Metadata } from "next";
+import Newsletter from "@/components/blocks/Newsletter";
 import PageHeader from "@/components/PageHeader";
+import Accordion from "@/components/ui/Accordion";
+import { JOBS, RECRUIT_EMAIL } from "@/data/content";
 
-export default function TuyenDungPage() {
+export const metadata: Metadata = {
+  title: "Tuyển dụng",
+  description: "Các vị trí đang tuyển dụng tại VIETGEN: giáo viên tiếng Anh, giáo viên tiếng Đức, cộng tác viên tư vấn và chăm sóc học viên.",
+  alternates: { canonical: "/tuyen-dung" },
+};
+
+export default function CareersPage() {
   return (
     <>
-      <PageHeader title="Tuyển dụng" />
-      <section id="main-container" className="main-container">
+      <PageHeader title="Tuyển Dụng" />
+      <div className="gray-bg pt-100 pb-100 md-pt-70 md-pb-70">
         <div className="container">
           <div className="row">
-            <div className="col-lg-4 order-1 order-lg-0">
-              <div className="sidebar sidebar-left">
-                <div className="widget recent-posts">
-                  <h3 className="widget-title">Các vị trí tuyển dụng</h3>
-                  <ul className="list-unstyled">
-                    <li className="d-flex align-items-center">
-                      <div className="posts-thumb">
-                        <a
-                          href="https://www.facebook.com/vietgeneducation"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <img loading="lazy" alt="img" src="/images/news/tuyen_dung.png" />
-                        </a>
-                      </div>
-                      <div className="post-info">
-                        <h4 className="entry-title">
-                          <a
-                            href="https://www.facebook.com/vietgeneducation"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Giáo viên tiếng Anh
-                          </a>
-                        </h4>
-                      </div>
-                    </li>
-                    <li className="d-flex align-items-center">
-                      <div className="posts-thumb">
-                        <a
-                          href="https://www.facebook.com/vietgeneducation"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <img loading="lazy" alt="img" src="/images/news/tuyen_dung.png" />
-                        </a>
-                      </div>
-                      <div className="post-info">
-                        <h4 className="entry-title">
-                          <a
-                            href="https://www.facebook.com/vietgeneducation"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Giáo viên tiếng Đức
-                          </a>
-                        </h4>
-                      </div>
-                    </li>
-                    <li className="d-flex align-items-center">
-                      <div className="posts-thumb">
-                        <a
-                          href="https://www.facebook.com/vietgeneducation"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <img loading="lazy" alt="img" src="/images/news/tuyen_dung.png" />
-                        </a>
-                      </div>
-                      <div className="post-info">
-                        <h4 className="entry-title">
-                          <a
-                            href="https://www.facebook.com/vietgeneducation"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            CTV tư vấn và chăm sóc học viên
-                          </a>
-                        </h4>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
+            <div className="col-lg-8 md-mb-40">
+              <div className="sec-title mb-40">
+                <div className="sub-title primary">Cơ hội nghề nghiệp</div>
+                <h2 className="title">Các Vị Trí Đang Tuyển</h2>
               </div>
+              <Accordion
+                items={JOBS.map((j) => ({
+                  title: j.title,
+                  body: (
+                    <>
+                      <p><strong>{j.tags.join(" · ")}</strong></p>
+                      {j.paras.map((t) => <p key={t}>{t}</p>)}
+                      <a className="readon" href={`mailto:${RECRUIT_EMAIL}?subject=${encodeURIComponent("Ứng tuyển " + j.title)}`}>Ứng tuyển ngay</a>
+                    </>
+                  ),
+                }))}
+              />
             </div>
-            <div className="col-lg-8 mb-5 mb-lg-0 order-0 order-lg-1">
-              <div className="post tuyendung-post p-3">
-                <div className="post-media post-image">
-                  <img
-                    loading="lazy"
-                    src="/images/news/tuyen_dung.png"
-                    className="img-fluid"
-                    alt="post-image"
-                  />
-                </div>
-                <div className="post-body">
-                  <div className="entry-header">
-                    <div className="post-meta">
-                      <span className="post-author">🙋 Giáo viên</span>{" "}
-                      <span className="post-cat">🌍 Tiếng Anh</span>{" "}
-                      <span className="post-meta-date">💻 Làm việc online</span>{" "}
-                      <span className="post-comment">👥 20 vị trí</span>
-                    </div>
-                    <h2 className="entry-title">Giáo viên tiếng Anh - online</h2>
-                  </div>
-                  <div className="entry-content">
-                    <p>
-                      VIETGEN đang tìm kiếm các bạn giáo viên đã và đang sinh sống tại mọi quốc gia
-                      trên thế giới.
-                    </p>
-                    <p>Giáo viên fulltime, giáo viên parttime, các trình độ.</p>
-                  </div>
-                  <div className="post-footer">
-                    <a
-                      href="https://www.facebook.com/vietgeneducation"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      📂 Tải xuống thông tin tuyển dụng
-                    </a>{" "}
-                    <a
-                      href="https://www.facebook.com/vietgeneducation"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      📂 Tải xuống mẫu CV
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div className="post tuyendung-post p-3">
-                <div className="post-media post-image">
-                  <img
-                    loading="lazy"
-                    src="/images/news/tuyen_dung.png"
-                    className="img-fluid"
-                    alt="post-image"
-                  />
-                </div>
-                <div className="post-body">
-                  <div className="entry-header">
-                    <div className="post-meta">
-                      <span className="post-author">🙋 Giáo viên</span>{" "}
-                      <span className="post-cat">🌍 Tiếng Đức</span>{" "}
-                      <span className="post-meta-date">💻 Làm việc online</span>{" "}
-                      <span className="post-comment">👥 20 vị trí</span>
-                    </div>
-                    <h2 className="entry-title">Giáo viên tiếng Đức - online</h2>
-                  </div>
-                  <div className="entry-content">
-                    <p>
-                      VIETGEN đang tìm kiếm các bạn giáo viên đã và đang sinh sống tại mọi quốc gia
-                      trên thế giới.
-                    </p>
-                    <p>Giáo viên fulltime, giáo viên parttime, các trình độ.</p>
-                  </div>
-                  <div className="post-footer">
-                    <a
-                      href="https://www.facebook.com/vietgeneducation"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      📂 Tải xuống thông tin tuyển dụng
-                    </a>{" "}
-                    <a
-                      href="https://www.facebook.com/vietgeneducation"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      📂 Tải xuống mẫu CV
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div className="post tuyendung-post p-3">
-                <div className="post-media post-image">
-                  <img
-                    loading="lazy"
-                    src="/images/news/tuyen_dung.png"
-                    className="img-fluid"
-                    alt="post-image"
-                  />
-                </div>
-                <div className="post-body">
-                  <div className="entry-header">
-                    <div className="post-meta">
-                      <span className="post-author">🙋 Cộng tác viên</span>{" "}
-                      <span className="post-cat">🌍 Tư vấn và chăm sóc</span>{" "}
-                      <span className="post-meta-date">💻 Làm việc online &amp; offline</span>{" "}
-                      <span className="post-comment">👥 20 vị trí</span>
-                    </div>
-                    <h2 className="entry-title">CTV tư vấn và chăm sóc học viên</h2>
-                  </div>
-                  <div className="entry-content">
-                    <p>
-                      VIETGEN đang tìm kiếm các bạn CTV đã và đang sinh sống tại mọi quốc gia trên
-                      thế giới.
-                    </p>
-                    <p>CTV fulltime, CTV parttime.</p>
-                  </div>
-                  <div className="post-footer">
-                    <a
-                      href="https://www.facebook.com/vietgeneducation"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      📂 Tải xuống thông tin tuyển dụng
-                    </a>{" "}
-                    <a
-                      href="https://www.facebook.com/vietgeneducation"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      📂 Tải xuống mẫu CV
-                    </a>
-                  </div>
-                </div>
+            <div className="col-lg-4">
+              <div className="ldp-side-card">
+                <img src="/images/news/tuyen_dung.png" alt="Tuyển dụng VIETGEN" style={{ width: "100%", borderRadius: 8, marginBottom: 14 }} loading="lazy" />
+                <h4>Không thấy vị trí phù hợp?</h4>
+                <p>Gửi CV về <a href={`mailto:${RECRUIT_EMAIL}`}>{RECRUIT_EMAIL}</a></p>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      <Newsletter />
     </>
   );
 }

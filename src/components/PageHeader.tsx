@@ -3,7 +3,9 @@ import Link from "next/link";
 export type Crumb = { label: string; to?: string };
 
 /** Dải tiêu đề đầu trang theo template VSTEP (rs-breadcrumbs), có đường dẫn "Trang chủ › …". */
-export default function PageHeader({ title, trail = [] }: { title: string; trail?: Crumb[] }) {
+/** `asHeading={false}`: trang đã có <h1> riêng (vd. bài viết) thì dải này không dùng h1. */
+export default function PageHeader({ title, trail = [], asHeading = true }: { title: string; trail?: Crumb[]; asHeading?: boolean }) {
+  const Tag = asHeading ? "h1" : "div";
   const items: Crumb[] = [{ label: "Trang chủ", to: "/" }, ...trail, { label: title }];
   return (
     <div className="rs-breadcrumbs img1">
@@ -11,7 +13,7 @@ export default function PageHeader({ title, trail = [] }: { title: string; trail
         <img src="/assets/images/breadcrumbs/2.jpg" alt="" />
       </div>
       <div className="breadcrumbs-text white-color">
-        <h1 className="page-title">{title}</h1>
+        <Tag className="page-title">{title}</Tag>
         <ul>
           {items.map((c, i) => (
             <li key={`${c.label}-${i}`}>

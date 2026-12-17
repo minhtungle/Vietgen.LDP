@@ -98,7 +98,7 @@ export default function OfferCountdown() {
             <small>Giây</small>
           </span>
         </div>
-        <button type="button" className="vg-offer-cta" onClick={show}>
+        <button type="button" className="vg-offer-cta" onClick={() => show()}>
           Nhận Ưu Đãi
         </button>
         <button type="button" className="vg-offer-close" onClick={dismiss} aria-label="Đóng thông báo ưu đãi">

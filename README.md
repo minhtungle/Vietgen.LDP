@@ -18,26 +18,38 @@ Yêu cầu Node.js >= 20.9.
 ## Cấu trúc
 
 ```
-public/                 ảnh (images/) và tài liệu tải về (tai_lieu/) – phục vụ nguyên trạng ở gốc site
-src/app/                các trang (mỗi thư mục = một route) + layout.tsx (metadata, header, footer)
-src/components/layout/  TopBar, SiteHeader (menu), Footer, Preloader
-src/components/sections/ các khối của trang chủ (thống kê, chương trình học, cảm nhận…)
-src/components/ui/      thành phần tương tác: Collapse (accordion), Slider, CounterUp, ShuffleGallery, ConsultTrigger
-src/components/ConsultModal.tsx  form "Đăng ký nhận tư vấn" (gửi tới Google Apps Script, xem src/lib/config.ts)
-src/styles/             SCSS của theme (style.scss là điểm vào)
+public/assets/          font, ảnh nền và ảnh minh họa của template VSTEP
+public/images/          ảnh của VIETGEN (giáo viên, đối tác, phản hồi học viên, cờ nước…)
+public/tai_lieu/        tài liệu tải về – phục vụ nguyên trạng ở gốc site
+src/app/                các trang (mỗi thư mục = một route), layout.tsx, sitemap.ts, robots.ts
+src/components/layout/  SiteHeader (menu 3 cấp), Footer, FloatingContact, OfferCountdown, ScrollReveal, ScrollToTop
+src/components/blocks/  khối dùng lại ở nhiều trang: CourseCard, TeamCard, Newsletter, Section
+src/components/sections/ khối có tương tác riêng của từng trang (CourseExplorer, BlogExplorer, FaqExplorer, AboutTabs, ContactForm…)
+src/components/ui/      Tabs, Accordion, SwiperRow, Counters, Gallery, FilterBar, QuickSignup, ConsultTrigger…
+src/components/ConsultModal.tsx  popup "Đăng ký nhận tư vấn" (dùng chung submitRegistration trong src/lib/register.ts)
+src/data/               nội dung: courses.ts + programs/*.ts (25 khóa), blog.ts, teachers.ts, faq.ts, content.ts, site.ts
+src/styles/vstep/       CSS template VSTEP (giữ nguyên thứ tự nạp trong layout.tsx) + ldp.css (phần bổ sung của dự án)
+src/styles/consult-popup.scss  giao diện popup đăng ký
 ```
+
+## Sửa nội dung
+
+- **Khóa học:** sửa `src/data/programs/*.ts` (số buổi, học phí, nội dung, lộ trình). Tên ngắn và slug URL của từng khóa nằm trong `src/data/courses.ts`.
+- **Bài viết:** thêm vào mảng `BLOG_POSTS` trong `src/data/blog.ts`.
+- **Giáo viên, FAQ, đối tác, việc làm:** `src/data/teachers.ts`, `faq.ts`, `content.ts`.
+- **Hotline, email, mạng xã hội, menu, footer:** `src/data/site.ts`.
 
 ## Địa chỉ trang
 
-| URL mới | URL cũ |
+| URL | Nội dung |
 | --- | --- |
-| `/` | `/` |
-| `/gioi-thieu/ve-chung-toi` | `/pages/gioi_thieu/ve_chung_toi.html` |
-| `/gioi-thieu/cau-hoi-thuong-gap` | `/pages/gioi_thieu/cau_hoi_thuong_gap.html` |
-| `/chuong-trinh-hoc/tieng-anh/{giao-tiep,ielts,celpip,quoc-tich}` | `/pages/chuong_trinh_hoc/tieng_anh/*.html` |
-| `/chuong-trinh-hoc/tieng-duc/{giao-tiep,chung-chi,quoc-tich}` | `/pages/chuong_trinh_hoc/tieng_duc/*.html` |
-| `/cam-nhan-hoc-vien` | `/pages/cam_nhan_hoc_vien/cam_nhan_hoc_vien.html` |
-| `/tuyen-dung` | `/pages/tuyen_dung/tuyen_dung.html` |
-| `/thu-vien/tai-lieu-mien-phi` | `/pages/thu_vien/tai_lieu_mien_phi.html` |
+| `/` | Trang chủ |
+| `/gioi-thieu/{ve-chung-toi,doi-ngu-giao-vien,cau-hoi-thuong-gap}` | Giới thiệu |
+| `/chuong-trinh-hoc` | Tất cả 25 khóa, có bộ lọc |
+| `/chuong-trinh-hoc/{tieng-anh,tieng-duc}/{nhom}` | 7 trang nhóm: giao-tiep, ielts, celpip, quoc-tich (Anh); giao-tiep, chung-chi, quoc-tich (Đức) |
+| `/chuong-trinh-hoc/{tieng-anh,tieng-duc}/{nhom}/{khoa}` | 25 trang chi tiết khóa |
+| `/tin-tuc`, `/tin-tuc/{slug}` | Tin tức |
+| `/cam-nhan-hoc-vien`, `/tuyen-dung`, `/lien-he` | Các trang còn lại |
 
-Các URL cũ được chuyển hướng 301 sang URL mới trong `netlify.toml`.
+Các URL của bản HTML tĩnh ban đầu được chuyển hướng 301 sang URL mới trong `netlify.toml`.
+Thiết kế và quyết định xem thư mục `docs/`.
