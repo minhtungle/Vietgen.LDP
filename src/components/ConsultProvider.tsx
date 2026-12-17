@@ -1,7 +1,11 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import ConsultModal from "@/components/ConsultModal";
+
+const AUTO_OPEN_KEY = "vg-consult-auto-opened";
+const AUTO_OPEN_DELAY_MS = 2500;
 
 type Ctx = { show: () => void; hide: () => void };
 const ConsultContext = createContext<Ctx | null>(null);
@@ -17,6 +21,25 @@ export default function ConsultProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const show = useCallback(() => setOpen(true), []);
   const hide = useCallback(() => setOpen(false), []);
+  const pathname = usePathname();
+
+  // Trang chủ tự mở popup sau ít giây, mỗi phiên duyệt web chỉ một lần để không làm phiền.
+  useEffect(() => {
+    if (pathname !== "/") return;
+    try {
+      if (sessionStorage.getItem(AUTO_OPEN_KEY)) return;
+    } catch {
+      return;
+    }
+    const timer = setTimeout(() => {
+      try {
+        sessionStorage.setItem(AUTO_OPEN_KEY, "1");
+      } catch {}
+      setOpen(true);
+    }, AUTO_OPEN_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
   const value = useMemo(() => ({ show, hide }), [show, hide]);
 
   return (

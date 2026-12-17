@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import ConsultTrigger from "@/components/ui/ConsultTrigger";
 
 type ActiveKey =
   "trang_chu" | "gioi_thieu" | "chuong_trinh_hoc" | "cam_nhan_hoc_vien" | "tuyen_dung" | null;
@@ -207,6 +208,11 @@ export default function SiteHeader() {
                       <Link href="/tuyen-dung" className="nav-link" style={linkStyle}>
                         Tuyển dụng
                       </Link>
+                    </li>
+                    <li className="nav-item">
+                      <ConsultTrigger className="nav-link text-danger font-weight-bold" style={{ ...linkStyle, cursor: "pointer" }}>
+                        Đăng ký tư vấn
+                      </ConsultTrigger>
                     </li>
                   </ul>
                 </div>

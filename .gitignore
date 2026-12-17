@@ -7,3 +7,7 @@ next-env.d.ts
 *.tsbuildinfo
 npm-debug.log
 .env*.local
+
+# Biến môi trường chứa mật khẩu SMTP
+.env
+server/node_modules

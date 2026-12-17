@@ -1,164 +1,274 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import { CONSULT_ENDPOINT, PROGRAM_OPTIONS } from "@/lib/config";
-import { alertToast } from "@/lib/toast";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { API_URL, CONSULT_ENDPOINT, PROGRAM_OPTIONS } from "@/lib/config";
 
-const REQUIRED = "Không được để trống";
+type Lang = "anh" | "duc";
 
-type Values = { hoTen: string; email: string; chuongTrinhHoc: string; noiDung: string };
-const EMPTY: Values = { hoTen: "", email: "", chuongTrinhHoc: PROGRAM_OPTIONS[0], noiDung: "" };
+const LANGS: { key: Lang; label: string; prefix: string; image: string }[] = [
+  { key: "anh", label: "Tiếng Anh", prefix: "Tiếng Anh", image: "/images/co_nuoc_anh.jpg" },
+  { key: "duc", label: "Tiếng Đức", prefix: "Tiếng Đức", image: "/images/co_nuoc_duc.jpg" },
+];
 
+const STATS = [
+  ["1 kèm 1", "Giáo viên – học viên"],
+  ["24/7", "Lịch học linh động"],
+  ["100%", "Học trực tuyến"],
+  ["Miễn phí", "Tư vấn lộ trình"],
+];
+
+/** Máy chủ mail có thể mất cả phút mới gửi xong, nên chờ đủ lâu trước khi báo lỗi. */
+const API_TIMEOUT_MS = 180_000;
+const SEND_ERROR = "Không gửi được thông tin. Vui lòng kiểm tra kết nối và thử lại.";
+
+const PHONE_RE = /^(\+?84|0)\d{8,10}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type Values = { hoTen: string; soDienThoai: string; email: string; chuongTrinhHoc: string };
+type Errors = Partial<Record<keyof Values, string>>;
+const EMPTY: Values = { hoTen: "", soDienThoai: "", email: "", chuongTrinhHoc: "" };
+
+function validate(v: Values): Errors {
+  const errors: Errors = {};
+  if (!v.hoTen.trim()) errors.hoTen = "Vui lòng nhập họ và tên";
+  if (!v.soDienThoai.trim()) errors.soDienThoai = "Vui lòng nhập số điện thoại";
+  else if (!PHONE_RE.test(v.soDienThoai.replace(/[\s.\-()]/g, ""))) errors.soDienThoai = "Số điện thoại không hợp lệ";
+  if (!v.email.trim()) errors.email = "Vui lòng nhập email";
+  else if (!EMAIL_RE.test(v.email.trim())) errors.email = "Email không hợp lệ";
+  if (!v.chuongTrinhHoc) errors.chuongTrinhHoc = "Vui lòng chọn chương trình quan tâm";
+  return errors;
+}
+
+/** Popup "Đăng ký nhận tư vấn": cột trái giới thiệu, cột phải là form. */
 export default function ConsultModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [lang, setLang] = useState<Lang>("anh");
   const [values, setValues] = useState<Values>(EMPTY);
-  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const [sending, setSending] = useState(false);
+  const [feedback, setFeedback] = useState<{ text: string; error: boolean } | null>(null);
+  const firstField = useRef<HTMLInputElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
+  // Esc để đóng, khoá cuộn nền và đưa con trỏ vào ô đầu tiên khi đang mở.
   useEffect(() => {
-    document.body.classList.toggle("modal-open", open);
-    return () => document.body.classList.remove("modal-open");
-  }, [open]);
-
-  const set = (key: keyof Values) => (e: { target: { value: string } }) =>
-    setValues((v) => ({ ...v, [key]: e.target.value }));
-
-  const invalid = {
-    hoTen: values.hoTen.trim() === "",
-    email: values.email.trim() === "",
-    chuongTrinhHoc: values.chuongTrinhHoc === "",
-  };
-  const stateClass = (key: keyof typeof invalid) => (submitted ? (invalid[key] ? " is-invalid" : " is-valid") : "");
-
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    setSubmitted(true);
-    if (Object.values(invalid).some(Boolean)) return;
-
-    const payload = {
-      thoiGian: new Date().toLocaleString("vi-VN"),
-      hoTen: values.hoTen,
-      email: values.email,
-      chuongTrinhHoc: values.chuongTrinhHoc,
-      noiDung: values.noiDung,
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
     };
-    onClose();
-    setValues(EMPTY);
-    setSubmitted(false);
-    alertToast("Đăng ký thành công, VIETGEN sẽ liên hệ với bạn sau ít phút", "success");
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    firstField.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open, onClose]);
 
-    try {
-      await fetch(CONSULT_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload),
-      });
-    } catch (err) {
-      console.error("Gửi đăng ký tư vấn thất bại", err);
-    }
-  }
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   if (!open) return null;
 
+  const current = LANGS.find((l) => l.key === lang)!;
+  const options = PROGRAM_OPTIONS.filter((p) => p.startsWith(current.prefix));
+
+  const set = (key: keyof Values) => (e: { target: { value: string } }) => {
+    setValues((v) => ({ ...v, [key]: e.target.value }));
+    setErrors((er) => ({ ...er, [key]: undefined }));
+  };
+
+  const pickLang = (next: Lang) => {
+    setLang(next);
+    setValues((v) => ({ ...v, chuongTrinhHoc: "" }));
+    setErrors((er) => ({ ...er, chuongTrinhHoc: undefined }));
+  };
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (sending) return;
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+
+    setSending(true);
+    setFeedback({ text: "Đang gửi thông tin...", error: false });
+    const info = {
+      hoTen: values.hoTen.trim(),
+      soDienThoai: values.soDienThoai.trim(),
+      email: values.email.trim(),
+      chuongTrinhHoc: values.chuongTrinhHoc,
+    };
+
+    // Ghi thêm vào Google Sheet như trước. Apps Script không trả CORS nên dùng no-cors và không chờ kết quả.
+    fetch(CONSULT_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ thoiGian: new Date().toLocaleString("vi-VN"), ...info, noiDung: "" }),
+    }).catch((err) => console.error("Ghi Google Sheet thất bại", err));
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+    try {
+      // Server gửi email về hộp thư tuyển sinh và email xác nhận cho khách.
+      const res = await fetch(`${API_URL}/api/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: info.hoTen,
+          phone: info.soDienThoai,
+          email: info.email,
+          course: info.chuongTrinhHoc,
+        }),
+        signal: controller.signal,
+      });
+      const data: { message?: string } = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFeedback({ text: data.message || SEND_ERROR, error: true });
+        return;
+      }
+      setFeedback({ text: data.message || "Cảm ơn bạn! VIETGEN sẽ liên hệ tư vấn trong thời gian sớm nhất.", error: false });
+      setValues(EMPTY);
+      closeTimer.current = setTimeout(() => {
+        setFeedback(null);
+        onClose();
+      }, 2500);
+    } catch (err) {
+      console.error("Gửi đăng ký tư vấn thất bại", err);
+      setFeedback({ text: SEND_ERROR, error: true });
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
+    }
+  }
+
+  const field = (key: keyof Values) => (errors[key] ? " is-invalid" : "");
+
   return (
-    <>
-      <div className="modal fade text-left show" id="form-dangkytuvan" tabIndex={-1} style={{ display: "block" }} role="dialog" aria-modal="true">
-        <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
-          <form className="modal-content" onSubmit={onSubmit} noValidate>
-            <div className="modal-header">
-              <h3 className="modal-title text-danger fa-fade">🎁 ĐĂNG KÝ NHẬN TƯ VẤN</h3>
+    <div
+      className="vg-popup-overlay"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="vg-popup-box" role="dialog" aria-modal="true" aria-label="Đăng ký nhận tư vấn">
+        <button type="button" className="vg-popup-close" aria-label="Đóng" onClick={onClose}>
+          &times;
+        </button>
+
+        <div className="row no-gutters">
+          <div className="col-lg-6 vg-popup-left">
+            <div className="vg-popup-badge">
+              <i className="fas fa-gift" /> ƯU ĐÃI KHAI GIẢNG
             </div>
-            <div className="modal-body">
-              <div className="row">
-                <div className="col-12 col-sm-12 col-md-6">
-                  <div className="position-relative">
-                    <div className="form-group mb-3">
-                      <label htmlFor="input-hoten">Họ tên</label>
-                      <input
-                        type="text"
-                        className={"form-control" + stateClass("hoTen")}
-                        placeholder="Nhập thông tin ..."
-                        id="input-hoten"
-                        value={values.hoTen}
-                        onChange={set("hoTen")}
-                        required
-                      />
-                      <div className="invalid-feedback feedback">{REQUIRED}</div>
-                    </div>
-                  </div>
+            <h3 className="vg-popup-title">
+              HỌC 1 KÈM 1
+              <br />
+              TIẾN BỘ NHANH, ĐÚNG LỘ TRÌNH
+            </h3>
+            <div className="vg-popup-subtitle">TIẾNG ANH &amp; TIẾNG ĐỨC TRỰC TUYẾN</div>
+            <ul className="vg-popup-tags">
+              <li>
+                <i className="fas fa-graduation-cap" /> Giao tiếp, luyện thi chứng chỉ
+              </li>
+              <li>
+                <i className="fas fa-passport" /> Ôn thi quốc tịch, định cư
+              </li>
+            </ul>
+            <div className="vg-popup-img">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={current.image} alt={`Học ${current.label} cùng VIETGEN`} />
+            </div>
+            <div className="vg-popup-stats">
+              {STATS.map(([value, label]) => (
+                <div className="vg-popup-stat" key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
                 </div>
-                <div className="col-12 col-sm-12 col-md-6">
-                  <div className="position-relative">
-                    <div className="form-group mb-3">
-                      <label htmlFor="input-email">Email</label>
-                      <input
-                        type="text"
-                        className={"form-control" + stateClass("email")}
-                        placeholder="Nhập thông tin ..."
-                        id="input-email"
-                        value={values.email}
-                        onChange={set("email")}
-                        required
-                      />
-                      <div className="invalid-feedback feedback">{REQUIRED}</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-12">
-                  <div className="position-relative">
-                    <div className="form-group mb-3">
-                      <label className="required" htmlFor="select-chuongtrinhhoc">
-                        Chương trình học đang quan tâm
-                      </label>
-                      <select
-                        className={"form-control" + stateClass("chuongTrinhHoc")}
-                        id="select-chuongtrinhhoc"
-                        name="select-chuongtrinhhoc"
-                        value={values.chuongTrinhHoc}
-                        onChange={set("chuongTrinhHoc")}
-                        required
-                      >
-                        <option disabled value="">
-                          Chọn thông tin
-                        </option>
-                        {PROGRAM_OPTIONS.map((p) => (
-                          <option key={p} value={p}>
-                            {p}
-                          </option>
-                        ))}
-                      </select>
-                      <div className="invalid-feedback feedback">{REQUIRED}</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-12 col-sm-12 col-md-12">
-                  <div className="position-relative">
-                    <div className="form-group mb-3">
-                      <label htmlFor="input-noidung">Nội dung cần tư vấn</label>
-                      <textarea
-                        className="form-control min-h-100 max-h-200"
-                        id="input-noidung"
-                        rows={3}
-                        placeholder="Nhập nội dung ..."
-                        value={values.noiDung}
-                        onChange={set("noiDung")}
-                      />
-                    </div>
-                  </div>
-                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="col-lg-6 vg-popup-right">
+            <h4 className="vg-popup-form-title">Đăng Ký Nhận Tư Vấn Miễn Phí</h4>
+
+            <div className="vg-popup-lang-tabs" role="tablist">
+              {LANGS.map((l) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={lang === l.key}
+                  key={l.key}
+                  className={"vg-lang-tab" + (lang === l.key ? " active" : "")}
+                  onClick={() => pickLang(l.key)}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+
+            <form className="vg-popup-form" onSubmit={onSubmit} noValidate>
+              <div className="vg-popup-field">
+                <input
+                  ref={firstField}
+                  type="text"
+                  autoComplete="name"
+                  className={field("hoTen")}
+                  placeholder="Họ và tên"
+                  value={values.hoTen}
+                  onChange={set("hoTen")}
+                />
+                {errors.hoTen && <div className="vg-popup-error">{errors.hoTen}</div>}
               </div>
-            </div>
-            <div className="modal-footer">
-              <button type="submit" className="btn btn-primary ml-1">
-                <span>Đăng ký</span>
+              <div className="vg-popup-field">
+                <input
+                  type="tel"
+                  autoComplete="tel"
+                  className={field("soDienThoai")}
+                  placeholder="Số điện thoại"
+                  value={values.soDienThoai}
+                  onChange={set("soDienThoai")}
+                />
+                {errors.soDienThoai && <div className="vg-popup-error">{errors.soDienThoai}</div>}
+              </div>
+              <div className="vg-popup-field">
+                <input
+                  type="email"
+                  autoComplete="email"
+                  className={field("email")}
+                  placeholder="Email"
+                  value={values.email}
+                  onChange={set("email")}
+                />
+                {errors.email && <div className="vg-popup-error">{errors.email}</div>}
+              </div>
+              <div className="vg-popup-field">
+                <select className={field("chuongTrinhHoc")} value={values.chuongTrinhHoc} onChange={set("chuongTrinhHoc")}>
+                  <option value="">Chương trình bạn quan tâm</option>
+                  {options.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
+                    </option>
+                  ))}
+                </select>
+                {errors.chuongTrinhHoc && <div className="vg-popup-error">{errors.chuongTrinhHoc}</div>}
+              </div>
+              <button type="submit" className="vg-popup-submit" disabled={sending}>
+                {sending ? "ĐANG GỬI..." : "NHẬN TƯ VẤN NGAY"}
               </button>
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
-                <span>Đóng</span>
-              </button>
+            </form>
+
+            {feedback && (
+              <div className={"vg-popup-message " + (feedback.error ? "vg-popup-message-error" : "vg-popup-message-ok")} role="status">
+                {feedback.text}
+              </div>
+            )}
+
+            <div className="vg-popup-note">
+              <i className="fas fa-shield-alt" /> Thông tin của bạn được bảo mật tuyệt đối
             </div>
-          </form>
+          </div>
         </div>
       </div>
-      <div className="modal-backdrop fade show" />
-    </>
+    </div>
   );
 }
