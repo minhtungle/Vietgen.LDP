@@ -1,6 +1,80 @@
 [build]
-publish = "theme"
+publish = "out"
 command = "npm run build"
+
+[build.environment]
+NODE_VERSION = "22"
+
+# Các URL cũ của bản HTML tĩnh -> URL mới của Next.js
+[[redirects]]
+from = "/index.html"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/pages/gioi_thieu/ve_chung_toi.html"
+to = "/gioi-thieu/ve-chung-toi"
+status = 301
+
+[[redirects]]
+from = "/pages/ve_chung_toi/ve_chung_toi.html"
+to = "/gioi-thieu/ve-chung-toi"
+status = 301
+
+[[redirects]]
+from = "/pages/gioi_thieu/cau_hoi_thuong_gap.html"
+to = "/gioi-thieu/cau-hoi-thuong-gap"
+status = 301
+
+[[redirects]]
+from = "/pages/cam_nhan_hoc_vien/cam_nhan_hoc_vien.html"
+to = "/cam-nhan-hoc-vien"
+status = 301
+
+[[redirects]]
+from = "/pages/thu_vien/tai_lieu_mien_phi.html"
+to = "/thu-vien/tai-lieu-mien-phi"
+status = 301
+
+[[redirects]]
+from = "/pages/tuyen_dung/tuyen_dung.html"
+to = "/tuyen-dung"
+status = 301
+
+[[redirects]]
+from = "/pages/chuong_trinh_hoc/tieng_anh/giao_tiep.html"
+to = "/chuong-trinh-hoc/tieng-anh/giao-tiep"
+status = 301
+
+[[redirects]]
+from = "/pages/chuong_trinh_hoc/tieng_anh/ielts.html"
+to = "/chuong-trinh-hoc/tieng-anh/ielts"
+status = 301
+
+[[redirects]]
+from = "/pages/chuong_trinh_hoc/tieng_anh/celpip.html"
+to = "/chuong-trinh-hoc/tieng-anh/celpip"
+status = 301
+
+[[redirects]]
+from = "/pages/chuong_trinh_hoc/tieng_anh/quoc_tich.html"
+to = "/chuong-trinh-hoc/tieng-anh/quoc-tich"
+status = 301
+
+[[redirects]]
+from = "/pages/chuong_trinh_hoc/tieng_duc/giao_tiep.html"
+to = "/chuong-trinh-hoc/tieng-duc/giao-tiep"
+status = 301
+
+[[redirects]]
+from = "/pages/chuong_trinh_hoc/tieng_duc/chung_chi.html"
+to = "/chuong-trinh-hoc/tieng-duc/chung-chi"
+status = 301
+
+[[redirects]]
+from = "/pages/chuong_trinh_hoc/tieng_duc/quoc_tich.html"
+to = "/chuong-trinh-hoc/tieng-duc/quoc-tich"
+status = 301
 
 [[headers]]
 for = "/*" # This defines which paths this specific [[headers]] block will cover.
