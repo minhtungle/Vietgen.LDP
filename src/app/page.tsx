@@ -1,3 +1,4 @@
+import CertSlider from "@/components/ui/CertSlider";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CourseCard from "@/components/blocks/CourseCard";
@@ -142,7 +143,12 @@ export default function HomePage() {
               </div>
               <div className="col-lg-5">
                 <div className="vg-cert-img">
-                  <img src="/images/co_nuoc_duc.jpg" alt="Cờ Đức" loading="lazy" />
+                  <CertSlider
+                    slides={[
+                      { src: "/images/chung-chi/toeic-910.jpg", alt: "Chứng chỉ TOEIC 910 của học viên" },
+                      { src: "/images/chung-chi/ielts-7-5.jpg", alt: "Bảng điểm IELTS Overall 7.5 của học viên" },
+                    ]}
+                  />
                 </div>
               </div>
             </div>

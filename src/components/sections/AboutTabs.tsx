@@ -63,7 +63,7 @@ export default function AboutTabs() {
   ];
 
   return (
-    <div className="rs-about style1 pt-100 pb-100 md-pt-70 md-pb-70">
+    <div className="rs-about style1 ldp-history pt-100 pb-100 md-pt-70 md-pb-70">
       <div className="container">
         <div className="row align-items-center">
           <div className="col-lg-6 padding-0 md-pl-15 md-pr-15 md-mb-30">
