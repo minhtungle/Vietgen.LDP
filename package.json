@@ -1,22 +1,36 @@
 {
   "name": "vietgen_landing",
-  "version": "2.1.0",
+  "version": "3.0.0",
+  "private": true,
   "description": "VIETGEN - Language Education",
   "author": "VIETGEN",
   "license": "MIT",
   "scripts": {
-    "dev": "gulp",
-    "build": "gulp build"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "browser-sync": "^2.27.10",
-    "gulp": "^4.0.2",
-    "gulp-autoprefixer": "^8.0.0",
-    "gulp-file-include": "^2.3.0",
-    "gulp-header-comment": "^0.10.0",
-    "gulp-rimraf": "^1.0.0",
-    "gulp-sass": "^5.1.0",
-    "gulp-sourcemaps": "^3.0.0",
-    "sass": "^1.52.3"
+    "@fortawesome/fontawesome-free": "^6.5.2",
+    "animate.css": "^3.7.2",
+    "bootstrap": "^4.5.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-slick": "^0.31.0",
+    "sass": "^1.109.0",
+    "slick-carousel": "^1.8.1",
+    "toastify-js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-slick": "^0.23.13",
+    "@types/toastify-js": "^1.12.4",
+    "htmlparser2": "^12.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
   }
 }
