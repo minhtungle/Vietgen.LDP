@@ -9,7 +9,7 @@ xuất ra site tĩnh (`output: "export"`) để deploy lên Netlify / GitHub Pag
 npm install
 npm run dev      # http://localhost:3000 (hot reload)
 npm run build    # build site tĩnh vào thư mục out/
-npm run start    # xem thử bản build (npx serve out)
+npm run start    # chạy server Express: phục vụ out/ + API gửi mail (xem DEPLOY.md)
 npm run typecheck
 ```
 

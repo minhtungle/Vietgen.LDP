@@ -1,0 +1,17 @@
+{
+  "name": "vietgen-ldp-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Server phục vụ bản build tĩnh (out/) và API gửi mail đăng ký tư vấn",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "nodemailer": "6.9.16"
+  }
+}

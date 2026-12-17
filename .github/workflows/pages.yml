@@ -30,6 +30,9 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+        env:
+          # Địa chỉ server API gửi mail đăng ký (xem DEPLOY.md). Đặt ở Settings > Variables > Actions.
+          NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
