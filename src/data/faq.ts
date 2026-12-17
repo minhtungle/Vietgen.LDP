@@ -51,18 +51,6 @@ export const FAQ_GROUPS: FaqGroup[] = [
         "a": "<p> Nếu bạn đi theo du học nghề thì bạn cần tối thiểu bằng B1, sau đó là hợp đồng làm ở bên Đức và giấy nhập học của trường bên Đức. <br> - Nếu bạn đi du học đại học thì điểm đại học không có môn nào bị liệt, tổng 6 môn ít nhất 24 điểm và phải đỗ một trường địa học mà được UNI ASISST (cơ quan thẩm định hồ sơ giấy tờ) công nhận và cuối cùng là phải vượt qua vòng phỏng vấn. <br> - Nếu nhưu chưa học hết 4 kỳ học ở Trường Đại học ở VN hoặc tốt nghiệp cao đằng thì sẽ phải phỏng vấn Test AS. Còn nếu như đã hoàn thành trên 4 kỳ học ở VN thì sẽ phỏng vấn APS. <br> - Khi bạn đạt B1 hoặc B2 thì bạn có quyền nộp hồ sơ vào các trường Đại học để xin giấy mời tham gia các kỳ thi tuyển sinh bên Đức. Khi bạn có giấy mời thì sẽ đến đại sứ quán tham gia phỏng vấn một lần nữa </p> <p> Mọi thắc mắc xin vui lòng liên hệ: <br> Hotline: 0866.538.942 <br> Gmail: tuyensinh@vietgeneducation.edu.vn <br> Facebook: <a href=\"https://www.facebook.com/vietgeneducation\" > fb:vietgeneducation </a> </p>"
       }
     ]
-  },
-  {
-    "title": "💼 Về tuyển dụng",
-    "items": [
-      {
-        "q": "Tôi muốn tìm hiểu về các vị trí mà trung tâm đang tuyển dụng?",
-        "a": "<p> Các vị trí hiện tại trung tâm đang tuyển dụng đều được cung cấp chi tiết tại mục <a href=\"/tuyen-dung\"> tuyển dụng </a> </p> <p> Mọi thắc mắc xin vui lòng liên hệ: <br> Hotline: 0866.538.942 <br> Gmail: tuyendung@vietgeneducation.edu.vn <br> Facebook: <a href=\"https://www.facebook.com/vietgeneducation\" > fb:vietgeneducation </a> </p>"
-      },
-      {
-        "q": "Điều kiện để trở thành giáo viên của trung tâm là gì?",
-        "a": "<p> Hiện tại, với tất cả giáo viên đang công tác lại trung tâm, chúng tôi yêu cầu các yếu tố sau: <br> - Trình độ: Tiếng Anh ( <span>IELTS &gt; 7.5</span> ), Tiếng Đức (<span>&gt; B1</span>) <br> - Có kinh nghiệm sinh sống và làm việc tại nước ngoài là một lợi thế. <br> - Có kinh nghiệm trong giảng dạy. <br> - Tính cách hòa đồng, trung thực. <br> Các thông tin chi tiết, bạn vui lòng xem thêm tại mục <a href=\"/tuyen-dung\"> tuyển dụng </a> để biết thêm thông tin chi tiết. <br> </p> <p> Mọi thắc mắc xin vui lòng liên hệ: <br> Hotline: 0866.538.942 <br> Gmail: tuyendung@vietgeneducation.edu.vn <br> Facebook: <a href=\"https://www.facebook.com/vietgeneducation\" > fb:vietgeneducation </a> </p>"
-      }
-    ]
   }
+
 ];

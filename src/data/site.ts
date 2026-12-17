@@ -51,7 +51,8 @@ export const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { label: "Tuyển dụng", to: "/tuyen-dung" },
+  { label: "Tin tức", to: "/tin-tuc" },
+  { label: "Liên hệ", to: "/lien-he" },
 ];
 
 export const FOOTER_LINKS = {
@@ -60,7 +61,7 @@ export const FOOTER_LINKS = {
     { label: "Câu hỏi thường gặp", to: "/gioi-thieu/cau-hoi-thuong-gap" },
     { label: "Test trình độ miễn phí", to: "/test-trinh-do" },
     { label: "Cảm nhận học viên", to: "/cam-nhan-hoc-vien" },
-    { label: "Tuyển dụng", to: "/tuyen-dung" },
+    { label: "Tin tức", to: "/tin-tuc" },
   ],
   programs: [
     { label: "Tiếng Anh giao tiếp", to: "/chuong-trinh-hoc/tieng-anh/giao-tiep" },

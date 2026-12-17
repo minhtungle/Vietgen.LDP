@@ -44,7 +44,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-11-05",
     author: AUTHOR,
     category: "Tiếng Đức",
-    image: "/images/co_nuoc_duc.jpg",
+    image: "/images/dest/berlin.jpg",
     imageAlt: "Lộ trình học tiếng Đức từ A1 đến B1",
     excerpt:
       "Mới bắt đầu học tiếng Đức nên đi theo thứ tự nào? Bài viết mô tả ba chặng A1, A2, B1 trong chương trình giao tiếp 1 kèm 1: mỗi chặng học gì, kéo dài bao nhiêu buổi và đạt được gì khi kết thúc.",
@@ -98,7 +98,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-11-12",
     author: AUTHOR,
     category: "Tiếng Đức",
-    image: "/images/co_nuoc_duc.jpg",
+    image: "/images/dest/munich.jpg",
     imageAlt: "Chọn khóa tiếng Đức giao tiếp hoặc chứng chỉ",
     excerpt:
       "Hai hướng học cùng trình độ nhưng mục tiêu khác nhau. Bài viết giúp bạn so sánh khóa giao tiếp và khóa thi chứng chỉ A1, A2, B1 để chọn đúng ngay từ đầu.",
@@ -152,7 +152,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-11-19",
     author: AUTHOR,
     category: "Tiếng Đức",
-    image: "/images/co_nuoc_duc.jpg",
+    image: "/images/dest/berlin.jpg",
     imageAlt: "Tiếng Đức giao tiếp ngành Nails",
     excerpt:
       "Đón khách, đặt lịch, tư vấn mẫu móng, báo giá, thanh toán, xử lý phàn nàn… Những tình huống thường gặp ở tiệm Nails tại Đức và một số mẫu câu để bắt đầu.",
@@ -207,7 +207,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-11-26",
     author: AUTHOR,
     category: "Quốc tịch & định cư",
-    image: "/images/co_nuoc_duc.jpg",
+    image: "/images/dest/reichstag.jpg",
     imageAlt: "Ôn thi Leben in Deutschland",
     excerpt:
       "Bài thi Leben in Deutschland kiểm tra kiến thức về chính trị, lịch sử, xã hội Đức và bang nơi bạn sống. Cách chia nội dung ôn và lộ trình 6 buổi tại VIETGEN.",
@@ -259,7 +259,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-12-03",
     author: AUTHOR,
     category: "Tiếng Anh",
-    image: "/images/co_nuoc_canada.jpg",
+    image: "/images/dest/toronto.jpg",
     imageAlt: "Khóa học CELPIP cho người Việt tại Canada",
     excerpt:
       "CELPIP là bài thi tiếng Anh được dùng cho hồ sơ định cư và công việc tại Canada. Bài viết giải thích cấu trúc ngắn gọn và cách chọn trong năm khóa CELPIP theo mức điểm hiện tại của bạn.",
@@ -306,7 +306,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-12-08",
     author: AUTHOR,
     category: "Tiếng Anh",
-    image: "/images/co_nuoc_canada.jpg",
+    image: "/images/dest/study.jpg",
     imageAlt: "Luyện Speaking CELPIP",
     excerpt:
       "Speaking CELPIP có 8 dạng bài với thời gian chuẩn bị và trả lời rất ngắn. Điểm qua từng dạng và những thói quen luyện tập giúp nói trôi chảy, triển khai ý rõ ràng.",
@@ -358,7 +358,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-12-12",
     author: AUTHOR,
     category: "Quốc tịch & định cư",
-    image: "/images/co_nuoc_canada.jpg",
+    image: "/images/dest/ottawa.jpg",
     imageAlt: "Ôn thi quốc tịch Canada",
     excerpt:
       "Bài thi quốc tịch Canada dựa trên tài liệu chính thức Discover Canada. Những nhóm kiến thức cần nắm, cách đọc hiểu câu hỏi tiếng Anh và lộ trình 18 buổi tại VIETGEN.",
@@ -412,7 +412,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-12-15",
     author: AUTHOR,
     category: "Lộ trình",
-    image: "/images/banner/banner2.png",
+    image: "/images/dest/london.jpg",
     imageAlt: "Học ngoại ngữ 1 kèm 1 trực tuyến",
     excerpt:
       "Học 1 kèm 1 qua Zoom/Meet/Skype khác lớp đông ở đâu, ai phù hợp, và làm sao để mỗi buổi học thực sự tạo ra tiến bộ, kể cả khi lịch làm việc của bạn không cố định.",

@@ -48,23 +48,3 @@ export const BRANCHES = [
   { name: "Học Online", address: "Qua Zoom, toàn quốc" },
 ];
 
-export const RECRUIT_EMAIL = "tuyendung@vietgeneducation.edu.vn";
-
-/** Các vị trí đang tuyển, lấy từ trang Tuyển dụng cũ. */
-export const JOBS = [
-  {
-    title: "Giáo viên tiếng Anh - online",
-    tags: ["🙋 Giáo viên", "🌍 Tiếng Anh", "💻 Làm việc online", "👥 20 vị trí"],
-    paras: ["VIETGEN đang tìm kiếm các bạn giáo viên đã và đang sinh sống tại mọi quốc gia trên thế giới.", "Giáo viên fulltime, giáo viên parttime, các trình độ."],
-  },
-  {
-    title: "Giáo viên tiếng Đức - online",
-    tags: ["🙋 Giáo viên", "🌍 Tiếng Đức", "💻 Làm việc online", "👥 20 vị trí"],
-    paras: ["VIETGEN đang tìm kiếm các bạn giáo viên đã và đang sinh sống tại mọi quốc gia trên thế giới.", "Giáo viên fulltime, giáo viên parttime, các trình độ."],
-  },
-  {
-    title: "CTV tư vấn và chăm sóc học viên",
-    tags: ["🙋 Cộng tác viên", "🌍 Tư vấn và chăm sóc", "💻 Làm việc online & offline", "👥 20 vị trí"],
-    paras: ["VIETGEN đang tìm kiếm các bạn CTV đã và đang sinh sống tại mọi quốc gia trên thế giới.", "CTV fulltime, CTV parttime."],
-  },
-];

@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/chuong-trinh-hoc",
     "/cam-nhan-hoc-vien",
     "/tin-tuc",
-    "/tuyen-dung",
     "/lien-he",
     "/test-trinh-do",
   ];
