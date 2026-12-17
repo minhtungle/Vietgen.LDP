@@ -163,3 +163,129 @@
 /* liên kết bỏ qua menu cho bàn phím / trình đọc màn hình */
 .ldp-skip { position: absolute; left: 8px; top: -60px; z-index: 100001; background: #0b0c51; color: #fff; padding: 10px 16px; border-radius: 0 0 8px 8px; font-weight: 600; transition: top .15s; }
 .ldp-skip:focus { top: 0; color: #fff; }
+
+/* ═════ Rà soát căn chỉnh toàn site ═════ */
+
+/* ── mũi tên menu con: chừa chỗ bên phải, không để tràn mép panel ── */
+@media (min-width: 992px) {
+  .full-width-header .rs-header .menu-area .main-menu .rs-menu ul.nav-menu ul.sub-menu li > a { box-sizing: border-box; width: 100%; min-width: 0; }
+  .full-width-header .rs-header .menu-area .main-menu .rs-menu ul.nav-menu ul.sub-menu li.menu-item-has-children > a { position: relative; padding-right: 40px !important; }
+  .rs-menu .nav-menu .sub-menu li.menu-item-has-children > a::after { float: none; position: absolute; right: 18px; top: 50%; transform: translateY(-52%); }
+}
+@media (max-width: 991px) {
+  .rs-menu.rs-menu-open .nav-menu .sub-menu li.menu-item-has-children > a { position: relative; padding-right: 44px; }
+  .rs-menu.rs-menu-open .nav-menu .sub-menu li.menu-item-has-children > a::after { float: none; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); line-height: 1; }
+}
+
+/* ── tab Tầm nhìn / Sứ mệnh / Giá trị / Hành trình (template viết cho <a>, dự án dùng <button>) ── */
+.rs-about .histort-part .single-history button.tab-btn {
+  display: flex; align-items: center; gap: 14px; width: 230px; max-width: 100%; margin: 0; padding: 16px 22px; border: 0; border-radius: 5px;
+  background: #171f32; color: #fff; font-size: 18px; font-weight: 500; line-height: 1.25; text-align: left;
+  box-shadow: 0 0 18px rgba(0,0,0,.1); transition: all .3s ease;
+}
+.rs-about .histort-part .single-history button.tab-btn .icon-part { display: flex; align-items: center; justify-content: center; flex: 0 0 34px; margin: 0; }
+.rs-about .histort-part .single-history button.tab-btn .icon-part i:before { font-size: 28px; line-height: 1; color: #fff; }
+.rs-about .histort-part .single-history button.tab-btn:hover,
+.rs-about .histort-part .single-history button.tab-btn.active { background: #ff5421; color: #fff; }
+.rs-about .histort-part .single-history { margin-bottom: 16px; }
+.rs-about .histort-part .single-history.last-item { margin-bottom: 0; }
+.ldp-history .img-part img { width: 100%; height: 440px; object-fit: cover; display: block; }
+@media (max-width: 991px) {
+  .ldp-history .img-part img { height: 300px; }
+  .rs-about.ldp-history .histort-part { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; padding: 0; }
+  .rs-about.ldp-history .histort-part .single-history { margin: 0; width: auto; }
+  .rs-about.ldp-history .histort-part .single-history button.tab-btn { width: 100%; padding: 14px 14px; font-size: 16px; }
+}
+
+/* ── căn đều hai bên cho đoạn văn dài (giữ nguyên căn trái/giữa ở đoạn ngắn, tiêu đề, nút) ── */
+@media (min-width: 576px) {
+  .desc, .bold-text, .vg-cert-desc, .blog-desc p, .blog-full p, .ldp-group-intro p, .ldp-side-card p,
+  .course-overview p, .course-overview li, .acc-content p, .acc-content li, .ldp-cap p,
+  .vg-format-body .desc, .vg-roadmap-card .desc, .vg-schedule-desc, .ldp-commit-card p,
+  .testi-item .desc, .author-desc .desc, .ldp-intro p, .rs-footer .footer-top .desc {
+    text-align: justify; text-justify: inter-word; hyphens: auto;
+  }
+  .text-center .desc, .text-center p.desc, .sec-title.text-center .desc, .ldp-commit-card p { text-align: center; }
+  .ldp-commit-card p { text-align: justify; text-align-last: center; }
+  .rs-footer .footer-top .desc { text-align: left; }
+}
+/* mô tả ngắn 1–2 dòng dưới tiêu đề giữa trang giữ căn giữa */
+.sec-title.text-center .desc, .sec-title.text-center + .desc { text-align: center; }
+
+/* ── thẻ nhóm chương trình ở trang chủ: cùng chiều cao, icon cùng khung ── */
+.rs-categories .row > [class*="col-"] { display: flex; }
+.rs-categories.style1 .categories-item { display: flex; align-items: center; gap: 16px; width: 100%; height: 100%; padding: 22px 20px; }
+.rs-categories.style1 .categories-item .icon-part { flex: 0 0 60px; float: none; width: 60px; height: 60px; line-height: 0; margin: 0; display: flex; align-items: center; justify-content: center; }
+.rs-categories.style1 .categories-item .icon-part img { max-width: 62%; max-height: 62%; width: auto; height: auto; object-fit: contain; }
+.rs-categories.style1 .categories-item .content-part { flex: 1; min-width: 0; text-align: left; }
+.rs-categories.style1 .categories-item .content-part .title { width: auto; max-width: none; font-size: 19px; line-height: 1.3; margin: 0 0 4px; }
+.rs-categories.style1 .categories-item .courses { display: block; font-size: 13.5px; }
+
+/* ── thẻ khóa: tiêu đề 2 dòng, tagline 2 dòng → đáy thẻ thẳng hàng ── */
+.courses-item .content-part .title { line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ldp-tagline { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.courses-item .meta-part { min-height: 28px; }
+
+/* ── slide nhận xét / giáo viên: cao bằng nhau ── */
+.swiper-wrapper { align-items: stretch; }
+.swiper-slide { height: auto; }
+.swiper-slide > .testi-item, .swiper-slide > .team-item, .swiper-slide > .ldp-team-card { height: 100%; }
+.testi-item { display: flex; flex-direction: column; }
+.testi-item .desc { flex: 1; }
+
+/* ── số liệu: căn giữa đồng đều ── */
+.ldp-counters .rs-counter, .ldp-counters .counter-item, .ldp-counters .counter-text { text-align: center; }
+.ldp-counters .row > [class*="col-"] { display: flex; justify-content: center; }
+
+/* ── khối quy trình & hình thức học: thẻ cùng chiều cao ── */
+.vg-format-section .row > [class*="col-"], .vg-roadmap-section .row > [class*="col-"] { display: flex; }
+.vg-format-section .vg-format-card, .vg-roadmap-section .vg-roadmap-item { width: 100%; height: 100%; }
+.vg-roadmap-item { display: flex; flex-direction: column; }
+.vg-roadmap-item .vg-roadmap-card { flex: 1; }
+.vg-format-card { display: flex; flex-direction: column; }
+.vg-format-card .vg-format-body { flex: 1; }
+
+/* ── blog trang chủ: cột phải kéo dãn bằng cột trái ── */
+@media (min-width: 992px) {
+  #rs-blog .row > .col-lg-5 { display: flex; flex-direction: column; }
+  #rs-blog .row > .col-lg-5 .events-short { flex: 1; display: flex; align-items: center; margin-bottom: 0 !important; }
+  #rs-blog .row > .col-lg-5 .events-short + .events-short { margin-top: 30px; }
+}
+
+/* ── thẻ giáo viên, thẻ cam kết, thẻ blog: cùng chiều cao trong một hàng ── */
+.row > [class*="col-"] > .ldp-commit-card, .row > [class*="col-"] > .team-item, .row > [class*="col-"] > .ldp-team-card { height: 100%; }
+.ldp-blog-grid .row > [class*="col-"], .rs-blog.style2 .row > [class*="col-"] { display: flex; }
+.ldp-blog-grid .blog-item, .rs-blog.style2 .blog-item { width: 100%; }
+
+/* ── ô "Xem hoạt động" ở trang Về chúng tôi: mở rộng khung, icon và chữ cùng hàng ── */
+.rs-cta.style2 .video-wrap .popup-videos { max-width: none; display: flex; align-items: center; gap: 20px; }
+.rs-cta.style2 .video-wrap .popup-videos i { float: none; flex: 0 0 70px; margin-right: 0; }
+.rs-cta.style2 .video-wrap .popup-videos .title { text-align: left; hyphens: none; }
+
+/* thẻ giáo viên cùng chiều cao trong hàng */
+.row > [class*="col-"] > .ldp-team { height: 100%; }
+
+/* ── thông tin khóa (cột phải trang chi tiết): nhãn trái – giá trị phải, thẳng hàng kể cả khi xuống dòng ── */
+.intro-section .video-column .course-features-info ul li.lectures-feature { display: flex; align-items: flex-start; gap: 8px; }
+.intro-section .video-column .course-features-info ul li.lectures-feature i { flex: 0 0 18px; margin-top: 3px; text-align: center; }
+.intro-section .video-column .course-features-info ul li.lectures-feature .label { padding-left: 0; flex: 0 0 auto; }
+.intro-section .video-column .course-features-info ul li.lectures-feature .value { float: none; margin-left: auto; padding-right: 0; text-align: right; }
+.intro-section .video-column .course-features-info ul li.ldp-promo { flex-wrap: wrap; }
+.intro-section .video-column .course-features-info ul li.ldp-promo .value { flex: 1 1 100%; margin-left: 26px; text-align: left; font-size: 13.5px; }
+
+/* ── tab trong trang chi tiết khóa: dàn đều theo chiều ngang (desktop) ── */
+@media (min-width: 768px) {
+  .intro-info-tabs .intro-tabs { display: flex; flex-wrap: nowrap; }
+  .intro-info-tabs .intro-tabs .tab-btns { flex: 1 1 0; width: auto; }
+  .intro-info-tabs .intro-tabs .tab-btns .tab-btn { width: 100%; text-align: center; }
+}
+
+/* ── slide ảnh chứng chỉ (trang chủ): khung cố định, ảnh ngang/dọc đều vừa khung ── */
+.vg-cert-img { background: #f3f4f8; }
+.ldp-cert-slider { width: 100%; height: 440px; }
+.ldp-cert-slider .swiper-slide { display: flex; align-items: center; justify-content: center; padding: 14px 14px 34px; background: #f3f4f8; }
+.ldp-cert-slider .swiper-slide img { width: auto; max-width: 100%; height: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.ldp-cert-slider .swiper-slide:has(img[src*="toeic"]) img { height: auto; }
+.ldp-cert-slider .swiper-pagination { bottom: 10px; }
+.ldp-cert-slider .swiper-pagination-bullet-active { background: #ff5421; }
+@media (max-width: 991px) { .ldp-cert-slider { height: 420px; } }
