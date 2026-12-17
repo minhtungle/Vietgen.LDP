@@ -152,7 +152,7 @@ export default function SiteHeader() {
               </div>
 
               <div className="col-lg-2 text-end relative d-none d-lg-block">
-                <button type="button" className="vg-header-cta" onClick={show}>
+                <button type="button" className="vg-header-cta" onClick={() => show()}>
                   <span className="vg-header-cta-text">Đăng Ký Ngay</span>
                 </button>
               </div>

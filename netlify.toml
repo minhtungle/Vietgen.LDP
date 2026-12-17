@@ -31,9 +31,15 @@ from = "/pages/cam_nhan_hoc_vien/cam_nhan_hoc_vien.html"
 to = "/cam-nhan-hoc-vien"
 status = 301
 
+# Trang mẫu "tài liệu miễn phí" (ảnh/video hỏng) đã bỏ khi dựng lại giao diện
 [[redirects]]
 from = "/pages/thu_vien/tai_lieu_mien_phi.html"
-to = "/thu-vien/tai-lieu-mien-phi"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/thu-vien/tai-lieu-mien-phi"
+to = "/"
 status = 301
 
 [[redirects]]

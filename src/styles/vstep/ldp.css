@@ -34,3 +34,132 @@
 
 /* Mục chỉ có chữ (không phải liên kết) trong cột footer, vd. danh sách cơ sở. */
 .rs-footer .footer-top .site-map li { color: #e8e8e8; }
+
+/* ───── Thành phần của các trang dựng lại (chuyển từ bản mô phỏng) ───── */
+[hidden] { display: none !important; }
+
+/* thẻ khóa */
+.courses-item .img-part img { width: 100%; height: 200px; object-fit: cover; }
+.ldp-tagline { font-size: 13.5px; color: #5b6275; line-height: 1.5; margin: 0 0 14px; min-height: 40px; }
+.courses-item .btn-part a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.courses-item .meta-part { flex-wrap: wrap; }
+
+/* bộ lọc */
+.ldp-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.ldp-filter button { border: 1px solid #d9dcea; background: #fff; color: #0b0c51; border-radius: 22px; padding: 7px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ldp-filter button b { font-weight: 700; color: #ff6f2a; margin-left: 4px; }
+.ldp-filter button.active { background: #0b0c51; color: #fff; border-color: #0b0c51; }
+.ldp-filter button.active b { color: #ffc107; }
+.ldp-filter-lg button { font-size: 16px; padding: 10px 22px; }
+.ldp-count { color: #5b6275; margin: 6px 0 22px; }
+.ldp-empty { text-align: center; padding: 40px 0; color: #5b6275; }
+
+.ldp-note { font-size: 13px; color: #7a8094; font-style: italic; margin-top: 16px; }
+
+/* cam kết */
+.ldp-commit-card { background: #fff; border-radius: 12px; padding: 28px 26px; height: 100%; box-shadow: 0 6px 24px rgba(11,12,81,.08); text-align: center; }
+.ldp-commit-card i { font-size: 34px; color: #ff6f2a; margin-bottom: 12px; }
+.ldp-commit-card h4 { color: #0b0c51; font-weight: 700; margin-bottom: 8px; }
+.ldp-commit-card p { margin: 0; color: #5b6275; }
+.ldp-commit-card a { color: #ff6f2a; font-weight: 700; }
+
+/* số liệu */
+.ldp-counters .rs-count { font-size: 44px; font-weight: 800; color: #0b0c51; }
+.ldp-counters .counter-text .title { color: #5b6275; font-size: 16px; }
+
+/* sidebar */
+.ldp-side-card { background: #fff; border: 1px solid #e6e8f2; border-radius: 12px; padding: 22px; margin-bottom: 24px; }
+.ldp-side-card h4 { color: #0b0c51; font-weight: 700; margin-bottom: 12px; }
+.ldp-side-card p { color: #5b6275; }
+.ldp-side-menu { list-style: none; padding: 0; margin: 0; }
+.ldp-side-menu li a { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 8px; color: #171f32; text-decoration: none; font-weight: 500; }
+.ldp-side-menu li.active a, .ldp-side-menu li a:hover { background: #eef0fb; color: #0b0c51; font-weight: 700; }
+.ldp-side-menu li a span { color: #ff6f2a; font-weight: 700; }
+.ldp-sticky { position: sticky; top: 110px; }
+.ldp-group-intro { margin-bottom: 30px; }
+.ldp-group-intro .title { color: #0b0c51; font-weight: 800; }
+.ldp-faq-title { color: #0b0c51; font-weight: 700; margin: 8px 0 18px; }
+.ldp-faq-group { margin-bottom: 28px; }
+.ldp-rel { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e6e8f2; }
+.ldp-rel a { color: #0b0c51; font-weight: 600; text-decoration: none; }
+.ldp-rel span { color: #8a90a6; font-size: 13px; white-space: nowrap; }
+
+/* chi tiết khóa */
+.ldp-course-head { margin-bottom: 22px; }
+.ldp-course-head h2 { font-size: 24px; line-height: 1.4; color: #0b0c51; font-weight: 700; margin: 10px 0 12px; }
+.ldp-chip { display: inline-block; background: #ff6f2a; color: #fff; border-radius: 20px; padding: 4px 14px; font-size: 13px; font-weight: 600; }
+.ldp-meta { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: #5b6275; }
+.ldp-meta i { color: #ff6f2a; margin-right: 6px; }
+.course-overview h3 { color: #dc3545; font-size: 18px; margin: 22px 0 8px; }
+.course-overview .theme_color { color: #dc3545; font-weight: 600; }
+.ldp-promo .value { color: #ff6f2a; }
+.ldp-call { display: block; text-align: center; margin-top: 12px; font-weight: 700; color: #0b0c51; text-decoration: none; }
+.ldp-related { margin-top: 56px; }
+.intro-info-tabs .tab-btn { cursor: pointer; }
+
+/* thư viện ảnh */
+.ldp-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ldp-gallery a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid #e6e8f2; background: #fff; }
+.ldp-gallery img { width: 100%; height: 200px; object-fit: cover; object-position: top; transition: transform .3s; }
+.ldp-gallery a:hover img { transform: scale(1.04); }
+.ldp-gallery-lg img { height: 260px; }
+.ldp-lightbox { position: fixed; inset: 0; background: rgba(5,6,40,.88); z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.ldp-lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+.ldp-lightbox button { position: absolute; top: 18px; right: 22px; background: none; border: 0; color: #fff; font-size: 38px; cursor: pointer; }
+
+/* giáo viên */
+.ldp-cap { padding: 14px 6px 4px; } .ldp-cap h4 { font-size: 18px; color: #0b0c51; font-weight: 700; margin: 0 0 4px; } .ldp-cap span { display: block; color: #ff6f2a; font-weight: 600; font-size: 13.5px; } .ldp-cap p { font-size: 13px; color: #5b6275; line-height: 1.6; margin: 10px 0 0; }
+.rs-team .team-item img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 28%; }
+
+/* bài viết */
+.blog-full .ldp-h { color: #0b0c51; font-weight: 700; margin-top: 30px; }
+.blog-full .blog-desc p { line-height: 1.8; color: #3b4258; }
+.ldp-related-course { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #eef0fb; border-left: 4px solid #ff6f2a; border-radius: 8px; padding: 18px 22px; margin: 34px 0 10px; }
+.ldp-related-course small { display: block; color: #667; }
+.ldp-related-course strong { color: #0b0c51; font-size: 17px; }
+.blog-item .blog-img img, .bs-img img { width: 100%; height: 320px; object-fit: cover; }
+.ldp-share { display: flex; gap: 14px; align-items: center; margin: 22px 0; color: #5b6275; }
+.ldp-share a { color: #0b0c51; font-weight: 600; text-decoration: none; }
+
+/* liên hệ */
+.ldp-map { height: 340px; background: repeating-linear-gradient(45deg, #eef0fb, #eef0fb 12px, #e6e9f7 12px, #e6e9f7 24px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #5b6275; border-radius: 8px; }
+.ldp-map i { font-size: 40px; color: #ff6f2a; }
+.ldp-contact-form select.from-control { height: 52px; }
+
+@media (max-width: 767px) {
+  .ldp-gallery { grid-template-columns: repeat(2, 1fr); }
+  .ldp-related-course { flex-direction: column; align-items: flex-start; }
+}
+
+/* thẻ khóa cao bằng nhau trong cùng hàng */
+.rs-popular-courses .row > [class*="col-"] > .courses-item { height: calc(100% - 0px); display: flex; flex-direction: column; }
+.rs-popular-courses .courses-item .content-part { flex: 1; display: flex; flex-direction: column; }
+.rs-popular-courses .courses-item .bottom-part { margin-top: auto; }
+
+/* câu hỏi dài được xuống dòng thay vì bị cắt */
+.accordion-box .acc-btn { white-space: normal !important; height: auto !important; min-height: 50px; line-height: 1.5 !important; text-align: left; padding-top: 12px !important; padding-bottom: 12px !important; padding-right: 54px !important; }
+.accordion-box .acc-btn::after, .accordion-box .acc-btn::before { top: 50% !important; transform: translateY(-50%); }
+
+.ldp-group-intro ul.review-list { list-style: none; padding-left: 0; }
+.ldp-group-intro ul.review-list li { position: relative; padding-left: 22px; margin-bottom: 6px; color: #3b4258; }
+.ldp-group-intro ul.review-list li::before { content: "\f00c"; font-family: FontAwesome; position: absolute; left: 0; color: #ff6f2a; font-size: 13px; }
+.rs-contact-wrap { height: 100%; }
+
+/* tab chi tiết khóa: hàng cuộn ngang trên mobile thay vì xếp dọc */
+@media (max-width: 767px) {
+  .intro-info-tabs .intro-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 6px; }
+  .intro-info-tabs .intro-tabs .tab-btns { flex: 0 0 auto; width: auto; }
+  .intro-info-tabs .intro-tabs .nav-link { white-space: nowrap; }
+  .histort-part.nav-tabs { display: flex; flex-wrap: wrap; }
+}
+
+
+/* ô tìm bài viết */
+.ldp-search { position: relative; margin-bottom: 22px; }
+.ldp-search input { width: 100%; height: 50px; border: 1px solid #d9dcea; border-radius: 25px; padding: 0 50px 0 22px; font-size: 15px; outline: none; background: #fff; }
+.ldp-search input:focus { border-color: #0b0c51; }
+.ldp-search i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: #ff6f2a; pointer-events: none; }
+
+/* liên kết bỏ qua menu cho bàn phím / trình đọc màn hình */
+.ldp-skip { position: absolute; left: 8px; top: -60px; z-index: 100001; background: #0b0c51; color: #fff; padding: 10px 16px; border-radius: 0 0 8px 8px; font-weight: 600; transition: top .15s; }
+.ldp-skip:focus { top: 0; color: #fff; }

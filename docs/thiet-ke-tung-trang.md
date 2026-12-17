@@ -1,6 +1,6 @@
 # Thiết kế từng trang — web VIETGEN dựng theo template VSTEP
 
-> **Xem bản mô phỏng chạy được:** mở `mockup/site/all-pages.html` (dựng bằng `node mockup/build.mjs`, xem [mockup/README.md](../mockup/README.md)).
+> **Bản mô phỏng HTML đã được thay bằng trang thật (Next.js).** Tài liệu này giữ lại làm bản thiết kế gốc; bản mô phỏng nằm trong lịch sử git (PR #4).
 
 > Trạng thái: **bản thiết kế để duyệt, chưa viết code.**
 > Tài liệu này là phần *chi tiết từng trang* của [thiet-ke-tai-cau-truc-theo-vstep.md](thiet-ke-tai-cau-truc-theo-vstep.md) (quyết định kỹ thuật, kế hoạch P0–P5, rủi ro nằm ở đó).

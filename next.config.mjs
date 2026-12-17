@@ -4,11 +4,6 @@ const nextConfig = {
   output: "export",
   images: { unoptimized: true },
   reactStrictMode: true,
-  sassOptions: {
-    // Bootstrap 4 / theme cũ vẫn dùng @import & các hàm Sass toàn cục.
-    silenceDeprecations: ["import", "global-builtin", "color-functions"],
-    quietDeps: true,
-  },
 };
 
 export default nextConfig;

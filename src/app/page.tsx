@@ -1,393 +1,364 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import ThongKeSoLieu from "@/components/sections/ThongKeSoLieu";
-import ChuongTrinhHoc from "@/components/sections/ChuongTrinhHoc";
-import CamNhanHocVien from "@/components/sections/CamNhanHocVien";
-import CamNhanDoiTac from "@/components/sections/CamNhanDoiTac";
-import Slider from "@/components/ui/Slider";
-import { CollapseToggle, Collapse } from "@/components/ui/Collapse";
+import CourseCard from "@/components/blocks/CourseCard";
+import Newsletter from "@/components/blocks/Newsletter";
+import { HeadRow, SecTitle, SecTitle2 } from "@/components/blocks/Section";
+import TeamCard from "@/components/blocks/TeamCard";
+import Counters from "@/components/ui/Counters";
+import ConsultTrigger from "@/components/ui/ConsultTrigger";
+import SwiperRow from "@/components/ui/SwiperRow";
+import TypingWord from "@/components/ui/TypingWord";
+import { BLOG_POSTS_SORTED } from "@/data/blog";
+import { COURSES, GROUPS, groupUrl } from "@/data/courses";
+import { PARTNER_LOGOS, PARTNER_QUOTES, STATS } from "@/data/content";
+import { CONTACT } from "@/data/site";
+import { TEACHERS } from "@/data/teachers";
+
+export const metadata: Metadata = {
+  title: { absolute: "VIETGEN - Học tiếng Anh, tiếng Đức 1 kèm 1 online" },
+  description:
+    "VIETGEN – học tiếng Anh, tiếng Đức, CELPIP, IELTS và ôn thi quốc tịch 1 kèm 1 online, lộ trình riêng, lịch học linh động 24/7.",
+  alternates: { canonical: "/" },
+};
+
+const featured = [
+  COURSES.find((c) => c.slug === "lv1")!,
+  COURSES.find((c) => c.slug === "celpip-0-2")!,
+  COURSES.find((c) => c.slug === "on-thi-quoc-tich-canada-my")!,
+  COURSES.find((c) => c.group.lang === "tieng-duc" && c.group.slug === "giao-tiep" && c.slug === "a1")!,
+  COURSES.find((c) => c.group.lang === "tieng-duc" && c.group.slug === "chung-chi" && c.slug === "a1")!,
+  COURSES.find((c) => c.slug === "lid")!,
+];
+
+const CAT_ICONS = ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png", "1.png"];
+
+const FORMATS = [
+  { img: "zoom.jpg", overlay: "vg-overlay-orange", big: ["1 KÈM 1", "ONLINE"], small: "Zoom / Meet", title: "Học trực tuyến 1 kèm 1", desc: "Một giáo viên – một học viên, trao đổi trực tiếp, sửa lỗi ngay trong buổi học." },
+  { img: "video.jpg", overlay: "vg-overlay-blue", big: ["LỊCH HỌC", "24/7"], small: "Linh động", title: "Lịch học linh động 24/7", desc: "Học viên tự chọn thời gian phù hợp với lịch trình cá nhân và các cam kết khác." },
+  { img: "partner.jpg", overlay: "vg-overlay-orange", big: ["LỘ TRÌNH", "RIÊNG"], small: "Cá nhân hóa", title: "Lộ trình riêng từng học viên", desc: "Thiết kế theo mục tiêu, sở thích và trình độ hiện tại, từ người mới bắt đầu đến nâng cao." },
+];
+
+const STEPS = [
+  { icon: "fa fa-pencil-square-o", n: "01", title: "Đăng ký tư vấn", desc: "Để lại thông tin, tư vấn viên liên hệ trong thời gian sớm nhất." },
+  { icon: "fa fa-map-signs", n: "02", title: "Xếp lộ trình & học thử", desc: "Xác định trình độ, mục tiêu và chọn khóa phù hợp, học thử trải nghiệm." },
+  { icon: "fa fa-video-camera", n: "03", title: "Học 1 kèm 1", desc: "Học cùng giáo viên theo lịch bạn chọn, được hỗ trợ trong suốt quá trình học." },
+];
+
+const MONTHS = (iso: string) => {
+  const [, m, d] = iso.split("-");
+  return { month: `Th${+m}`, day: +d };
+};
 
 export default function HomePage() {
+  const posts = BLOG_POSTS_SORTED;
   return (
     <>
-      <Slider variant="banner" className="banner-carousel banner-carousel-1 mb-0">
-        <div
-          className="banner-carousel-item"
-          style={{ backgroundImage: "url(/images/banner/banner1.png)" }}
-        >
-          <div className="slider-content">
-            <div className="container h-100">
-              <div className="row align-items-center h-100">
-                <div className="col-md-12 text-center">
-                  <h2 className="slide-title text-shadow" data-animation-in="slideInLeft">
-                    Hơn 4 năm kinh nghiệm đào tạo
-                  </h2>
-                  <h3 className="slide-sub-title" data-animation-in="slideInRight">
-                    <span>Tiếng Anh</span> <span className="text-waring">-</span>{" "}
-                    <span>Tiếng Đức</span>
-                  </h3>
-                  <p className="text-center" data-animation-in="slideInLeft" data-duration-in="1.2">
-                    <Link
-                      href="/chuong-trinh-hoc/tieng-anh/giao-tiep"
-                      className="slider btn btn-primary"
-                    >
-                      Giao tiếp
-                    </Link>{" "}
-                    <Link
-                      href="/chuong-trinh-hoc/tieng-anh/ielts"
-                      className="slider btn btn-primary border"
-                    >
-                      Ôn thi chứng chỉ
-                    </Link>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          className="banner-carousel-item"
-          style={{ backgroundImage: "url(/images/banner/banner2.png)" }}
-        >
-          <div className="slider-content text-start">
-            <div className="container h-100">
-              <div className="row align-items-center h-100">
-                <div className="col-md-12">
-                  <h2 className="slide-title-box" data-animation-in="slideInDown">
-                    Lộ trình thiết kế riêng từng học viên
-                  </h2>
-                  <h3 className="slide-title text-shadow" data-animation-in="fadeIn">
-                    Đội ngũ giảng viên chuyên nghiệp
-                  </h3>
-                  <h3 className="slide-sub-title text-shadow" data-animation-in="slideInLeft">
-                    Học trực tuyến 1 kèm 1
-                  </h3>
-                  <p data-animation-in="slideInRight">
-                    <Link
-                      href="/chuong-trinh-hoc/tieng-anh/giao-tiep"
-                      className="slider btn btn-primary border"
-                    >
-                      Xem chi tiết
-                    </Link>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          className="banner-carousel-item"
-          style={{ backgroundImage: "url(/images/banner/banner3.png)" }}
-        >
-          <div className="slider-content text-end">
-            <div className="container h-100">
-              <div className="row align-items-center h-100">
-                <div className="col-md-12">
-                  <h2 className="slide-title text-shadow" data-animation-in="slideInDown">
-                    🎁 Tặng bộ tài liệu tự ôn luyện
-                  </h2>
-                  <h3 className="slide-sub-title text-shadow" data-animation-in="fadeIn">
-                    Học thử trải nghiệm
-                  </h3>
-                  <p
-                    className="slider-description lead text-shadow text-end"
-                    data-animation-in="slideInRight"
-                  >
-                    Hỗ trợ học viên 24/7
-                  </p>
-                  <div data-animation-in="slideInLeft">
-                    <Link
-                      href="/chuong-trinh-hoc/tieng-anh/giao-tiep"
-                      className="slider btn btn-primary border"
-                      aria-label="learn-more-about-us"
-                    >
-                      Xem chi tiết
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Slider>
-      <section className="call-to-action-box no-padding">
+      <div id="rs-banner" className="rs-banner style1">
         <div className="container">
-          <div className="action-style-box" style={{ borderRadius: "1rem" }}>
-            <div className="row align-items-center">
-              <div className="col-md-8 text-center text-md-start">
-                <div className="call-to-action-text">
-                  <h2 className="action-title fa-fade">
-                    <span className="text-danger">
-                      <span style={{ fontSize: "x-large" }}>🎁</span>
-                    </span>{" "}
-                    Đăng ký kiểm tra trình độ miễn phí để nhận ưu đãi
-                  </h2>
-                </div>
-              </div>
-              <div className="col-md-4 text-center text-md-end mt-3 mt-md-0">
-                <div className="call-to-action-btn">
-                  <a
-                    href="https://www.facebook.com/vietgeneducation"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="slider btn btn-primary border"
-                  >
-                    Đăng ký ngay
-                  </a>
-                </div>
-              </div>
+          <div className="banner-content text-center">
+            <h1 className="banner-title capitalize vg-type-title">
+              Hơn 4 năm đào tạo <br />
+              <TypingWord words={["Tiếng Anh", "Tiếng Đức", "CELPIP", "Ôn thi quốc tịch"]} />
+            </h1>
+            <div className="desc mb-35">
+              Học 1 kèm 1 online · Lộ trình thiết kế riêng cho từng học viên{" "}
+              <br />
+              Giáo viên chuyên nghiệp · Lịch học linh động 24/7
+            </div>
+            <div className="banner-btn">
+              <ConsultTrigger className="readon banner-style">Đăng Ký Tư Vấn</ConsultTrigger>{" "}
+              <Link className="readon banner-style vg-btn-outline" href="/chuong-trinh-hoc">
+                Xem Chương Trình
+              </Link>
             </div>
           </div>
         </div>
-      </section>
-      <section id="ts-features" className="ts-features">
+      </div>
+
+      <div id="rs-about" className="vg-intro-schedule pt-80 pb-80 md-pt-55 md-pb-55">
         <div className="container">
           <div className="row">
-            <div className="col-lg-6">
-              <div className="ts-intro">
-                <h3 className="into-sub-title">Khóa học dành cho ...</h3>
-                <p>
-                  <span className="text-danger font-bold">Người mới bắt đầu</span>,{" "}
-                  <span className="text-danger font-bold">đang đi làm</span>, hoặc muốn{" "}
-                  <span className="text-danger font-bold">cải thiện trình độ</span> là cơ hội để cải
-                  thiện toàn diện <span className="text-danger font-bold">4 kỹ năng</span>: nghe,
-                  nói, đọc, viết và chuẩn bị cho các kỳ thi chứng chỉ. VIETGEN cam kết mang đến sự
-                  tự tin và khả năng thực hành ngôn ngữ trong mọi tình huống, từ đời sống thường
-                  nhật đến các kỳ thi quốc tế.
-                </p>
-              </div>
-              <div className="gap-20"></div>
-              <div className="row">
-                <div className="col-md-6">
-                  <div className="ts-service-box">
-                    <span className="ts-service-icon">🌱</span>
-                    <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-start">Người mới bắt đầu</h3>
-                    </div>
+            <div className="col-lg-7 md-mb-40">
+              <div className="about-part">
+                <div className="sec-title mb-30">
+                  <div className="sub-title primary">Về VIETGEN</div>
+                  <h2 className="title">Đồng hành cùng người Việt chinh phục ngoại ngữ</h2>
+                  <div className="desc">
+                    VIETGEN đào tạo tiếng Anh và tiếng Đức trực tuyến theo mô hình 1 giáo viên – 1 học viên, giúp bạn hoàn thiện toàn diện 4 kỹ năng nghe, nói, đọc, viết và chuẩn bị cho các kỳ thi chứng chỉ, quốc tịch. Với hơn 4 năm kinh nghiệm đào tạo hàng chục ngàn học viên người Việt trên khắp thế giới, chúng tôi luôn lắng nghe và thấu hiểu từng học viên để cải thiện chất lượng mỗi ngày.
                   </div>
                 </div>
-                <div className="col-md-6">
-                  <div className="ts-service-box">
-                    <span className="ts-service-icon">📈</span>
-                    <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-start">Muốn cải thiện trình độ</h3>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="row">
-                <div className="col-md-6">
-                  <div className="ts-service-box">
-                    <span className="ts-service-icon">🏃</span>
-                    <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-start">Không có nhiều thời gian</h3>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-6">
-                  <div className="ts-service-box">
-                    <span className="ts-service-icon">📚</span>
-                    <div className="ts-service-box-content">
-                      <h3 className="service-box-title text-start">Cần lộ trình riêng, sát nhất</h3>
-                    </div>
-                  </div>
+                <div className="btn-part mt-25">
+                  <Link className="readon" href="/gioi-thieu/ve-chung-toi">
+                    Tìm hiểu thêm
+                  </Link>
                 </div>
               </div>
             </div>
-            <div className="col-lg-6 mt-4 mt-lg-0">
-              <h3 className="into-sub-title">Lý do nên học tại VIETGEN</h3>
-              <p className="text-justify">
-                Với kinh nghiệm đào tạo hàng chục ngàn học viên sinh sống tại 11 quốc gia. Chúng tôi
-                luôn lắng nghe và thấu hiểu từng học viên để cải thiện chất lượng dịch vụ từng ngày.
-              </p>
-              <div className="accordion accordion-group" id="our-values-accordion">
-                <div className="card">
-                  <div className="card-header p-0 bg-transparent" id="headingOne">
-                    <h2 className="mb-0">
-                      <CollapseToggle
-                        target="index_collapseOne"
-                        className="btn w-100 text-start"
-                        type="button"
-                      >
-                        <span>📛</span> Bảo mật thông tin tuyệt đối
-                      </CollapseToggle>
-                    </h2>
-                  </div>
-                  <Collapse group="index_g1" id="index_collapseOne" aria-labelledby="headingOne">
-                    <div className="card-body">
-                      <p className="text-justify">
-                        Trung tâm cam kết bảo mật tuyệt đối thông tin cá nhân của học viên, bao gồm
-                        thông tin cá nhân, thanh toán và tiến trình học tập. Họ sử dụng các biện
-                        pháp an ninh thông tin hàng đầu để đảm bảo rằng dữ liệu của học viên được
-                        bảo vệ một cách an toàn và không bị đánh cắp hoặc lộ ra bên ngoài.
-                      </p>
-                      <p className="text-justify">
-                        Sau mỗi khóa học, trung tâm sẽ xin phép học viên chia sẻ thành quả cũng như
-                        cảm nhận. Nếu được phép, chúng tôi sẽ sử dụng với mục đích tuyên dương trên{" "}
-                        <span className="text-danger">bảng vàng thành tích</span>.
-                      </p>
-                    </div>
-                  </Collapse>
-                </div>
-                <div className="card">
-                  <div className="card-header p-0 bg-transparent" id="headingThree">
-                    <h2 className="mb-0">
-                      <CollapseToggle
-                        target="index_collapseThree"
-                        className="btn w-100 text-start collapsed"
-                        type="button"
-                      >
-                        <span>️🥇</span> Phương pháp đào tạo độc quyền
-                      </CollapseToggle>
-                    </h2>
-                  </div>
-                  <Collapse
-                    defaultOpen
-                    group="index_g1"
-                    id="index_collapseThree"
-                    aria-labelledby="headingThree"
-                  >
-                    <div className="card-body">
-                      <p className="text-justify">
-                        <span className="text-danger font-bold">
-                          MSM (Memory simulating method)
-                        </span>{" "}
-                        là một phương pháp học tập tiên tiến đang được áp dụng ở hầu hết các nước
-                        phát triển trên thế giới. Bằng kiến thức khoa học về não bộ, học viên sẽ
-                        nâng cao khả năng ghi nhớ, tiếp thu và tiết kiệm rất nhiều thời gian so với
-                        phương pháp học truyền thống.
-                      </p>
-                    </div>
-                  </Collapse>
-                </div>
-                <div className="card">
-                  <div className="card-header p-0 bg-transparent" id="headingTwo">
-                    <h2 className="mb-0">
-                      <CollapseToggle
-                        target="index_collapseTwo"
-                        className="btn w-100 text-start collapsed"
-                        type="button"
-                      >
-                        <span>💯</span> Lộ trình thiết kế riêng
-                      </CollapseToggle>
-                    </h2>
-                  </div>
-                  <Collapse group="index_g1" id="index_collapseTwo" aria-labelledby="headingTwo">
-                    <div className="card-body">
-                      <p className="text-justify">
-                        Đơn vị có đội ngũ giáo viên và quản lý chất lượng thiết kế lộ trình chuyên
-                        sâu và linh hoạt để đáp ứng nhu cầu học tập của từng học viên. Lộ trình học
-                        được cá nhân hóa để đáp ứng sở thích, mục tiêu học tập và trình độ hiện tại
-                        của mỗi học viên.
-                      </p>
-                      <p className="text-justify">
-                        <span className="text-danger font-bold">Phù hợp trình độ:</span> Đảm bảo
-                        rằng các gói học được thiết kế để phù hợp với trình độ hiện tại của mỗi học
-                        viên. Từ người mới bắt đầu đến những người có trình độ cao hơn, mọi người
-                        đều có cơ hội tìm thấy các chương trình học phù hợp với mình.
-                      </p>
-                      <p className="text-justify">
-                        <span className="text-danger font-bold">Ưu đãi:</span> Các chính sách ưu đãi
-                        và giảm giá cho các dịp đặc biệt như ngày lễ, kỷ niệm, hoặc mùa hè. Điều này
-                        giúp học viên tiết kiệm chi phí và tận hưởng các cơ hội học tập tốt nhất
-                        trong thời gian này.
-                      </p>
-                    </div>
-                  </Collapse>
-                </div>
-                <div className="card">
-                  <div className="card-header p-0 bg-transparent" id="headingFour">
-                    <h2 className="mb-0">
-                      <CollapseToggle
-                        target="index_collapseFour"
-                        className="btn w-100 text-start collapsed"
-                        type="button"
-                      >
-                        <span>⏰</span> Linh hoạt thời gian
-                      </CollapseToggle>
-                    </h2>
-                  </div>
-                  <Collapse group="index_g1" id="index_collapseFour" aria-labelledby="headingFour">
-                    <div className="card-body">
-                      <p className="text-justify">
-                        Trung tâm cung cấp các lịch học linh hoạt, cho phép học viên tự chọn thời
-                        gian học phù hợp với lịch trình cá nhân và các cam kết khác.
-                      </p>
-                    </div>
-                  </Collapse>
-                </div>
-                <div className="card">
-                  <div className="card-header p-0 bg-transparent" id="heading_5">
-                    <h2 className="mb-0">
-                      <CollapseToggle
-                        target="index_collapse_5"
-                        className="btn w-100 text-start collapsed"
-                        type="button"
-                      >
-                        <span>🎓</span> Đội ngũ giảng viên chuyên nghiệp
-                      </CollapseToggle>
-                    </h2>
-                  </div>
-                  <Collapse group="index_g1" id="index_collapse_5" aria-labelledby="heading_5">
-                    <div className="card-body">
-                      <p className="text-justify">
-                        Đội ngũ giảng viên có kinh nghiệm giảng dạy dày dặn thông qua hình thức
-                        online trực tuyến.
-                      </p>
-                      <p className="text-justify">
-                        Đầy đủ chứng chỉ quốc tế về ngôn ngữ giảng dạy, đạt các thành tích cao trong
-                        đào tạo và có thời gian sinh sống, làm việc ở nước ngoài.
-                      </p>
-                      <p>
-                        <span className="text-danger font-bold">Tiếng Anh:</span> &gt; 7.5 IELTS
-                      </p>
-                      <p>
-                        <span className="text-danger font-bold">Tiếng Đức:</span> &gt; Chứng chỉ B2
-                      </p>
-                    </div>
-                  </Collapse>
-                </div>
+            <div className="col-lg-5">
+              <div className="vg-schedule-box">
+                <h3 className="vg-schedule-title">Vì sao chọn VIETGEN</h3>
+                <ul className="vg-schedule-list">
+                  {[
+                    ["1:1", "kèm", "Học 1 giáo viên – 1 học viên, trực tuyến qua Zoom/Meet"],
+                    ["24/7", "lịch", "Tự chọn giờ học phù hợp với lịch cá nhân"],
+                    ["4", "kỹ năng", "Nghe – Nói – Đọc – Viết, lộ trình thiết kế riêng"],
+                  ].map(([a, b, c]) => (
+                    <li key={a}>
+                      <div className="vg-schedule-date">
+                        <span>{a}</span>
+                        {b}
+                      </div>
+                      <div className="vg-schedule-desc">{c}</div>
+                    </li>
+                  ))}
+                </ul>
+                <ConsultTrigger className="readon banner-style vg-schedule-cta">Đăng Ký Tư Vấn</ConsultTrigger>
               </div>
             </div>
           </div>
         </div>
-      </section>
-      <ThongKeSoLieu />
-      <ChuongTrinhHoc />
-      <CamNhanHocVien />
-      <section
-        className="facts-area dark-bg"
-        style={{ margin: "0 0 0 2rem", borderRadius: "1rem 0 0 1rem", padding: "1.5rem" }}
-      >
+      </div>
+
+      <div className="vg-cert-section pt-100 pb-100 md-pt-70 md-pb-70">
         <div className="container">
-          <div className="action-style-box" style={{ borderRadius: "1rem" }}>
+          <div className="vg-cert-box">
             <div className="row align-items-center">
-              <div className="col-md-8 text-center text-md-end">
-                <div className="call-to-action-text">
-                  <h3 className="action-title">
-                    <span className="text-danger">
-                      <span className="fa-fade" style={{ fontSize: "x-large" }}>
-                        🎁
-                      </span>
-                    </span>{" "}
-                    Đăng ký tư vấn và học thử để nhận ưu đãi
-                  </h3>
-                </div>
+              <div className="col-lg-7 md-mb-40">
+                <h2 className="vg-cert-title">Chứng chỉ &amp; Ôn thi quốc tịch</h2>
+                <h4 className="vg-cert-subtitle">Chọn đúng kỳ thi, học đúng lộ trình</h4>
+                <p className="vg-cert-desc">VIETGEN luyện thi các chứng chỉ ngôn ngữ và ôn thi quốc tịch cho người Việt, bám sát cấu trúc đề thi của từng kỳ thi.</p>
+                <h5 className="vg-cert-list-title">Tiếng Đức</h5>
+                <ul className="vg-cert-list">
+                  <li><i className="fa fa-check-circle" /> <strong>Chứng chỉ A1–B2:</strong> Goethe, telc, ECL</li>
+                  <li><i className="fa fa-check-circle" /> <strong>Quốc tịch:</strong> ôn thi và Leben in Deutschland (LiD)</li>
+                </ul>
+                <h5 className="vg-cert-list-title">Tiếng Anh</h5>
+                <ul className="vg-cert-list vg-cert-list-alt">
+                  <li><i className="fa fa-check-circle" /> <strong>CELPIP</strong> 0 → 9+</li>
+                  <li><i className="fa fa-check-circle" /> <strong>IELTS</strong> 0.0 → 7+</li>
+                  <li><i className="fa fa-check-circle" /> <strong>Quốc tịch</strong> Canada/Mỹ</li>
+                </ul>
+                <ConsultTrigger className="readon banner-style uppercase">Nhận tư vấn lộ trình</ConsultTrigger>
               </div>
-              <div className="col-md-4 text-center text-md-start mt-3 mt-md-0">
-                <a
-                  href="https://www.facebook.com/vietgeneducation"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="slider btn btn-primary border"
-                >
-                  Đăng ký ngay
-                </a>
+              <div className="col-lg-5">
+                <div className="vg-cert-img">
+                  <img src="/images/co_nuoc_duc.jpg" alt="Cờ Đức" loading="lazy" />
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
-      <CamNhanDoiTac />
+      </div>
+
+      <div id="rs-categories" className="rs-categories gray-bg style1 pt-94 pb-70 md-pt-64 md-pb-40">
+        <div className="container">
+          <HeadRow sub="Chương trình" title="Chọn Nhóm Chương Trình" action={<ConsultTrigger className="readon">Tư vấn miễn phí</ConsultTrigger>} />
+          <div className="row justify-content-center">
+            {GROUPS.map((g, i) => (
+              <div className="col-lg-3 col-md-6 mb-30" key={g.lang + g.slug}>
+                <Link className="categories-item" href={groupUrl(g)}>
+                  <div className="icon-part">
+                    <img src={`/assets/images/categories/icons/${CAT_ICONS[i]}`} alt="" />
+                  </div>
+                  <div className="content-part">
+                    <h4 className="title">{g.name}</h4>
+                    <span className="courses">{g.raw.length} khóa · {g.langName}</span>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div id="rs-popular-courses" className="rs-popular-courses bg6 style1 pt-94 pb-70 md-pt-64 md-pb-40">
+        <div className="container">
+          <HeadRow sub="Khóa học" title="Khóa Học Nổi Bật" action={<Link href="/chuong-trinh-hoc" className="readon">Xem tất cả</Link>} />
+          <div className="row">
+            {featured.map((c) => (
+              <CourseCard key={c.url} course={c} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="vg-format-section pt-100 pb-100 md-pt-70 md-pb-70 gray-bg">
+        <div className="container">
+          <SecTitle2 lead="Hình Thức" accent="Đào Tạo" desc="Lộ trình thiết kế riêng, giáo viên có kinh nghiệm giảng dạy trực tuyến và lịch học linh động theo quỹ thời gian của từng học viên." />
+          <div className="row">
+            {FORMATS.map((f, i) => (
+              <div className={"col-lg-4 col-md-6" + (i < 2 ? " md-mb-30" : "")} key={f.title}>
+                <div className="vg-format-card">
+                  <div className="vg-format-img" style={{ backgroundImage: `url('/assets/images/vstep/formats/${f.img}')` }}>
+                    <div className={`vg-format-overlay ${f.overlay}`}>
+                      <h4>{f.big[0]}<br />{f.big[1]}</h4>
+                      <span>{f.small}</span>
+                    </div>
+                  </div>
+                  <div className="vg-format-body">
+                    <h4 className="title">{f.title}</h4>
+                    <p className="desc">{f.desc}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="vg-roadmap-section pt-100 pb-100 md-pt-70 md-pb-70">
+        <div className="container">
+          <SecTitle2 lead="Quy Trình" accent="Nhanh Chóng" />
+          <div className="row">
+            {STEPS.map((s, i) => (
+              <div className={"col-lg-4 col-md-4" + (i < 2 ? " md-mb-30" : "")} key={s.n}>
+                <div className="vg-roadmap-item text-center">
+                  <div className="vg-roadmap-icon"><i className={s.icon} /></div>
+                  <div className="vg-roadmap-card">
+                    <span className="vg-roadmap-number">{s.n}</span>
+                    <h4 className="title">{s.title}</h4>
+                    <p className="desc">{s.desc}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="ldp-commit gray-bg pt-80 pb-80 md-pt-55 md-pb-55">
+        <div className="container">
+          <SecTitle2 lead="Cam Kết" accent="Đồng Hành" desc="VIETGEN đồng hành cùng bạn trong suốt quá trình học." className="mb-40 md-mb-30" />
+          <div className="row justify-content-center">
+            <div className="col-lg-5 col-md-6 md-mb-30">
+              <div className="ldp-commit-card">
+                <i className="fa fa-road" />
+                <h4>Lộ trình học rõ ràng</h4>
+                <p>Mục tiêu, số buổi và nội dung từng giai đoạn được thống nhất ngay từ đầu.</p>
+              </div>
+            </div>
+            <div className="col-lg-5 col-md-6">
+              <div className="ldp-commit-card">
+                <i className="fa fa-headphones" />
+                <h4>Hỗ trợ 24/7</h4>
+                <p>Hỗ trợ qua hotline <a href={`tel:${CONTACT.phoneRaw}`}>{CONTACT.phone}</a>, Zalo và Facebook trong suốt quá trình học.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="rs-cta section-wrap gray-bg">
+        <div className="row align-items-center">
+          <div className="col-lg-6">
+            <div className="img-part">
+              <img src="/images/banner/banner3.png" alt="Học viên VIETGEN" loading="lazy" />
+            </div>
+          </div>
+          <div className="col-lg-6">
+            <div className="content">
+              <div className="sec-title mb-40">
+                <h2 className="title">Sẵn sàng bắt đầu?</h2>
+                <div className="desc">Đăng ký tư vấn và học thử để được xếp lộ trình phù hợp và nhận ưu đãi.</div>
+              </div>
+              <div className="btn-part">
+                <ConsultTrigger className="readon banner-style uppercase">Đăng ký ngay</ConsultTrigger>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="rs-team" className="rs-team style1 gray-bg pt-94 pb-100 md-pt-64 md-pb-70">
+        <div className="container">
+          <HeadRow sub="Giáo viên" title="Đội Ngũ Giáo Viên" action={<Link href="/gioi-thieu/doi-ngu-giao-vien" className="readon">Xem tất cả</Link>} />
+          <SwiperRow perView={{ 0: 1, 576: 2, 992: 4 }} slides={TEACHERS.map((t) => <TeamCard key={t.name} teacher={t} />)} />
+        </div>
+      </div>
+
+      <div className="rs-testimonial home-style1 pt-100 pb-100 md-pt-70 md-pb-70">
+        <div className="container">
+          <SecTitle sub="Cảm nhận" title="Đối Tác Nói Gì Về VIETGEN" className="mb-50 md-mb-30 text-center" />
+          <SwiperRow
+            perView={{ 0: 1, 768: 2 }}
+            autoplayMs={6000}
+            pagination
+            slides={PARTNER_QUOTES.map((q) => (
+              <div className="testi-item" key={q.image}>
+                <div className="author-desc">
+                  <div className="desc">
+                    <img className="quote" src="/assets/images/testimonial/style5/quote2.png" alt="" />
+                    {q.text}
+                  </div>
+                  <div className="author-img"><img src={q.image} alt="" loading="lazy" /></div>
+                </div>
+                <div className="author-part">
+                  <span className="name">Đơn vị hợp tác</span>
+                  <span className="designation">{q.field}</span>
+                </div>
+              </div>
+            ))}
+          />
+        </div>
+      </div>
+
+      <div className="rs-partner pt-100 pb-100 md-pt-70 md-pb-70">
+        <div className="container">
+          <SecTitle2 lead="Đơn Vị" accent="Hợp Tác Đào Tạo" />
+          <SwiperRow
+            perView={{ 0: 2, 768: 3, 992: 5 }}
+            autoplayMs={2500}
+            slides={PARTNER_LOGOS.map((p) => (
+              <div className="partner-item" key={p.src}><img src={p.src} alt={p.alt} loading="lazy" /></div>
+            ))}
+          />
+        </div>
+      </div>
+
+      <div className="rs-counter ldp-counters pt-80 pb-80">
+        <div className="container"><Counters stats={STATS} /></div>
+      </div>
+
+      <div className="bg2">
+        <div id="rs-blog" className="rs-blog style1 pt-94 pb-100 md-pt-64 md-pb-70">
+          <div className="container">
+            <SecTitle sub="Tin tức" title="Bài Viết Mới Nhất" className="mb-60 md-mb-30 text-center" />
+            <div className="row">
+              <div className="col-lg-7 col-md-12 pr-75 md-pr-15 md-mb-50">
+                {posts.slice(0, 3).map((p, i) => (
+                  <div className={"row align-items-center no-gutter white-bg blog-item" + (i < 2 ? " mb-30" : "")} key={p.slug}>
+                    <div className="col-md-6">
+                      <div className="image-part"><Link href={`/tin-tuc/${p.slug}`}><img src={p.image} alt={p.imageAlt} loading="lazy" /></Link></div>
+                    </div>
+                    <div className="col-md-6">
+                      <div className="blog-content">
+                        <ul className="blog-meta"><li><i className="fa fa-user-o" /> {p.author}</li></ul>
+                        <h3 className="title"><Link href={`/tin-tuc/${p.slug}`}>{p.shortTitle}</Link></h3>
+                        <div className="btn-part"><Link className="readon-arrow" href={`/tin-tuc/${p.slug}`}>Đọc tiếp</Link></div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="col-lg-5 lg-pl-0">
+                {posts.slice(3, 6).map((p, i) => {
+                  const { month, day } = MONTHS(p.date);
+                  return (
+                    <div className={"events-short" + (i < 2 ? " mb-30" : "")} key={p.slug}>
+                      <div className="date-part"><span className="month">{month}</span><div className="date">{day}</div></div>
+                      <div className="content-part">
+                        <div className="categorie"><Link href="/tin-tuc">{p.category}</Link></div>
+                        <h4 className="title mb-0"><Link href={`/tin-tuc/${p.slug}`}>{p.shortTitle}</Link></h4>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+        <Newsletter title="Để Lại Số Điện Thoại, VIETGEN Gọi Tư Vấn" />
+      </div>
     </>
   );
 }

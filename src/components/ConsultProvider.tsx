@@ -2,12 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import ConsultModal from "@/components/ConsultModal";
+import ConsultModal, { type ConsultPrefill } from "@/components/ConsultModal";
 
 const AUTO_OPEN_KEY = "vg-consult-auto-opened";
 const AUTO_OPEN_DELAY_MS = 2500;
 
-type Ctx = { show: () => void; hide: () => void };
+type Ctx = { show: (prefill?: ConsultPrefill) => void; hide: () => void };
 const ConsultContext = createContext<Ctx | null>(null);
 
 export function useConsult() {
@@ -19,7 +19,11 @@ export function useConsult() {
 /** Giữ trạng thái đóng/mở của modal đăng ký tư vấn cho toàn site. */
 export default function ConsultProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const show = useCallback(() => setOpen(true), []);
+  const [prefill, setPrefill] = useState<ConsultPrefill | undefined>();
+  const show = useCallback((p?: ConsultPrefill) => {
+    setPrefill(p);
+    setOpen(true);
+  }, []);
   const hide = useCallback(() => setOpen(false), []);
   const pathname = usePathname();
 
@@ -45,7 +49,7 @@ export default function ConsultProvider({ children }: { children: ReactNode }) {
   return (
     <ConsultContext.Provider value={value}>
       {children}
-      <ConsultModal open={open} onClose={hide} />
+      <ConsultModal open={open} onClose={hide} prefill={prefill} />
     </ConsultContext.Provider>
   );
 }
