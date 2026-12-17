@@ -15,7 +15,7 @@ export default function TuyenDungPage() {
                     <li className="d-flex align-items-center">
                       <div className="posts-thumb">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -25,7 +25,7 @@ export default function TuyenDungPage() {
                       <div className="post-info">
                         <h4 className="entry-title">
                           <a
-                            href="https://www.facebook.com/vietgenacademy"
+                            href="https://www.facebook.com/vietgeneducation"
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -37,7 +37,7 @@ export default function TuyenDungPage() {
                     <li className="d-flex align-items-center">
                       <div className="posts-thumb">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -47,7 +47,7 @@ export default function TuyenDungPage() {
                       <div className="post-info">
                         <h4 className="entry-title">
                           <a
-                            href="https://www.facebook.com/vietgenacademy"
+                            href="https://www.facebook.com/vietgeneducation"
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -59,7 +59,7 @@ export default function TuyenDungPage() {
                     <li className="d-flex align-items-center">
                       <div className="posts-thumb">
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -69,7 +69,7 @@ export default function TuyenDungPage() {
                       <div className="post-info">
                         <h4 className="entry-title">
                           <a
-                            href="https://www.facebook.com/vietgenacademy"
+                            href="https://www.facebook.com/vietgeneducation"
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -111,7 +111,7 @@ export default function TuyenDungPage() {
                   </div>
                   <div className="post-footer">
                     <a
-                      href="https://www.facebook.com/vietgenacademy"
+                      href="https://www.facebook.com/vietgeneducation"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"
@@ -119,7 +119,7 @@ export default function TuyenDungPage() {
                       📂 Tải xuống thông tin tuyển dụng
                     </a>{" "}
                     <a
-                      href="https://www.facebook.com/vietgenacademy"
+                      href="https://www.facebook.com/vietgeneducation"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"
@@ -157,7 +157,7 @@ export default function TuyenDungPage() {
                   </div>
                   <div className="post-footer">
                     <a
-                      href="https://www.facebook.com/vietgenacademy"
+                      href="https://www.facebook.com/vietgeneducation"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"
@@ -165,7 +165,7 @@ export default function TuyenDungPage() {
                       📂 Tải xuống thông tin tuyển dụng
                     </a>{" "}
                     <a
-                      href="https://www.facebook.com/vietgenacademy"
+                      href="https://www.facebook.com/vietgeneducation"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"
@@ -203,7 +203,7 @@ export default function TuyenDungPage() {
                   </div>
                   <div className="post-footer">
                     <a
-                      href="https://www.facebook.com/vietgenacademy"
+                      href="https://www.facebook.com/vietgeneducation"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"
@@ -211,7 +211,7 @@ export default function TuyenDungPage() {
                       📂 Tải xuống thông tin tuyển dụng
                     </a>{" "}
                     <a
-                      href="https://www.facebook.com/vietgenacademy"
+                      href="https://www.facebook.com/vietgeneducation"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"

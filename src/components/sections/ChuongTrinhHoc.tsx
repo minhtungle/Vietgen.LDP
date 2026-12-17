@@ -163,33 +163,33 @@ export default function ChuongTrinhHoc() {
                     <table className="w-100 table table-bordered">
                       <tbody>
                         <tr>
-                          <td>Lộ trình Pre-Celpip</td>
-                          <td className="text-center">
-                            <span className="text-danger">20 buổi</span>
-                          </td>
-                        </tr>
-                        <tr>
                           <td>Lộ trình Clb 0 ➡️ Clb 2</td>
                           <td className="text-center">
-                            <span className="text-danger">36 buổi</span>
+                            <span className="text-danger">35 buổi</span>
                           </td>
                         </tr>
                         <tr>
                           <td>Lộ trình Clb 2 ➡️ Clb 4</td>
                           <td className="text-center">
-                            <span className="text-danger">39 buổi</span>
+                            <span className="text-danger">28 buổi</span>
                           </td>
                         </tr>
                         <tr>
                           <td>Lộ trình Clb 4 ➡️ Clb 6</td>
                           <td className="text-center">
-                            <span className="text-danger">39 buổi</span>
+                            <span className="text-danger">28 buổi</span>
                           </td>
                         </tr>
                         <tr>
                           <td>Lộ trình Clb 6 ➡️ Clb 8</td>
                           <td className="text-center">
-                            <span className="text-danger">39 buổi</span>
+                            <span className="text-danger">28 buổi</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Lộ trình Clb 8 ➡️ Clb 9+</td>
+                          <td className="text-center">
+                            <span className="text-danger">28 buổi</span>
                           </td>
                         </tr>
                       </tbody>
@@ -231,9 +231,9 @@ export default function ChuongTrinhHoc() {
                     <table className="w-100 table table-bordered">
                       <tbody>
                         <tr>
-                          <td>Lộ trình luyện đề</td>
+                          <td>Lộ trình ôn thi quốc tịch Canada/Mỹ</td>
                           <td className="text-center">
-                            <span className="text-danger">36 buổi</span>
+                            <span className="text-danger">18 buổi</span>
                           </td>
                         </tr>
                       </tbody>
@@ -282,6 +282,12 @@ export default function ChuongTrinhHoc() {
                           <td>Lộ trình luyện đề TELC/GOETHE - B2</td>
                           <td className="text-center">
                             <span className="text-danger">15 buổi</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Lộ trình luyện thi Leben in Deutschland (LiD)</td>
+                          <td className="text-center">
+                            <span className="text-danger">6 buổi</span>
                           </td>
                         </tr>
                       </tbody>
@@ -344,6 +350,18 @@ export default function ChuongTrinhHoc() {
                           <td>Lộ trình B2</td>
                           <td className="text-center">
                             <span className="text-danger">50 buổi</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Giao tiếp ngành Nails</td>
+                          <td className="text-center">
+                            <span className="text-danger">30 buổi</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Coaching 1-1</td>
+                          <td className="text-center">
+                            <span className="text-danger">Theo nhu cầu</span>
                           </td>
                         </tr>
                       </tbody>

@@ -37,7 +37,7 @@ export default function CauHoiThuongGapPage() {
                       <p>
                         Anh chị có thể{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary text-decoration-underline"
@@ -46,7 +46,7 @@ export default function CauHoiThuongGapPage() {
                         </a>{" "}
                         hoặc tham khảo mục{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary text-decoration-underline"
@@ -58,14 +58,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                         .
                       </p>
@@ -98,14 +98,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -137,14 +137,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -176,14 +176,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -215,14 +215,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -255,14 +255,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -294,14 +294,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -333,14 +333,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -373,14 +373,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -412,14 +412,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -458,14 +458,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyensinh@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyensinh@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -507,14 +507,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyendung@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyendung@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
@@ -553,14 +553,14 @@ export default function CauHoiThuongGapPage() {
                       </p>
                       <p>
                         Mọi thắc mắc xin vui lòng liên hệ: <br /> Hotline: (+9) 847-291-4353 <br />{" "}
-                        Gmail: tuyendung@vietgenacademy.edu.vn <br /> Facebook:{" "}
+                        Gmail: tuyendung@vietgeneducation.edu.vn <br /> Facebook:{" "}
                         <a
-                          href="https://www.facebook.com/vietgenacademy"
+                          href="https://www.facebook.com/vietgeneducation"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary"
                         >
-                          fb:vietgenacademy
+                          fb:vietgeneducation
                         </a>
                       </p>
                     </div>
