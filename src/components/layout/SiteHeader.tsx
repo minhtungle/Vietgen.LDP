@@ -2,225 +2,164 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import ConsultTrigger from "@/components/ui/ConsultTrigger";
+import { useEffect, useState } from "react";
+import { useConsult } from "@/components/ConsultProvider";
+import { CONTACT, NAV_ITEMS, type NavItem } from "@/data/site";
 
-type ActiveKey =
-  "trang_chu" | "gioi_thieu" | "chuong_trinh_hoc" | "cam_nhan_hoc_vien" | "tuyen_dung" | null;
+const MOBILE_BREAKPOINT = 992;
 
-function activeFor(pathname: string): { key: ActiveKey; sub?: string } {
-  if (pathname === "/") return { key: "trang_chu" };
-  if (pathname.startsWith("/gioi-thieu")) return { key: "gioi_thieu", sub: pathname };
-  if (pathname.startsWith("/chuong-trinh-hoc")) return { key: "chuong_trinh_hoc" };
-  if (pathname.startsWith("/cam-nhan-hoc-vien")) return { key: "cam_nhan_hoc_vien" };
-  if (pathname.startsWith("/tuyen-dung")) return { key: "tuyen_dung" };
-  return { key: null };
+function isActive(item: NavItem, pathname: string): boolean {
+  if (item.to === "/") return pathname === "/";
+  if (item.children) {
+    // Mục cha: sáng khi đang ở bất kỳ trang con nào (cùng tiền tố thư mục).
+    const root = "/" + item.to.split("/")[1];
+    return pathname === root || pathname.startsWith(root + "/");
+  }
+  return pathname === item.to || pathname.startsWith(item.to + "/");
 }
 
-const linkStyle = { fontSize: "14px" } as const;
-
+/** Thanh menu chính theo template VSTEP (rs-header). Menu con: hover trên desktop, chạm trên mobile. */
 export default function SiteHeader() {
   const pathname = usePathname();
-  const { key, sub } = activeFor(pathname);
+  const { show } = useConsult();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openKeys, setOpenKeys] = useState<string[]>([]);
+  const [sticky, setSticky] = useState(false);
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [fixed, setFixed] = useState(false);
-  const [navHeight, setNavHeight] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
-  const logoAreaRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLDivElement>(null);
-
-  // đóng menu khi chuyển trang
+  // Đổi trang thì đóng hết menu đang mở.
   useEffect(() => {
-    setMenuOpen(false);
-    setDropdownOpen(false);
+    setMobileOpen(false);
+    setOpenKeys([]);
   }, [pathname]);
 
-  // thanh menu dính trên cùng khi cuộn
   useEffect(() => {
-    const update = () => {
-      const topBar = document.querySelector<HTMLElement>(".top-bar")?.offsetHeight ?? 0;
-      const logoArea = logoAreaRef.current?.offsetHeight ?? 0;
-      setFixed(window.scrollY > topBar + logoArea);
-      setNavHeight(navRef.current?.offsetHeight ?? 0);
-      setIsMobile(window.innerWidth < 992);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    const onScroll = () => setSticky(window.scrollY > 120);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // bấm ra ngoài thì đóng dropdown
+  // Khóa cuộn nền khi menu mobile mở.
   useEffect(() => {
-    if (!dropdownOpen) return;
-    const close = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest(".nav-item.dropdown")) setDropdownOpen(false);
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
     };
-    document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
-  }, [dropdownOpen]);
+  }, [mobileOpen]);
+
+  const toggle = (key: string) =>
+    setOpenKeys((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]));
+
+  const renderItem = (item: NavItem, key: string, level: number) => {
+    const hasChildren = Boolean(item.children?.length);
+    const classes = [
+      hasChildren ? "menu-item-has-children" : "",
+      openKeys.includes(key) ? "vg-submenu-open" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return (
+      <li key={key} className={classes || undefined}>
+        <Link
+          href={item.to}
+          className={level === 0 && isActive(item, pathname) ? "vg-active" : undefined}
+          onClick={(e) => {
+            // Mobile: chạm mục có menu con thì mở menu con thay vì chuyển trang.
+            if (hasChildren && window.innerWidth < MOBILE_BREAKPOINT) {
+              e.preventDefault();
+              toggle(key);
+            }
+          }}
+        >
+          {item.label}
+        </Link>
+        {hasChildren && (
+          <ul className="sub-menu">
+            {item.children!.map((c) => renderItem(c, `${key}/${c.label}`, level + 1))}
+          </ul>
+        )}
+      </li>
+    );
+  };
 
   return (
-    <header id="header" className="header-one" style={{ marginBottom: fixed ? navHeight : 0 }}>
-      <div className="bg-white">
-        <div className="container">
-          <div className="logo-area" ref={logoAreaRef}>
-            <div className="row align-items-center">
-              <div className="logo col-lg-3 text-center text-lg-left mb-3 mb-md-5 mb-lg-0">
-                <Link className="d-block" href="/">
-                  <img
-                    className="logo"
-                    loading="lazy"
-                    src="/images/header-logo.png"
-                    alt="VIETGEN"
-                  />
-                </Link>
-              </div>
-
-              <div className="col-lg-9 header-right">
-                <ul className="top-info-box">
+    <div className="full-width-header header-style1 home1-modifiy">
+      <header id="rs-header" className="rs-header">
+        <div className="topbar-area dark-parimary-bg">
+          <div className="container">
+            <div className="row y-middle">
+              <div className="col-md-7">
+                <ul className="topbar-contact">
                   <li>
-                    <div className="info-box">
-                      <div className="info-box-content">
-                        <p className="info-box-title text-sm-left text-center">Tuyển sinh</p>
-                        <p className="info-box-subtitle text-sm-left text-center">
-                          tuyensinh@vietgeneducation.edu.vn
-                        </p>
-                      </div>
-                    </div>
+                    <i className="flaticon-email" />
+                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                   </li>
-                  <li className="last">
-                    <div className="info-box last">
-                      <div className="info-box-content">
-                        <p className="info-box-title text-sm-left text-center">Tuyển dụng</p>
-                        <p className="info-box-subtitle text-sm-left text-center">
-                          tuyendung@vietgeneducation.edu.vn
-                        </p>
-                      </div>
-                    </div>
+                  <li>
+                    <i className="flaticon-location" />
+                    {CONTACT.locations}
+                  </li>
+                </ul>
+              </div>
+              <div className="col-md-5 text-end">
+                <ul className="topbar-right">
+                  <li className="login-register">
+                    <i className="fa fa-phone" />
+                    Hotline: <a href={`tel:${CONTACT.phoneRaw}`}>{CONTACT.phone}</a>
                   </li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className={"site-navigation" + (fixed ? " navbar-fixed" : "")} ref={navRef}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <nav className="navbar navbar-expand-lg navbar-dark p-0">
-                <button
-                  className="navbar-toggler"
-                  type="button"
-                  aria-controls="navbar-collapse"
-                  aria-expanded={menuOpen}
-                  aria-label="Toggle navigation"
-                  onClick={() => setMenuOpen((o) => !o)}
-                >
-                  <span className="navbar-toggler-icon"></span>
-                </button>
-
-                <div
-                  id="navbar-collapse"
-                  className={"collapse navbar-collapse" + (menuOpen ? " show" : "")}
-                  style={isMobile ? { maxHeight: `calc(100vh - ${navHeight}px)` } : undefined}
-                >
-                  <ul className="nav navbar-nav mr-auto">
-                    <li
-                      className={"nav-item" + (key === "trang_chu" ? " active" : "")}
-                      data-site="trangchu"
-                    >
-                      <Link href="/" className="nav-link" style={linkStyle}>
-                        Trang chủ
-                      </Link>
-                    </li>
-
-                    <li
-                      className={"nav-item dropdown" + (key === "gioi_thieu" ? " active" : "")}
-                      data-site="gioi_thieu"
-                    >
-                      <a
-                        className="nav-link dropdown-toggle"
-                        role="button"
-                        tabIndex={0}
-                        aria-expanded={dropdownOpen}
-                        style={linkStyle}
-                        onClick={() => setDropdownOpen((o) => !o)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            setDropdownOpen((o) => !o);
-                          }
-                        }}
-                      >
-                        Giới thiệu&ensp;<i className="fa fa-angle-down"></i>
-                      </a>
-                      <ul className={"dropdown-menu" + (dropdownOpen ? " show" : "")} role="menu">
-                        <li className={sub === "/gioi-thieu/ve-chung-toi" ? "active" : undefined}>
-                          <Link href="/gioi-thieu/ve-chung-toi">Về chúng tôi</Link>
-                        </li>
-                        <li
-                          className={
-                            sub === "/gioi-thieu/cau-hoi-thuong-gap" ? "active" : undefined
-                          }
-                        >
-                          <Link href="/gioi-thieu/cau-hoi-thuong-gap">Câu hỏi thường gặp</Link>
-                        </li>
-                      </ul>
-                    </li>
-
-                    <li
-                      className={"nav-item" + (key === "chuong_trinh_hoc" ? " active" : "")}
-                      data-site="chuong_trinh_hoc"
-                    >
-                      <Link
-                        href="/chuong-trinh-hoc/tieng-anh/giao-tiep"
-                        className="nav-link"
-                        style={linkStyle}
-                      >
-                        <span className="fa-fade" style={{ fontSize: "larger" }}>
-                          🎁
-                        </span>{" "}
-                        Chương trình học
-                      </Link>
-                    </li>
-
-                    <li
-                      className={"nav-item" + (key === "cam_nhan_hoc_vien" ? " active" : "")}
-                      data-site="cam_nhan_hoc_vien"
-                    >
-                      <Link href="/cam-nhan-hoc-vien" className="nav-link" style={linkStyle}>
-                        Cảm nhận học viên
-                      </Link>
-                    </li>
-
-                    <li
-                      className={"nav-item" + (key === "tuyen_dung" ? " active" : "")}
-                      data-site="tuyen_dung"
-                    >
-                      <Link href="/tuyen-dung" className="nav-link" style={linkStyle}>
-                        Tuyển dụng
-                      </Link>
-                    </li>
-                    <li className="nav-item">
-                      <ConsultTrigger className="nav-link text-danger font-weight-bold" style={{ ...linkStyle, cursor: "pointer" }}>
-                        Đăng ký tư vấn
-                      </ConsultTrigger>
-                    </li>
-                  </ul>
+        {/* Khi header chuyển sang fixed nó rời khỏi luồng; khối này giữ chỗ để nội dung không nhảy. */}
+        {sticky && <div className="vg-sticky-spacer" aria-hidden="true" />}
+        <div className={`menu-area menu-sticky${sticky ? " sticky" : ""}`}>
+          <div className="container">
+            <div className="row y-middle">
+              <div className="col-lg-2 col-6">
+                <div className="logo-cat-wrap">
+                  <div className="logo-part">
+                    <Link href="/">
+                      <img src="/assets/images/vstep/logo-horizontal.png" alt="VIETGEN" />
+                    </Link>
+                  </div>
                 </div>
-              </nav>
+              </div>
+
+              <div className="col-lg-8 col-6 text-end">
+                <div className="rs-menu-area">
+                  <div className="main-menu">
+                    <div className="mobile-menu">
+                      <button
+                        type="button"
+                        className="rs-menu-toggle"
+                        aria-label="Mở menu"
+                        aria-expanded={mobileOpen}
+                        onClick={() => setMobileOpen((v) => !v)}
+                      >
+                        <i className={`fa ${mobileOpen ? "fa-times" : "fa-bars"}`} />
+                      </button>
+                    </div>
+                    <nav className={`rs-menu${mobileOpen ? " rs-menu-open" : ""}`}>
+                      <ul className="nav-menu">
+                        {NAV_ITEMS.map((item) => renderItem(item, item.label, 0))}
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-2 text-end relative d-none d-lg-block">
+                <button type="button" className="vg-header-cta" onClick={show}>
+                  <span className="vg-header-cta-text">Đăng Ký Ngay</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 }

@@ -1,0 +1,36 @@
+/* Phần bổ sung cho khung VSTEP trong dự án LDP (menu 7 mục, menu cấp 3, hiệu ứng thay FA6). */
+/* menu 7 mục: không xuống dòng, thu nhỏ khoảng cách (VSTEP gốc chỉ có 6 mục ngắn) */
+@media (min-width: 992px) {
+  .full-width-header.home1-modifiy .rs-header .menu-area .rs-menu-area .main-menu .rs-menu ul.nav-menu > li { margin-right: 4px !important; }
+  .full-width-header.home1-modifiy .rs-header .menu-area .rs-menu-area .main-menu .rs-menu ul.nav-menu > li > a { white-space: nowrap; padding-left: 9px !important; padding-right: 9px !important; font-size: 14px; }
+  .full-width-header.home1-modifiy .rs-header .menu-area .rs-menu-area .main-menu .rs-menu ul.nav-menu > li.menu-item-has-children > a { padding-right: 20px !important; }
+  .rs-menu ul.nav-menu .sub-menu li a { white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .full-width-header.home1-modifiy .rs-header .menu-area .rs-menu-area .main-menu .rs-menu ul.nav-menu > li { margin-right: 0 !important; }
+  .full-width-header.home1-modifiy .rs-header .menu-area .rs-menu-area .main-menu .rs-menu ul.nav-menu > li > a { padding-left: 5px !important; padding-right: 5px !important; font-size: 12.5px; }
+  .full-width-header.home1-modifiy .rs-header .menu-area .rs-menu-area .main-menu .rs-menu ul.nav-menu > li.menu-item-has-children > a { padding-right: 14px !important; }
+}
+
+/* menu cấp 3 (Chương trình ▸ Tiếng Anh/Tiếng Đức ▸ nhóm): template VSTEP chỉ tuyên bố 2 cấp */
+@media (min-width: 992px) {
+  .rs-menu .nav-menu .sub-menu li.menu-item-has-children { position: relative; }
+  .rs-menu .nav-menu .sub-menu li.menu-item-has-children > .sub-menu { top: 0; left: 100%; width: 200px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .rs-menu .nav-menu .sub-menu li.menu-item-has-children:hover > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+  .rs-menu .nav-menu .sub-menu li.menu-item-has-children > a::after { content: "\203A"; float: right; font-size: 18px; line-height: 1; }
+  .rs-menu .nav-menu > li.menu-item-has-children:last-child .sub-menu li.menu-item-has-children > .sub-menu { left: auto; right: 100%; }
+}
+@media (max-width: 991px) {
+  .rs-menu.rs-menu-open .nav-menu .sub-menu li.vg-submenu-open > .sub-menu { display: block; background: #eef0fb; }
+  .rs-menu.rs-menu-open .nav-menu .sub-menu li.menu-item-has-children > a::after { content: "+"; float: right; font-weight: 700; }
+  .rs-menu.rs-menu-open .nav-menu .sub-menu li.vg-submenu-open > a::after { content: "\2013"; }
+  .rs-menu.rs-menu-open .nav-menu .sub-menu .sub-menu li a { padding-left: 50px; }
+}
+
+/* Thay cho hiệu ứng .fa-fade của Font Awesome 6 (các trang cũ còn dùng, sẽ bỏ ở P3). */
+.fa-fade { animation: vg-fade 2s ease-in-out infinite; }
+@keyframes vg-fade { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .fa-fade { animation: none; } }
+
+/* Mục chỉ có chữ (không phải liên kết) trong cột footer, vd. danh sách cơ sở. */
+.rs-footer .footer-top .site-map li { color: #e8e8e8; }

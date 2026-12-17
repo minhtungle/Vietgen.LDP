@@ -1,66 +1,98 @@
-import { FACEBOOK_URL } from "@/lib/config";
-
-const SOCIALS = [
-  { label: "Facebook", icon: "fab fa-facebook-f" },
-  { label: "Twitter", icon: "fab fa-twitter" },
-  { label: "Instagram", icon: "fab fa-instagram" },
-];
+import Link from "next/link";
+import { CONTACT, FOOTER_LINKS } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer id="footer" className="footer bg-overlay">
-      <div className="footer-main">
+    <footer id="rs-footer" className="rs-footer">
+      <div className="footer-top">
         <div className="container">
-          <div className="row justify-content-between">
-            <div className="col-lg-4 col-md-6 footer-widget footer-about">
-              <h3 className="widget-title">Doanh nghiệp</h3>
-              <img
-                loading="lazy"
-                width="200px"
-                className="footer-logo"
-                src="/images/footer-logo.png"
-                alt="Constra"
-              />
-              <div className="footer-social">
-                <ul>
-                  {SOCIALS.map((s) => (
-                    <li key={s.label}>
-                      <a
-                        href={FACEBOOK_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={s.label}
-                      >
-                        <i className={s.icon}></i>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+          <div className="row">
+            <div className="col-lg-3 col-md-12 col-sm-12 footer-widget md-mb-50">
+              <h4 className="widget-title">Khám Phá</h4>
+              <ul className="site-map">
+                {FOOTER_LINKS.explore.map((l) => (
+                  <li key={l.to}>
+                    <Link href={l.to}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-lg-3 col-md-12 col-sm-12 footer-widget md-mb-50">
+              <h4 className="widget-title">Chương Trình</h4>
+              <ul className="site-map">
+                {FOOTER_LINKS.programs.map((l) => (
+                  <li key={l.to}>
+                    <Link href={l.to}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-lg-3 col-md-12 col-sm-12 footer-widget md-mb-50">
+              <h4 className="widget-title">Cơ Sở</h4>
+              <ul className="site-map">
+                {FOOTER_LINKS.branches.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-lg-3 col-md-12 col-sm-12 footer-widget">
+              <h4 className="widget-title">Liên Hệ</h4>
+              <ul className="address-widget">
+                <li>
+                  <i className="flaticon-location" />
+                  <div className="desc">{CONTACT.locations}</div>
+                </li>
+                <li>
+                  <i className="flaticon-call" />
+                  <div className="desc">
+                    <a href={`tel:${CONTACT.phoneRaw}`}>{CONTACT.phone}</a>
+                  </div>
+                </li>
+                <li>
+                  <i className="flaticon-email" />
+                  <div className="desc">
+                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <div className="container">
+          <div className="row y-middle">
+            <div className="col-lg-4 md-mb-20">
+              <div className="footer-logo md-text-center">
+                <Link href="/">
+                  <img src="/assets/images/vstep/logo-horizontal-white.png" alt="VIETGEN" />
+                </Link>
               </div>
             </div>
-
-            <div className="col-lg-3 col-md-6 footer-widget mt-5 mt-md-0">
-              <h3 className="widget-title">Giờ làm việc</h3>
-              <div className="working-hours text-justify">Tổng đài giải đáp mọi thắc mắc 24/7.</div>
+            <div className="col-lg-4 md-mb-20">
+              <div className="copyright text-center md-text-start">
+                <p>&copy; 2026 VIETGEN Language Education. All Rights Reserved.</p>
+              </div>
             </div>
-
-            <div className="col-lg-4 col-md-6 mt-5 mt-lg-0 footer-widget">
-              <h3 className="widget-title">Liên hệ</h3>
-              <ul className="list-arrow">
+            <div className="col-lg-4 text-end md-text-start">
+              <ul className="footer-social">
                 <li>
-                  <a href="mailto:tuyensinh@vietgeneducation.edu.vn">
-                    📧 tuyensinh@vietgeneducation.edu.vn
+                  <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i className="fa fa-facebook" />
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:tuyendung@vietgeneducation.edu.vn">
-                    📧 tuyendung@vietgeneducation.edu.vn
+                  <a href={CONTACT.zalo} target="_blank" rel="noopener noreferrer" aria-label="Zalo">
+                    <i className="fa fa-comments" />
                   </a>
                 </li>
                 <li>
-                  <a href="/#">
-                    🏢 Tầng 24 tòa văn phòng A3 - Chung cư Ecolife - 58 Tố Hữu - Nam Từ Liêm - Hà
-                    Nội
+                  <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <i className="fa fa-whatsapp" />
                   </a>
                 </li>
               </ul>

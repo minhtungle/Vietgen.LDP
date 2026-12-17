@@ -20,7 +20,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_lv1_noidung_1"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Tôi muốn đăng ký học thì làm như thế nào ?
@@ -77,7 +77,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_2"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Làm sao để thanh toán ?
@@ -116,7 +116,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_3"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Mình đang mất gốc thì học như thế nào để giao tiếp thành thạo ?
@@ -155,7 +155,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Học xong một khóa ở bên mình thì có được cấp bằng chứng nhận hoàn thành
@@ -194,7 +194,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4__2"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Mình đang mất gốc thì học như thế nào để giao tiếp thành thạo ?
@@ -233,7 +233,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4__3"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Em không có nhiều tiền để học tiếng Đức nên chị chỉ em cách tự học được
@@ -273,7 +273,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4__4"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Muốn học chủ yếu về giao tiếp, vậy nếu chỉ học A1 có đủ không ?
@@ -312,7 +312,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4__5"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Trung tâm có nhận luyện riêng các kỹ năng như nói và viết không ạ, em đã
@@ -351,7 +351,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4__6"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Có khóa nào giao tiếp chuyên sâu cho người làm Nails không ?
@@ -391,7 +391,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4__7"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Mình muống định cư ở Đức hiện tại nên thi kì thi nào ?
@@ -430,7 +430,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_4__8"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Bằng cấp loại gì thì sang được Đức và chi phí khoảng bao nhiêu ?
@@ -484,7 +484,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_lv1_noidung_1__2"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Tôi muốn tìm hiểu về các vị trí mà trung tâm đang tuyển dụng ?
@@ -525,7 +525,7 @@ export default function CauHoiThuongGapPage() {
                     <h2 className="mb-0">
                       <CollapseToggle
                         target="cau_hoi_thuong_gap_collapse_noidung_2__2"
-                        className="btn btn-block text-left"
+                        className="btn w-100 text-start"
                         type="button"
                       >
                         🤔 Điều kiện để trở thành giáo viên của trung tâm là gì ?

@@ -1,0 +1,1911 @@
+/* Bù các hành vi mà bản jQuery xử lý bằng JS, nay React không còn plugin đó. */
+
+/* Nút bấm đóng vai trò link: kế thừa kiểu của thẻ <a> tương ứng trong template.
+   Các quy tắc gốc viết cho `a.apply-btn` nên <button> không tự nhận được. */
+button.apply-btn,
+button.readon {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+.topbar-area .topbar-right li.btn-part button.apply-btn {
+    display: inline-block;
+    background: #0b0c51;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 30px;
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+.topbar-area .topbar-right li.btn-part button.apply-btn:hover {
+    background: #ff6f2a;
+    color: #ffffff;
+}
+
+/* Menu mobile: rsmenu-main.js trước đây tự chèn, nay điều khiển bằng state */
+@media only screen and (max-width: 991px) {
+    .rs-menu .nav-menu {
+        display: none;
+    }
+    /* CSS gốc của template đặt .rs-menu thành absolute rộng ~165px (jQuery sẽ
+       chỉnh lại lúc chạy). Không có jQuery thì panel bị bó trong khung hẹp đó,
+       nên trả .rs-menu về static và cho panel bám theo .menu-area. */
+    .menu-area {
+        position: relative;
+    }
+    .rs-menu-area,
+    .rs-menu-area .main-menu,
+    .rs-menu-area .main-menu .rs-menu {
+        position: static;
+        width: auto;
+    }
+    /* Cột chứa menu là col-6 trên mobile; để panel trải hết chiều ngang thì
+       chính nó phải là mốc neo, nếu không panel chỉ rộng bằng nửa màn hình. */
+    .menu-area .row > [class*="col-"] {
+        position: static;
+    }
+    .rs-menu.rs-menu-open .nav-menu {
+        display: block;
+        background: #ffffff;
+        position: absolute;
+        left: 0;
+        right: 0;
+        width: 100%;
+        top: 100%;
+        z-index: 999;
+        max-height: 70vh;
+        overflow-y: auto;
+        text-align: left;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    .rs-menu.rs-menu-open .nav-menu > li {
+        display: block;
+        margin-right: 0 !important;
+        border-bottom: 1px solid #eef0f6;
+        text-align: left;
+    }
+    .rs-menu.rs-menu-open .nav-menu > li > a {
+        display: block;
+        padding: 14px 20px;
+        height: auto;
+        line-height: 1.5;
+    }
+    /* Menu con chỉ mở khi người dùng chạm vào mục cha */
+    .rs-menu.rs-menu-open .nav-menu .sub-menu {
+        display: none;
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        background: #f7f8fc;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+    .rs-menu.rs-menu-open .nav-menu > li.vg-submenu-open > .sub-menu {
+        display: block;
+    }
+    .rs-menu.rs-menu-open .nav-menu .sub-menu li a {
+        padding: 11px 32px;
+        height: auto;
+        line-height: 1.5;
+    }
+    /* Dấu + báo mục có menu con. Template gốc cũng chèn một dấu qua
+       .menu-item-has-children::before nên phải tắt đi, tránh hiện hai lần. */
+    .rs-menu.rs-menu-open .nav-menu > li.menu-item-has-children::before,
+    .rs-menu.rs-menu-open .nav-menu > li.menu-item-has-children > a::before {
+        content: none !important;
+    }
+    .rs-menu.rs-menu-open .nav-menu > li.menu-item-has-children > a::after {
+        content: "+";
+        float: right;
+        font-weight: 700;
+    }
+    .rs-menu.rs-menu-open .nav-menu > li.vg-submenu-open > a::after {
+        content: "\2013";
+    }
+    .mobile-menu .rs-menu-toggle {
+        background: transparent;
+        border: none;
+        font-size: 22px;
+        color: #0b0c51;
+        padding: 10px;
+    }
+}
+
+/* Menu con trên desktop: thay hiệu ứng hover của jQuery bằng CSS thuần.
+   CSS gốc của template không đặt position/width cho .sub-menu (jQuery lo việc đó
+   lúc chạy), nên phải khai báo ở đây, nếu không các mục sẽ dàn ngang cả màn hình. */
+@media only screen and (min-width: 992px) {
+    .rs-menu .nav-menu > li.menu-item-has-children {
+        position: relative;
+    }
+    .rs-menu .nav-menu .sub-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 240px;
+        text-align: left;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .rs-menu .nav-menu .sub-menu li {
+        display: block;
+        width: 100%;
+        margin-right: 0 !important;
+    }
+    .rs-menu .nav-menu .sub-menu li a {
+        display: block;
+        white-space: nowrap;
+    }
+    /* Mục cuối cùng: thả menu con sang trái để không tràn khỏi màn hình */
+    .rs-menu .nav-menu > li.menu-item-has-children:last-child > .sub-menu {
+        left: auto;
+        right: 0;
+    }
+    .rs-menu .nav-menu > li.menu-item-has-children:hover > .sub-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    .mobile-menu {
+        display: none;
+    }
+}
+
+/* Nút lên đầu trang: trước do plugins.js điều khiển */
+#scrollUp {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #0b0c51;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 998;
+}
+#scrollUp.vg-scroll-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Swiper: giữ khoảng cách giống owl-carousel cũ */
+.swiper {
+    padding-bottom: 10px;
+}
+.swiper .swiper-button-next,
+.swiper .swiper-button-prev {
+    color: #0b0c51;
+}
+.swiper .swiper-pagination-bullet-active {
+    background: #ff6f2a;
+}
+
+/* Trang 404 */
+.vg-notfound {
+    text-align: center;
+    padding: 90px 20px;
+}
+.vg-notfound h2 {
+    font-size: 72px;
+    color: #0b0c51;
+    margin-bottom: 10px;
+}
+
+/* Thanh liên hệ trên cùng nổi lên trên lớp phủ của popup đăng ký.
+   Popup phủ một lớp tối lên cả trang, làm email và số hotline chìm hẳn, đúng
+   lúc khách đang cân nhắc liên hệ. Cho topbar nằm trên lớp phủ để các thông tin
+   này luôn đọc được. */
+.topbar-area {
+    position: relative;
+    z-index: 2001;
+}
+/* Nút đóng popup phải nằm trên topbar, nếu không sẽ bị topbar che mất. */
+.vg-popup-close {
+    z-index: 2002;
+}
+
+/* Logo chữ Zalo: giữ khoảng thở với viền nút trên màn hình nhỏ. */
+@media only screen and (max-width: 767px) {
+    .vg-float-zalo svg {
+        width: 32px;
+        height: 15px;
+    }
+}
+
+/* ===== Icon và dấu đầu dòng trên nền tối =====
+   Template gốc đặt các chi tiết này màu navy #0b0c51 hoặc xám #505050, vốn hợp
+   với nền trắng. Ở footer, topbar và popup thì nền cũng là navy nên chúng chìm
+   hẳn (tương phản chỉ 1.0-1.6). Đổi sang vàng nhấn và trắng để nổi rõ. */
+
+/* Dấu đầu dòng ở footer */
+#rs-footer .site-map li::before {
+    background: #ffc107 !important;
+}
+
+/* Icon liên hệ ở footer: vị trí, điện thoại, email.
+   Đây là font-icon nên ký tự được vẽ trong ::before; đặt màu trên thẻ <i>
+   không ăn, phải nhắm thẳng vào pseudo-element. */
+#rs-footer .address-widget li i,
+#rs-footer .address-widget li i::before {
+    color: #ffc107 !important;
+}
+
+/* Icon ở thanh trên cùng */
+.topbar-area .topbar-right .fa-phone,
+.topbar-area .topbar-right .fa-phone::before,
+.topbar-area .topbar-contact li i,
+.topbar-area .topbar-contact li i::before {
+    color: #ffc107 !important;
+}
+
+/* Icon khiên "thông tin được bảo mật" trong popup đăng ký */
+.vg-popup-note i {
+    color: #ff6f2a !important;
+}
+
+/* ===== Font tiếng Việt =====
+   Be Vietnam Pro thiết kế riêng cho tiếng Việt, dấu đặt cân đối. Font cũ
+   (Rubik, Nunito) không tải bộ ký tự tiếng Việt nên chữ có dấu bị thay bằng
+   font hệ thống, gây lệch nét giữa chữ có dấu và không dấu. */
+body,
+input,
+textarea,
+select,
+button {
+    font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Ngắt dòng cân xứng =====
+   text-wrap: balance chia đều chữ cho các dòng của tiêu đề ngắn, tránh dòng
+   cuối chỉ còn một hai từ. Trình duyệt cũ bỏ qua thuộc tính này, chữ vẫn hiển
+   thị bình thường. */
+h1, h2, h3, h4, h5, h6,
+.title, .sec-title .title, .sec-title2 .title,
+.page-title, .vg-test-heading, .widget-title {
+    text-wrap: balance;
+}
+
+/* Đoạn văn dài dùng pretty: giữ nhịp dòng tự nhiên nhưng không để dòng cuối
+   mồ côi một từ. */
+p, .desc, .sub-text, .vg-test-lead, .vg-question-title, .vg-review-q {
+    text-wrap: pretty;
+}
+
+/* Không tách những cụm luôn đi liền nhau xuống hai dòng */
+.topbar-contact li,
+#rs-footer .address-widget li .desc,
+.vg-score-course span {
+    overflow-wrap: break-word;
+}
+
+/* Số điện thoại và email không bao giờ bị ngắt giữa chừng */
+a[href^="tel:"],
+a[href^="mailto:"] {
+    white-space: nowrap;
+}
+
+/* Cột "Liên Hệ" ở footer vốn rộng 3/12, quá hẹp cho địa chỉ dài và email nên
+   cả hai đều bị bẻ đôi. Nới cột này rộng hơn và thu hẹp ba cột còn lại - danh
+   sách link ở đó đều ngắn nên không ảnh hưởng. */
+@media only screen and (min-width: 992px) {
+    #rs-footer .footer-top .footer-widget:nth-child(1),
+    #rs-footer .footer-top .footer-widget:nth-child(2),
+    #rs-footer .footer-top .footer-widget:nth-child(3) {
+        flex: 0 0 auto;
+        width: 21%;
+    }
+    #rs-footer .footer-top .footer-widget:nth-child(4) {
+        flex: 0 0 auto;
+        width: 37%;
+    }
+}
+
+/* Giữ cỡ chữ đồng đều giữa ba dòng liên hệ; trước đây email bị thu nhỏ riêng
+   nên nhìn lệch hẳn so với địa chỉ và số điện thoại. */
+#rs-footer .address-widget li .desc,
+#rs-footer .address-widget li .desc a {
+    font-size: 15px;
+}
+/* Không bẻ địa chỉ và email giữa chừng khi cột đã đủ rộng */
+#rs-footer .address-widget li .desc {
+    white-space: nowrap;
+}
+@media only screen and (max-width: 1199px) {
+    /* Màn hình hẹp thì đành cho xuống dòng, nhưng ngắt theo từ chứ không
+       cắt giữa tên miền. */
+    #rs-footer .address-widget li .desc {
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+}
+
+/* Đoạn mô tả dưới tiêu đề section: giới hạn bề ngang cho dễ đọc.
+   Dòng dài gần 1300px khiến mắt khó bắt được đầu dòng kế tiếp; khoảng 70-75
+   ký tự mỗi dòng là dễ đọc nhất. */
+.sec-title .desc,
+.sec-title2 .desc,
+.sec-title3 .desc {
+    max-width: 760px;
+}
+.sec-title.text-center .desc,
+.sec-title2.text-center .desc,
+.sec-title3.text-center .desc,
+.text-center > .desc {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== Con trỏ chuột tuỳ chỉnh =====
+   Một chấm nhỏ bám sát chuột và một quầng sáng mờ chạy theo sau. Quầng dùng
+   nền mờ thay vì viền đậm nên không che chữ bên dưới, nhẹ nhàng hơn kiểu vòng
+   tròn viền to. Chỉ bật khi body có class vg-cursor-on. */
+.vg-cursor-dot,
+.vg-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    will-change: transform;
+}
+.vg-cursor-dot {
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    background: #ff6f2a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+    transition: opacity 0.2s ease, width 0.18s ease, height 0.18s ease, margin 0.18s ease;
+}
+.vg-cursor-ring {
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    background: rgba(11, 12, 81, 0.1);
+    border: 1px solid rgba(11, 12, 81, 0.25);
+    border-radius: 50%;
+    transition: width 0.25s cubic-bezier(0.2, 0.8, 0.3, 1),
+                height 0.25s cubic-bezier(0.2, 0.8, 0.3, 1),
+                margin 0.25s cubic-bezier(0.2, 0.8, 0.3, 1),
+                border-color 0.25s ease, background-color 0.25s ease, opacity 0.2s ease;
+}
+/* Di qua nút hoặc link: quầng nở rộng, chấm thu nhỏ lại nhường chỗ */
+.vg-cursor-ring.vg-cursor-hover {
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    background: rgba(255, 111, 42, 0.16);
+    border-color: rgba(255, 111, 42, 0.5);
+}
+/* Nhấn chuột: quầng co lại một nhịp */
+.vg-cursor-ring.vg-cursor-down {
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    background: rgba(255, 111, 42, 0.3);
+    border-color: rgba(255, 111, 42, 0.7);
+}
+
+/* Ẩn con trỏ mặc định khi con trỏ tuỳ chỉnh đang chạy.
+   Vẫn giữ con trỏ text trong ô nhập liệu để người dùng biết chỗ gõ chữ. */
+body.vg-cursor-on,
+body.vg-cursor-on a,
+body.vg-cursor-on button,
+body.vg-cursor-on label,
+body.vg-cursor-on select,
+body.vg-cursor-on [role="button"] {
+    cursor: none;
+}
+body.vg-cursor-on input:not([type="submit"]):not([type="button"]),
+body.vg-cursor-on textarea {
+    cursor: text;
+}
+
+/* Máy cảm ứng hoặc người dùng bật giảm chuyển động: không hiện gì cả */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .vg-cursor-dot,
+    .vg-cursor-ring {
+        display: none;
+    }
+}
+
+/* ===== Giới thiệu + Lịch khai giảng (ngay sau banner) =====
+   Hai phần đặt cạnh nhau: nội dung giới thiệu bên trái, lịch khai giảng dạng
+   hộp bên phải. Trên mobile thì xếp dọc. */
+.vg-intro-schedule {
+    background: #eef6f7;
+}
+.vg-intro-schedule .about-part .desc {
+    max-width: 100%;
+}
+
+.vg-schedule-box {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(11, 12, 81, 0.1);
+}
+.vg-schedule-title {
+    background: #0b0c51;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 18px 20px;
+}
+.vg-schedule-list {
+    list-style: none;
+    margin: 0;
+    padding: 14px 18px 4px;
+}
+.vg-schedule-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #eef0f6;
+}
+.vg-schedule-list li:last-child {
+    border-bottom: none;
+}
+.vg-schedule-date {
+    flex: 0 0 auto;
+    min-width: 54px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0b0c51;
+    line-height: 1.2;
+    padding-right: 14px;
+    border-right: 2px solid #e8ebf3;
+}
+.vg-schedule-date span {
+    display: block;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ff6f2a;
+    line-height: 1.1;
+}
+.vg-schedule-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #444444;
+}
+.vg-schedule-cta {
+    display: block;
+    width: calc(100% - 36px);
+    margin: 10px 18px 20px;
+    text-align: center;
+}
+
+@media only screen and (max-width: 991px) {
+    .vg-schedule-title {
+        font-size: 16px;
+        padding: 15px 18px;
+    }
+    .vg-schedule-date span {
+        font-size: 23px;
+    }
+}
+
+
+/* Thông báo của form đăng ký nhanh ở dải CTA (nền navy nên chữ phải sáng). */
+.vg-quick-msg {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.vg-quick-msg-ok {
+    color: #ffc107;
+}
+.vg-quick-msg-error {
+    color: #ff9a8a;
+}
+.newsletter-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Dòng bản quyền ở footer: giữ trên một dòng, không bẻ đôi câu.
+   Cột giữa hẹp nên chữ bị xuống dòng giữa "All" và "Rights Reserved". */
+#rs-footer .footer-bottom .copyright p {
+    white-space: nowrap;
+    margin-bottom: 0;
+}
+@media only screen and (max-width: 991px) {
+    /* Màn hình hẹp thì cho xuống dòng, nếu không chữ sẽ tràn khỏi khung. */
+    #rs-footer .footer-bottom .copyright p {
+        white-space: normal;
+    }
+}
+
+/* ===== Nút Đăng Ký ở thanh menu =====
+   Thay cho nút tìm kiếm và nút gạch ngang vốn chỉ dẫn tới trang test. */
+.vg-header-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: #ff6f2a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 12px 26px;
+    border-radius: 28px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(255, 111, 42, 0.35);
+    animation: vgNavPulse 2.4s ease-in-out infinite;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.vg-header-cta-text {
+    position: relative;
+    z-index: 2;
+}
+.vg-header-cta:hover {
+    transform: translateY(-2px);
+    background: #e85f1c;
+    box-shadow: 0 6px 18px rgba(255, 111, 42, 0.45);
+    animation: none;
+    color: #ffffff;
+}
+.vg-header-cta:active {
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .vg-header-cta {
+        animation: none;
+    }
+}
+
+/* Thanh menu có 6 mục cộng nút đăng ký nên thiếu chỗ: cột menu 8/12 chỉ được
+   847px trong khi các mục cần 861px, khiến "Liên hệ" rớt xuống hàng dưới.
+   Nới cột menu và thu cột logo + cột nút lại cho vừa. */
+@media only screen and (min-width: 992px) {
+    .menu-area .row > .col-lg-2:first-child {
+        flex: 0 0 auto;
+        width: 13%;
+    }
+    .menu-area .row > .col-lg-8 {
+        flex: 0 0 auto;
+        width: 74%;
+    }
+    .menu-area .row > .col-lg-2.text-end {
+        flex: 0 0 auto;
+        width: 13%;
+    }
+    .rs-header .menu-area .main-menu .rs-menu ul.nav-menu > li {
+        margin-right: 26px;
+    }
+}
+@media only screen and (min-width: 992px) and (max-width: 1399px) {
+    .rs-header .menu-area .main-menu .rs-menu ul.nav-menu > li {
+        margin-right: 18px;
+    }
+    .vg-header-cta {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+/* Cột chứa nút đăng ký cần đủ rộng cho chữ không bị bẻ */
+.vg-header-cta {
+    white-space: nowrap;
+}
+
+/* Mục "Test trình độ" là viên thuốc có height:auto nên không cao bằng 96px như
+   các mục khác, làm nó lệch xuống. Cho cả hàng xếp flex căn giữa để mọi mục
+   thẳng hàng bất kể chiều cao riêng. */
+@media only screen and (min-width: 992px) {
+    .rs-header .menu-area .main-menu .rs-menu ul.nav-menu {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
+    /* Selector phải dài tới .full-width-header để thắng quy tắc của template,
+       nếu không li giữ display:block và thẻ a bên trong trôi lên đầu khối. */
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.nav-menu > li {
+        display: flex;
+        align-items: center;
+        height: 96px;
+    }
+    /* Viên thuốc "Test trình độ": bỏ height/line-height riêng để flex căn giữa
+       nó như mọi mục khác, nếu không nó trôi lên đầu hàng. */
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.nav-menu li.vg-nav-highlight > a {
+        display: flex;
+        align-items: center;
+        height: auto;
+        line-height: 1;
+        align-self: center;
+    }
+}
+
+/* Chấm vàng nhấp nháy trên nút đăng ký, giống mục "Test trình độ" để hai lời
+   kêu gọi hành động ở thanh menu nhìn cùng một ngôn ngữ. */
+.vg-header-cta::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: #ffd43b;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(255, 212, 59, 0.8);
+    animation: vgDotPulse 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .vg-header-cta::after {
+        animation: none;
+    }
+}
+
+/* ===== Tiêu đề banner gõ từng chữ =====
+   Bản ẩn chồng lên bản đang gõ để giữ nguyên chiều cao khối, nhờ vậy nội dung
+   bên dưới không bị đẩy lên xuống trong lúc chữ chạy. */
+.vg-type-title {
+    position: relative;
+}
+.vg-type-ghost {
+    visibility: hidden;
+}
+.vg-type-live {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+/* Từ khoá được tô sáng bằng vệt cam phía sau chữ */
+.vg-type-mark {
+    position: relative;
+    color: #ff6f2a;
+    white-space: nowrap;
+}
+.vg-type-mark::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 0.1em;
+    height: 0.26em;
+    background: rgba(255, 111, 42, 0.22);
+    border-radius: 3px;
+    z-index: -1;
+}
+
+/* Con trỏ nhấp nháy ở cuối dòng đang gõ */
+.vg-type-caret {
+    display: inline-block;
+    width: 3px;
+    height: 0.85em;
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    background: #ff6f2a;
+    animation: vgCaretBlink 0.9s step-end infinite;
+}
+@keyframes vgCaretBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vg-type-caret {
+        display: none;
+    }
+}
+
+/* Hộp menu con: thu gọn khoảng cách giữa các mục. Mặc định của template cho
+   mỗi mục padding 10px 30px cộng line-height rộng nên hộp cao gần 190px, lấn
+   sâu xuống vùng tiêu đề trang trông như đè chồng. */
+@media only screen and (min-width: 992px) {
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.sub-menu {
+        padding: 8px 0;
+        z-index: 1000;
+    }
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.sub-menu li {
+        height: auto;
+        display: block;
+    }
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.sub-menu li a {
+        display: block;
+        padding: 9px 24px;
+        line-height: 1.45;
+        height: auto;
+    }
+}
+
+/* Con trỏ ở nhịp nghỉ giữa hai lượt gõ: nháy chậm hơn cho đỡ sốt ruột. */
+.vg-type-caret-idle {
+    animation-duration: 1.4s;
+}
+
+/* ===== Thanh liên hệ trên cùng =====
+   Cột trái (col-md-7) vừa khít tổng hai mục nên ở màn hình 1200-1400px chúng
+   rớt xuống hai hàng. Nới cột trái, thu cột phải và giảm khoảng cách giữa các
+   mục để luôn đủ chỗ dàn ngang. */
+@media only screen and (min-width: 992px) {
+    .topbar-area .row > .col-md-7 {
+        flex: 0 0 auto;
+        width: 66%;
+    }
+    .topbar-area .row > .col-md-5 {
+        flex: 0 0 auto;
+        width: 34%;
+    }
+    .topbar-area .topbar-contact {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        margin: 0;
+    }
+    .topbar-area .topbar-contact li {
+        white-space: nowrap;
+    }
+    .topbar-area .topbar-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        margin: 0;
+    }
+}
+/* Màn hình vừa: thu chữ và khoảng cách thay vì để rớt dòng */
+@media only screen and (min-width: 992px) and (max-width: 1399px) {
+    .topbar-area .topbar-contact li,
+    .topbar-area .topbar-right li {
+        font-size: 13px;
+    }
+    .topbar-area .topbar-contact li:not(:last-child) {
+        margin-right: 18px !important;
+        padding-right: 18px !important;
+    }
+}
+
+/* ===== Hai nút chính ở thanh menu: to hơn và có chuyển động =====
+   Trước đây cả hai cùng cỡ chữ với mục menu thường nên không bật lên được. */
+@media only screen and (min-width: 992px) {
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.nav-menu li.vg-nav-highlight > a {
+        font-size: 17px;
+        font-weight: 700;
+        padding: 13px 24px;
+    }
+    .vg-header-cta {
+        font-size: 17px;
+        font-weight: 700;
+        padding: 14px 30px;
+    }
+}
+@media only screen and (min-width: 992px) and (max-width: 1399px) {
+    /* Màn hình vừa: giữ to hơn mục thường nhưng vừa chỗ */
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.nav-menu li.vg-nav-highlight > a {
+        font-size: 15px;
+        padding: 11px 18px;
+    }
+    .vg-header-cta {
+        font-size: 15px;
+        padding: 12px 20px;
+    }
+}
+
+/* Nhún nhẹ lên xuống để hút mắt mà không gây chóng mặt. Dùng transform thay vì
+   đổi margin nên trình duyệt chỉ vẽ lại lớp đó, không tính lại bố cục. */
+@keyframes vgBtnFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+.full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+    ul.nav-menu li.vg-nav-highlight > a {
+    animation: vgNavPulse 2.4s ease-in-out infinite,
+               vgBtnFloat 2.4s ease-in-out infinite;
+}
+.vg-header-cta {
+    animation: vgNavPulse 2.4s ease-in-out infinite,
+               vgBtnFloat 2.4s ease-in-out infinite;
+    /* Lệch pha nửa nhịp so với nút kia để hai nút không nhún cùng lúc */
+    animation-delay: -1.2s;
+}
+/* Rê chuột thì dừng nhún, nhích lên và đậm màu */
+.full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+    ul.nav-menu li.vg-nav-highlight > a:hover {
+    animation: none;
+    transform: translateY(-3px) scale(1.04);
+}
+.vg-header-cta:hover {
+    animation: none;
+    transform: translateY(-3px) scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.nav-menu li.vg-nav-highlight > a,
+    .vg-header-cta {
+        animation: none;
+    }
+}
+
+/* Ở 992-1099px nút đăng ký tràn khỏi mép phải màn hình vì cột chỉ rộng 125px
+   mà nút cần 150px. Thu nút lại cho vừa khung. */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    .full-width-header .rs-header .menu-area .rs-menu-area .main-menu .rs-menu
+        ul.nav-menu li.vg-nav-highlight > a {
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+    .vg-header-cta {
+        font-size: 13px;
+        padding: 11px 14px;
+    }
+    .rs-header .menu-area .main-menu .rs-menu ul.nav-menu > li {
+        margin-right: 14px;
+    }
+}
+
+/* ===== Hiện dần khi cuộn tới =====
+   Khối trượt lên 56px kèm thu nhỏ nhẹ rồi giãn về đúng cỡ. Biên độ lớn và nhịp
+   chậm (900ms) để người xem kịp nhận ra có chuyển động; bản trước đi 26px trong
+   600ms nên gần như không thấy gì.
+
+   Easing dùng cubic-bezier(0.33, 0.1, 0.25, 1): chậm đều ở đầu rồi giảm tốc về
+   cuối. Hàm "ease-out mạnh" quen thuộc (0.16, 1, 0.3, 1) dồn gần hết quãng
+   đường vào 100ms đầu nên dù đặt 900ms mắt vẫn chỉ thấy một cú giật - đã đo và
+   xác nhận trước khi đổi.
+
+   Dùng transform + opacity nên trình duyệt chỉ hợp thành lại lớp, không tính
+   lại bố cục. */
+/* Nhân đôi class để thắng các quy tắc transition sẵn có của template, ví dụ
+   .rs-popular-courses.style3 .courses-item vốn đặt transition 0.3s và rút ngắn
+   hiệu ứng xuất hiện. */
+.vg-reveal.vg-reveal:not(.vg-revealed) {
+    opacity: 0;
+    transform: translateY(56px) scale(0.97);
+    transition:
+        opacity 0.85s cubic-bezier(0.33, 0.1, 0.25, 1) var(--vg-reveal-delay, 0ms),
+        transform 0.85s cubic-bezier(0.33, 0.1, 0.25, 1) var(--vg-reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+/* Thời lượng và easing khai báo riêng cho mọi trạng thái, vì quy tắc ẩn ở trên
+   đã giới hạn bằng :not(.vg-revealed). */
+.vg-reveal.vg-reveal {
+    transition:
+        opacity 0.85s cubic-bezier(0.33, 0.1, 0.25, 1) var(--vg-reveal-delay, 0ms),
+        transform 0.85s cubic-bezier(0.33, 0.1, 0.25, 1) var(--vg-reveal-delay, 0ms);
+}
+.vg-reveal.vg-reveal.vg-revealed {
+    opacity: 1;
+    transform: none;
+}
+
+/* Tiêu đề mục: trượt từ trái sang cho khác nhịp với các thẻ bên dưới, nhờ vậy
+   mắt đọc tiêu đề trước rồi mới tới nội dung. */
+.sec-title.vg-reveal.vg-reveal:not(.vg-revealed),
+.sec-title2.vg-reveal.vg-reveal:not(.vg-revealed),
+.sec-title3.vg-reveal.vg-reveal:not(.vg-revealed) {
+    transform: translateY(40px) translateX(-24px);
+}
+
+/* Hộp lớn (lịch khai giảng, phần giới thiệu, khối chứng chỉ) đi quãng dài hơn
+   vì diện tích lớn, cùng biên độ sẽ thấy ít chuyển động hơn thẻ nhỏ. */
+.vg-schedule-box.vg-reveal.vg-reveal:not(.vg-revealed),
+.about-part.vg-reveal.vg-reveal:not(.vg-revealed),
+.vg-cert-box.vg-reveal.vg-reveal:not(.vg-revealed) {
+    transform: translateY(72px) scale(0.98);
+    transition-duration: 1s;
+}
+
+/* ===== Hiệu ứng rê chuột lên các thẻ =====
+   Nhấc thẻ lên một chút kèm bóng đổ sâu hơn, tạo cảm giác bấm được. */
+/* Chỉ khai báo transition cho box-shadow ở đây. Nếu thêm transform vào, quy tắc
+   này sẽ ghi đè transition của .vg-reveal (viết trước trong file) và rút hiệu
+   ứng xuất hiện từ 0.85s xuống 0.3s - đã đo và gặp đúng lỗi đó. */
+.courses-item,
+.team-item,
+.blog-item,
+.testimonial-item,
+.vg-format-card,
+.vg-schedule-card,
+.vg-section-score,
+.vg-test-meta-box,
+.rs-addon-services,
+.categories-item {
+    transition: box-shadow 0.3s ease;
+}
+
+.courses-item:hover,
+.team-item:hover,
+.blog-item:hover,
+.testimonial-item:hover,
+.vg-format-card:hover,
+.vg-schedule-card:hover,
+.vg-section-score:hover,
+.vg-test-meta-box:hover,
+.rs-addon-services:hover,
+.categories-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(11, 12, 81, 0.14);
+}
+
+/* Ảnh trong thẻ phóng nhẹ khi rê chuột. Template bọc ảnh trong .img-part, còn
+   thẻ giảng viên để ảnh nằm trực tiếp trong .team-item. */
+.courses-item .img-part,
+.blog-item .img-part,
+.team-item {
+    overflow: hidden;
+}
+.courses-item .img-part img,
+.blog-item .img-part img,
+.team-item > img {
+    display: block;
+    width: 100%;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.courses-item:hover .img-part img,
+.blog-item:hover .img-part img,
+.team-item:hover > img {
+    transform: scale(1.07);
+}
+
+/* Link trong nội dung: gạch chân chạy từ trái sang khi rê chuột */
+.courses-item .title a,
+.blog-item .title a,
+.team-item .name a {
+    background-image: linear-gradient(#ff6f2a, #ff6f2a);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+}
+.courses-item .title a:hover,
+.blog-item .title a:hover,
+.team-item .name a:hover {
+    background-size: 100% 2px;
+}
+
+/* Mục trong lịch khai giảng: nhích sang phải nhẹ */
+.vg-schedule-list li {
+    transition: background-color 0.25s ease, padding-left 0.25s ease;
+}
+.vg-schedule-list li:hover {
+    background: #fff6f1;
+    padding-left: 16px;
+}
+.vg-schedule-list li:hover .vg-schedule-date span {
+    color: #e85f1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vg-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .courses-item:hover,
+    .team-item:hover,
+    .blog-item:hover,
+    .testimonial-item:hover,
+    .vg-format-card:hover,
+    .vg-schedule-card:hover,
+    .vg-section-score:hover,
+    .vg-test-meta-box:hover,
+    .rs-addon-services:hover,
+    .categories-item:hover {
+        transform: none;
+    }
+}
+
+/* Thẻ giảng viên nằm trong carousel nên template có quy tắc riêng đè lên hiệu
+   ứng hover chung; nhắc lại với selector cụ thể hơn. */
+.rs-team .swiper-slide .team-item,
+.rs-team-grid .team-item {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.3s ease;
+}
+.rs-team .swiper-slide .team-item:hover,
+.rs-team-grid .team-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(11, 12, 81, 0.14);
+}
+
+/* ===== Hover cho khối đã hiện xong =====
+   Đặt ở cuối file và nhân đôi class để thắng quy tắc transition của hiệu ứng
+   xuất hiện; nếu không, transform khi hover sẽ chạy theo nhịp 0.85s của hiệu
+   ứng cuộn và cảm giác ì. */
+.vg-reveal.vg-reveal.vg-revealed.courses-item,
+.vg-reveal.vg-reveal.vg-revealed.team-item,
+.vg-reveal.vg-reveal.vg-revealed.blog-item,
+.vg-reveal.vg-reveal.vg-revealed.testimonial-item,
+.vg-reveal.vg-reveal.vg-revealed.vg-format-card,
+.vg-reveal.vg-reveal.vg-revealed.vg-schedule-card,
+.vg-reveal.vg-reveal.vg-revealed.vg-section-score,
+.vg-reveal.vg-reveal.vg-revealed.vg-test-meta-box,
+.vg-reveal.vg-reveal.vg-revealed.rs-addon-services,
+.vg-reveal.vg-reveal.vg-revealed.categories-item {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
+                box-shadow 0.3s ease;
+    transition-delay: 0s;
+}
+.vg-reveal.vg-reveal.vg-revealed.courses-item:hover,
+.vg-reveal.vg-reveal.vg-revealed.team-item:hover,
+.vg-reveal.vg-reveal.vg-revealed.blog-item:hover,
+.vg-reveal.vg-reveal.vg-revealed.testimonial-item:hover,
+.vg-reveal.vg-reveal.vg-revealed.vg-format-card:hover,
+.vg-reveal.vg-reveal.vg-revealed.vg-schedule-card:hover,
+.vg-reveal.vg-reveal.vg-revealed.vg-section-score:hover,
+.vg-reveal.vg-reveal.vg-revealed.vg-test-meta-box:hover,
+.vg-reveal.vg-reveal.vg-revealed.rs-addon-services:hover,
+.vg-reveal.vg-reveal.vg-revealed.categories-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(11, 12, 81, 0.14);
+}
+
+/* ===== Bài test: làm từng câu =====
+   Thay cho việc đổ toàn bộ 30 câu ra một trang dài. Cột phải là bảng danh sách
+   câu hỏi để nhảy tới câu bất kỳ và thấy ngay câu nào còn trống. */
+.vg-test-section-head-sm h3 {
+    font-size: 17px;
+    margin-bottom: 0;
+}
+
+/* Nút chuyển câu trước / câu sau */
+.vg-test-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 22px;
+}
+.vg-test-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #d8dced;
+    border-radius: 26px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b0c51;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.vg-test-nav-btn:hover:not(:disabled) {
+    border-color: #0b0c51;
+    background: #f5f7fc;
+    transform: translateY(-2px);
+}
+.vg-test-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.vg-test-nav-next {
+    background: #0b0c51;
+    border-color: #0b0c51;
+    color: #ffffff;
+}
+.vg-test-nav-next:hover:not(:disabled) {
+    background: #16185f;
+    border-color: #16185f;
+    color: #ffffff;
+}
+
+/* Bảng danh sách câu hỏi */
+.vg-test-map {
+    position: sticky;
+    top: 20px;
+    background: #ffffff;
+    border: 1px solid #e8ebf3;
+    border-radius: 12px;
+    padding: 22px 20px;
+    box-shadow: 0 6px 22px rgba(11, 12, 81, 0.07);
+}
+.vg-test-map-title {
+    font-size: 16px;
+    color: #0b0c51;
+    margin-bottom: 16px;
+}
+.vg-test-map-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.vg-test-map-cell {
+    aspect-ratio: 1;
+    min-height: 38px;
+    border: 1px solid #d8dced;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    color: #777777;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.vg-test-map-cell:hover {
+    border-color: #0b0c51;
+    color: #0b0c51;
+    transform: translateY(-2px);
+}
+/* Câu đã trả lời */
+.vg-test-map-cell.vg-map-done {
+    background: #0b0c51;
+    border-color: #0b0c51;
+    color: #ffffff;
+}
+/* Câu đang làm: viền cam đậm, luôn nhận ra được kể cả khi đã trả lời */
+.vg-test-map-cell.vg-map-current {
+    border-color: #ff6f2a;
+    border-width: 2px;
+    box-shadow: 0 0 0 3px rgba(255, 111, 42, 0.18);
+    color: #ff6f2a;
+}
+/* Ô vừa đã làm vừa đang xem: nền cam, chữ trắng. Phải khai báo cả color ở đây,
+   nếu không quy tắc .vg-map-current phía trên đặt chữ màu cam trên nền cam và
+   số biến mất. */
+.vg-test-map-cell.vg-map-done.vg-map-current {
+    background: #ff6f2a;
+    border-color: #ff6f2a;
+    color: #ffffff !important;
+}
+
+.vg-test-map-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: #666666;
+}
+.vg-test-map-legend li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 7px;
+}
+.vg-legend-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #d8dced;
+    border-radius: 4px;
+    flex: 0 0 auto;
+}
+.vg-legend-box.vg-map-done {
+    background: #0b0c51;
+    border-color: #0b0c51;
+}
+.vg-legend-box.vg-map-current {
+    border-color: #ff6f2a;
+    border-width: 2px;
+}
+.vg-test-map-submit {
+    margin-top: 0;
+}
+
+@media only screen and (max-width: 991px) {
+    /* Trên mobile bảng câu hỏi nằm dưới câu đang làm, không dính theo cuộn */
+    .vg-test-map {
+        position: static;
+    }
+    .vg-test-map-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+    .vg-test-map-cell {
+        min-height: 34px;
+        font-size: 12px;
+    }
+    .vg-test-nav-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+}
+
+/* ===== Thẻ thông tin cơ sở (trang Liên hệ) =====
+   Email dài hơn bề ngang thẻ nên tràn ra ngoài khung. Cho phép ngắt dòng theo
+   ký tự và thu nhẹ cỡ chữ; dấu @ và dấu chấm là chỗ ngắt tự nhiên. */
+.vg-branch-card .vg-branch-value,
+.vg-branch-card a[href^="mailto:"],
+.contact-address-item a[href^="mailto:"],
+.address-item a[href^="mailto:"] {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ===== Thanh đếm ngược ưu đãi =====
+   Bám đáy màn hình ở mọi trang. Đặt z-index dưới popup đăng ký (2000) nhưng
+   trên nội dung thường. */
+.vg-offer-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 995;
+    background: linear-gradient(100deg, #0b0c51 0%, #1b1f7a 55%, #2a2f9e 100%);
+    box-shadow: 0 -6px 24px rgba(11, 12, 81, 0.28);
+    animation: vgOfferUp 0.5s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+@keyframes vgOfferUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+.vg-offer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 58px 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.vg-offer-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.vg-offer-headline {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Đồng hồ */
+.vg-offer-clock {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+}
+.vg-offer-clock i {
+    font-style: normal;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffc107;
+    margin-top: -12px;
+}
+.vg-offer-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 46px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 5px 6px;
+}
+.vg-offer-unit strong {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    /* Chữ số cùng bề ngang để đồng hồ không nhảy ngang mỗi giây */
+    font-variant-numeric: tabular-nums;
+}
+.vg-offer-unit small {
+    font-size: 10px;
+    opacity: 0.75;
+    letter-spacing: 0.3px;
+}
+
+.vg-offer-cta {
+    flex: 0 0 auto;
+    background: #ff6f2a;
+    border: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 24px;
+    border-radius: 26px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.vg-offer-cta:hover {
+    background: #e85f1c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 111, 42, 0.45);
+    color: #ffffff;
+}
+
+.vg-offer-close {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.vg-offer-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+/* Chừa chỗ cho thanh để nút lên đầu trang và nút liên hệ nổi không bị che.
+   Thanh cao khác nhau theo bề ngang màn hình (một hàng trên desktop, hai hàng
+   trên mobile) nên khoảng chừa phải khai báo riêng cho từng mốc. */
+body:has(.vg-offer-bar) #scrollUp {
+    bottom: 96px;
+}
+body:has(.vg-offer-bar) .vg-floating-contact {
+    bottom: 100px;
+}
+@media only screen and (max-width: 991px) {
+    body:has(.vg-offer-bar) #scrollUp {
+        bottom: 104px;
+    }
+    body:has(.vg-offer-bar) .vg-floating-contact {
+        bottom: 108px;
+    }
+}
+/* Dưới 575px thanh xếp hai hàng nên cao hơn, cần chừa thêm */
+@media only screen and (max-width: 575px) {
+    body:has(.vg-offer-bar) #scrollUp {
+        bottom: 104px;
+    }
+    body:has(.vg-offer-bar) .vg-floating-contact {
+        bottom: 108px;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    .vg-offer-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 46px 12px 14px;
+    }
+    .vg-offer-text {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+    .vg-offer-headline {
+        font-size: 13px;
+    }
+}
+@media only screen and (max-width: 575px) {
+    .vg-offer-headline {
+        display: none;
+    }
+    .vg-offer-unit {
+        min-width: 40px;
+    }
+    .vg-offer-unit strong {
+        font-size: 17px;
+    }
+    .vg-offer-cta {
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vg-offer-bar {
+        animation: none;
+    }
+}
+
+/* ===== Rà soát hiển thị trên điện thoại =====
+   Các quy tắc dưới đây sửa những chỗ tràn khung đo được ở 320-414px. */
+
+@media only screen and (max-width: 767px) {
+    /* Email dài hơn bề ngang màn hình. Quy tắc nowrap thêm trước đó giúp email
+       gọn một dòng trên desktop nhưng lại đẩy nó tràn ra ngoài trên điện thoại. */
+    a[href^="mailto:"],
+    #rs-footer .address-widget li .desc,
+    #rs-footer .address-widget li .desc a,
+    .address-widget li .desc a,
+    .topbar-contact li a {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Khối địa chỉ ở trang Liên hệ rộng hơn ô chứa nó */
+    .address-text,
+    .address-item .address-text,
+    .rs-contact-wrap .address-item {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+    .address-item {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Tiêu đề mục tràn hai bên do hiệu ứng trượt ngang khi hiện dần.
+       Trên điện thoại chỉ trượt dọc, không trượt ngang. */
+    .sec-title.vg-reveal.vg-reveal:not(.vg-revealed),
+    .sec-title2.vg-reveal.vg-reveal:not(.vg-revealed),
+    .sec-title3.vg-reveal.vg-reveal:not(.vg-revealed) {
+        transform: translateY(32px);
+    }
+
+    /* Chặn mọi khối con tràn khỏi khung nhìn */
+    .container,
+    .container-fluid {
+        overflow-x: clip;
+    }
+
+    /* Vùng bấm tối thiểu 44px theo chuẩn thiết bị cảm ứng */
+    .footer-social a,
+    .vg-test-map-cell,
+    .vg-offer-close,
+    .rs-menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .footer-social li a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Ô nhập liệu đủ cao để ngón tay chạm trúng, và cỡ chữ 16px để iOS không
+       tự phóng to trang khi người dùng chạm vào ô. */
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+        min-height: 46px;
+        font-size: 16px;
+    }
+}
+
+/* Màn hình rất hẹp (320-360px): thu tiêu đề cho vừa khung */
+@media only screen and (max-width: 360px) {
+    .banner-title,
+    .vg-type-title {
+        font-size: 30px;
+        line-height: 1.25;
+    }
+    .page-title {
+        font-size: 28px;
+    }
+    .sec-title .title,
+    .sec-title2 .title {
+        font-size: 24px;
+    }
+    .vg-test-heading {
+        font-size: 21px;
+    }
+}
+
+/* ===== Vùng chạm và cỡ chữ trên điện thoại =====
+   Link trong các danh sách chỉ cao bằng dòng chữ (~19px), ngón tay dễ bấm nhầm
+   sang mục bên cạnh. Chuẩn tối thiểu là 44px. */
+@media only screen and (max-width: 767px) {
+    #rs-footer .site-map li a,
+    .address-widget li a,
+    .widget-title + ul li a,
+    .rs-menu .nav-menu > li > a,
+    .rs-menu .sub-menu li a {
+        display: block;
+        padding-top: 11px;
+        padding-bottom: 11px;
+        min-height: 44px;
+    }
+    /* Mục đã có padding riêng thì chỉ cần đảm bảo chiều cao */
+    .rs-menu .nav-menu > li > a {
+        min-height: 48px;
+    }
+
+    /* Thẻ bài viết, khóa học, giảng viên: nới vùng chạm của tiêu đề */
+    .blog-item .title a,
+    .courses-item .title a,
+    .team-item .name a {
+        display: inline-block;
+        padding: 6px 0;
+    }
+
+    /* Chữ nhỏ dưới 12px khó đọc trên màn hình nhỏ. Nâng tối thiểu lên 12px và
+       các nhãn quan trọng lên 13px. */
+    .blog-item .date,
+    .blog-meta li,
+    .vg-offer-unit small {
+        font-size: 12px;
+    }
+}
+
+/* Link "Xem Chi Tiết" và các nút chữ trong thẻ: nới vùng chạm cho ngón tay.
+   Logo không cần vì người dùng không nhắm chính xác vào nó như một nút. */
+@media only screen and (max-width: 767px) {
+    .btn-part a,
+    .bottom-part .btn-part a,
+    .courses-item .btn-part a,
+    .blog-button a,
+    .blog-item .blog-button a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 2px;
+    }
+    /* Tiêu đề thẻ: hai dòng chữ đã đủ cao, chỉ cần thêm đệm dọc */
+    .courses-item .title a,
+    .blog-item .title a {
+        min-height: 44px;
+        align-items: center;
+        display: inline-flex;
+    }
+}
+
+/* Các link chữ còn lại trong thẻ tag, tên giảng viên, dòng mô tả */
+@media only screen and (max-width: 767px) {
+    .tag-line a,
+    .tag-line li a,
+    .des a,
+    .name a,
+    .team-item .name a,
+    .blog-item .tag-line a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 8px 0;
+    }
+    /* Thẻ tag xếp cạnh nhau cần khoảng cách để không bấm nhầm */
+    .tag-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+    }
+}
+
+/* ===== Sửa bố cục đầu trang trên điện thoại =====
+   Ở màn hình hẹp, hàng logo và nút menu bị xếp chồng lệch nhau, còn tiêu đề
+   trang quá lớn nên tràn lên đè vào logo. */
+@media only screen and (max-width: 767px) {
+    /* Logo bên trái, nút menu bên phải, cùng một hàng */
+    .menu-area .row.y-middle {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+    .menu-area .row > .col-lg-2:first-child {
+        flex: 1 1 auto;
+        width: auto;
+    }
+    .menu-area .row > .col-lg-8 {
+        flex: 0 0 auto;
+        width: auto;
+    }
+    .logo-part img {
+        max-height: 46px;
+        width: auto;
+    }
+    .mobile-menu {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    /* Tiêu đề trang: thu nhỏ cho vừa khung, không đè lên header */
+    .rs-breadcrumbs .page-title {
+        font-size: 30px;
+        line-height: 1.2;
+        margin-bottom: 10px;
+        overflow-wrap: break-word;
+    }
+    .rs-breadcrumbs {
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+
+    /* Thanh ưu đãi: gom lại một hàng cho đỡ chiếm chỗ */
+    .vg-offer-inner {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 42px 9px 10px;
+    }
+    .vg-offer-text {
+        flex: 0 0 auto;
+    }
+.vg-offer-unit {
+        min-width: 36px;
+        padding: 3px 4px;
+    }
+    .vg-offer-unit strong {
+        font-size: 16px;
+    }
+    .vg-offer-unit small {
+        font-size: 10px;
+    }
+    .vg-offer-clock {
+        gap: 3px;
+    }
+    .vg-offer-clock i {
+        font-size: 15px;
+        margin-top: -10px;
+    }
+    .vg-offer-cta {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+    .vg-offer-close {
+        right: 8px;
+        width: 26px;
+        height: 26px;
+        font-size: 17px;
+        min-width: 26px;
+        min-height: 26px;
+    }
+}
+
+/* Màn hình rất hẹp: ẩn nhãn ƯU ĐÃI, chỉ giữ đồng hồ và nút */
+@media only screen and (max-width: 400px) {
+}
+
+/* Căn nút menu thẳng hàng với logo. Template đặt .mobile-menu absolute nên nó
+   trôi lên trên; trả về trong luồng và dùng flex của hàng để căn giữa. */
+@media only screen and (max-width: 767px) {
+    .rs-menu-area,
+    .rs-menu-area .main-menu {
+        position: static;
+    }
+    .main-menu .mobile-menu {
+        position: static;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
+    .menu-area .row.y-middle > [class*="col-"] {
+        display: flex;
+        align-items: center;
+    }
+    .menu-area .row > .col-lg-8 {
+        justify-content: flex-end;
+    }
+    .mobile-menu .rs-menu-toggle {
+        margin: 0;
+        padding: 10px;
+        line-height: 1;
+    }
+}
+
+/* Nút menu cao bằng cả hàng (90px) nhưng align-items:flex-start của template
+   dồn icon lên đỉnh. Giữ nguyên chiều cao nút để hàng không co lại (làm vậy thì
+   tiêu đề trang đè lên logo), chỉ căn icon vào giữa. */
+@media only screen and (max-width: 767px) {
+    .main-menu .mobile-menu .rs-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .main-menu .mobile-menu .rs-menu-toggle i {
+        line-height: 1;
+    }
+}
+
+/* Logo và nút menu cùng chiều cao hàng để thẳng hàng với nhau.
+   Logo bị đẩy xuống vì .logo-cat-wrap có padding riêng của template. */
+@media only screen and (max-width: 767px) {
+    .menu-area .row.y-middle {
+        min-height: 90px;
+    }
+    /* height:100% ở đây từng làm .logo-part cao bằng hàng nhưng ảnh bên trong
+       dồn lên đỉnh. Để chiều cao tự co theo ảnh, việc căn giữa do flex của
+       hàng lo. */
+    .logo-cat-wrap,
+    .logo-part {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex;
+        align-items: center;
+        height: auto;
+    }
+    .logo-part a {
+        display: flex;
+        align-items: center;
+    }
+    .main-menu .mobile-menu {
+        height: auto;
+    }
+}
+
+/* .logo-part là position:absolute trong template nên nằm ngoài luồng, cột chứa
+   nó cao 0px và logo bị lệch so với nút menu. Trả về luồng bình thường. */
+@media only screen and (max-width: 767px) {
+    .logo-cat-wrap .logo-part,
+    .menu-area .logo-part {
+        position: static !important;
+        height: auto !important;
+    }
+    .logo-cat-wrap {
+        height: auto;
+    }
+    .menu-area .row.y-middle > .col-lg-2:first-child {
+        min-height: 90px;
+    }
+}
+
+/* Nhãn trong thanh ưu đãi: bước thu nhỏ ở trên đẩy xuống 10-11px, khó đọc.
+   Nâng về 12px tối thiểu, bù lại bằng cách giảm đệm thay vì giảm cỡ chữ. */
+@media only screen and (max-width: 767px) {
+    .vg-offer-unit small {
+        font-size: 12px;
+    }
+.vg-offer-unit {
+        min-width: 38px;
+        padding: 3px 3px;
+    }
+}
+
+/* Hai nhóm vùng bấm nhỏ còn lại trên điện thoại */
+@media only screen and (max-width: 767px) {
+    /* Nhãn phân loại trong thẻ khóa học và lịch khai giảng */
+    .categories a,
+    .meta-part li a,
+    .courses-item .meta-part a,
+    .events-short .categorie a,
+    .notice-bord .categorie a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 8px 0;
+    }
+
+    /* Nút đóng thanh ưu đãi: bước thu gọn ở trên làm nó còn 26px, quá nhỏ.
+       Nới vùng bấm mà giữ nguyên kích thước hình tròn nhìn thấy. */
+    .vg-offer-close {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        font-size: 20px;
+        background: rgba(255, 255, 255, 0.14);
+    }
+}
+
+/* ===== Header dính theo cuộn trên điện thoại =====
+   Template chỉ khai báo position:fixed cho .menu-area.sticky bên trong media
+   query min-width:992px, nên dưới mốc đó header cuộn mất luôn. Bổ sung cho màn
+   hình nhỏ, dùng chung class .sticky mà JS sẵn có đã gắn. */
+@media only screen and (max-width: 991px) {
+    .rs-header .menu-area.menu-sticky {
+        transition: box-shadow 0.3s ease;
+    }
+    .rs-header .menu-area.menu-sticky.sticky {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        border: none;
+        z-index: 999;
+        box-shadow: 0 4px 16px rgba(11, 12, 81, 0.12);
+        /* Thu gọn chiều cao khi dính để chừa chỗ cho nội dung */
+        min-height: 68px;
+    }
+    .rs-header .menu-area.menu-sticky.sticky .row.y-middle {
+        min-height: 68px;
+    }
+    .rs-header .menu-area.menu-sticky.sticky .logo-part img {
+        max-height: 40px;
+    }
+    .rs-header .menu-area.menu-sticky.sticky .row.y-middle > .col-lg-2:first-child {
+        min-height: 68px;
+    }
+    /* Menu bung ra khi dính phải nằm ngay dưới thanh, không bị header che */
+    .rs-header .menu-area.menu-sticky.sticky .rs-menu.rs-menu-open .nav-menu {
+        max-height: calc(100vh - 68px);
+    }
+}
+
+/* Khối giữ chỗ cho header khi nó chuyển sang fixed, tránh nội dung nhảy lên. */
+.vg-sticky-spacer {
+    height: 120px;
+}
+@media only screen and (max-width: 991px) {
+    .vg-sticky-spacer {
+        height: 90px;
+    }
+}
+
+/* Logo trên điện thoại: quy tắc flex phía trên bị template đè nên
+   .logo-cat-wrap giữ display:block và bị kéo giãn bằng chiều cao hàng, khiến
+   ảnh dồn lên đỉnh. Selector dài hơn để thắng, và align-self để phần tử tự co
+   lại thay vì giãn theo hàng. */
+@media only screen and (max-width: 991px) {
+    .full-width-header .rs-header .menu-area .logo-cat-wrap {
+        display: flex !important;
+        align-items: center;
+        align-self: center;
+        height: auto !important;
+    }
+    .full-width-header .rs-header .menu-area .logo-cat-wrap .logo-part {
+        display: flex !important;
+        align-items: center;
+        align-self: center;
+        height: auto !important;
+        position: static !important;
+    }
+    .full-width-header .rs-header .menu-area .logo-part a,
+    .full-width-header .rs-header .menu-area .logo-part img {
+        display: block;
+    }
+}
+
+/* ===== Thanh ưu đãi sau khi bỏ nhãn "ƯU ĐÃI" =====
+   Quy tắc ẩn .vg-offer-headline ở màn hẹp có từ lúc còn nhãn thay thế; nay bỏ
+   nhãn thì ẩn chữ đi là không còn gì. Hiện lại, thu cỡ chữ cho vừa. */
+@media only screen and (max-width: 575px) {
+    .vg-offer-headline {
+        display: block !important;
+        font-size: 12px;
+        line-height: 1.35;
+    }
+}
+
+/* Máy tính bảng (768-991px): gom về một hàng thay vì hai, đỡ chiếm chỗ */
+@media only screen and (min-width: 576px) and (max-width: 991px) {
+    .vg-offer-inner {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+    .vg-offer-text {
+        flex: 1 1 auto;
+        justify-content: flex-start;
+        text-align: left;
+    }
+    .vg-offer-headline {
+        font-size: 13px;
+    }
+}
+
+/* Trên điện thoại tổng bề ngang các phần (chữ 202 + đồng hồ 136 + nút 102 +
+   nút đóng 40 = 480px) vượt quá màn hình. Xếp hai hàng: chữ ở trên, đồng hồ và
+   nút ở dưới. */
+@media only screen and (max-width: 575px) {
+    .vg-offer-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px 10px;
+        padding: 9px 40px 9px 10px;
+    }
+    .vg-offer-text {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+    .vg-offer-headline {
+        font-size: 13px;
+    }
+    .vg-offer-clock {
+        flex: 0 0 auto;
+    }
+    .vg-offer-cta {
+        flex: 0 0 auto;
+    }
+}

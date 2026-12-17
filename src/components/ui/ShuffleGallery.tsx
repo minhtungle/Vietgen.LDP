@@ -107,7 +107,7 @@ export default function ShuffleGallery({ filters, items }: { filters: Filter[]; 
                   setLightbox((lightbox! - 1 + visible.length) % visible.length);
                 }}
               >
-                <i className="fas fa-chevron-left" />
+                <i className="fa fa-chevron-left" />
               </button>
               <button
                 type="button"
@@ -118,7 +118,7 @@ export default function ShuffleGallery({ filters, items }: { filters: Filter[]; 
                   setLightbox((lightbox! + 1) % visible.length);
                 }}
               >
-                <i className="fas fa-chevron-right" />
+                <i className="fa fa-chevron-right" />
               </button>
             </>
           )}
