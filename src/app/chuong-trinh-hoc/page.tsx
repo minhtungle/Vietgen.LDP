@@ -6,7 +6,7 @@ import { COURSES } from "@/data/courses";
 
 export const metadata: Metadata = {
   title: "Chương trình học",
-  description: `${COURSES.length} khóa tiếng Anh, tiếng Đức, CELPIP, IELTS và ôn thi quốc tịch, học 1 kèm 1 online, lịch linh động 24/7.`,
+  description: `${COURSES.length} khóa tiếng Anh, tiếng Đức, CELPIP và ôn thi quốc tịch, học 1 kèm 1 online, lịch linh động 24/7.`,
   alternates: { canonical: "/chuong-trinh-hoc" },
 };
 

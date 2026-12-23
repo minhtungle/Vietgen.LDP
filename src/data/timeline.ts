@@ -9,7 +9,7 @@ export const TIMELINE: { year: string; text: string }[] = [
   },
   {
     "year": "2022 - 2023",
-    "text": "Không còn đơn thuần là các lớp học giao tiếp nữa, VIETGEN đã phát triển thêm những sản phẩm khóa học đa dạng hơn đáp ứng nhu cầu của học viên. Các lớp học luyện thi IELTS, TOEIC, CELPIP và các lớp ôn thi Quốc tịch Hoa Kỳ, Úc, Đức cũng lần lượt ra đời."
+    "text": "Không còn đơn thuần là các lớp học giao tiếp nữa, VIETGEN đã phát triển thêm những sản phẩm khóa học đa dạng hơn đáp ứng nhu cầu của học viên. Các lớp học luyện thi TOEIC, CELPIP và các lớp ôn thi Quốc tịch Hoa Kỳ, Úc, Đức cũng lần lượt ra đời."
   },
   {
     "year": "2023 - Nay",

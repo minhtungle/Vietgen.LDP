@@ -35,7 +35,6 @@ export const NAV_ITEMS: NavItem[] = [
         to: "/chuong-trinh-hoc/tieng-anh/giao-tiep",
         children: [
           { label: "Giao tiếp", to: "/chuong-trinh-hoc/tieng-anh/giao-tiep" },
-          { label: "IELTS", to: "/chuong-trinh-hoc/tieng-anh/ielts" },
           { label: "CELPIP", to: "/chuong-trinh-hoc/tieng-anh/celpip" },
           { label: "Quốc tịch", to: "/chuong-trinh-hoc/tieng-anh/quoc-tich" },
         ],
@@ -65,7 +64,6 @@ export const FOOTER_LINKS = {
   ],
   programs: [
     { label: "Tiếng Anh giao tiếp", to: "/chuong-trinh-hoc/tieng-anh/giao-tiep" },
-    { label: "IELTS", to: "/chuong-trinh-hoc/tieng-anh/ielts" },
     { label: "CELPIP", to: "/chuong-trinh-hoc/tieng-anh/celpip" },
     { label: "Tiếng Anh quốc tịch", to: "/chuong-trinh-hoc/tieng-anh/quoc-tich" },
     { label: "Tiếng Đức giao tiếp", to: "/chuong-trinh-hoc/tieng-duc/giao-tiep" },
