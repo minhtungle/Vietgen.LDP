@@ -1,6 +1,5 @@
 import { anhCelpip } from "./programs/anh-celpip";
 import { anhGiaoTiep } from "./programs/anh-giao-tiep";
-import { anhIelts } from "./programs/anh-ielts";
 import { anhQuocTich } from "./programs/anh-quoc-tich";
 import { ducChungChi } from "./programs/duc-chung-chi";
 import { ducGiaoTiep } from "./programs/duc-giao-tiep";
@@ -57,12 +56,6 @@ export const GROUPS: Group[] = [
     raw: anhGiaoTiep, courseSlugs: ["lv1", "lv2", "lv3", "lv4"], courseNames: ["Tiếng Anh LV1", "Tiếng Anh LV2", "Tiếng Anh LV3", "Tiếng Anh LV4"],
     blurb: "Xây nền từ con số 0, mở rộng vốn từ, củng cố ngữ pháp và luyện phản xạ giao tiếp 1 kèm 1 với giáo viên.",
     who: ["Người mới bắt đầu hoặc mất gốc", "Người muốn tự tin giao tiếp trong công việc, đời sống", "Người cần lộ trình riêng, lịch học linh động"],
-  },
-  {
-    lang: "tieng-anh", langName: "Tiếng Anh", slug: "ielts", name: "IELTS", short: "IELTS", flag: "co_nuoc_anh.jpg", photo: "study.jpg",
-    raw: anhIelts, courseSlugs: ["ielts-0-3", "ielts-3-5", "ielts-5-6", "ielts-6-7"], courseNames: ["IELTS 0.0 → 3.0", "IELTS 3.0 → 5.0", "IELTS 5.0 → 6.0", "IELTS 6.0 → 7+"],
-    blurb: "Lộ trình IELTS chia theo mốc band điểm, học 1 kèm 1 online.",
-    who: ["Người cần chứng chỉ IELTS để du học, định cư, công việc", "Người muốn đi từng bước theo band điểm mục tiêu"],
   },
   {
     lang: "tieng-anh", langName: "Tiếng Anh", slug: "celpip", name: "CELPIP", short: "CELPIP", flag: "co_nuoc_canada.jpg", photo: "toronto.jpg",

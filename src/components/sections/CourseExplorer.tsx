@@ -6,7 +6,7 @@ import ConsultTrigger from "@/components/ui/ConsultTrigger";
 import FilterBar from "@/components/ui/FilterBar";
 import { COURSES, type LangKey } from "@/data/courses";
 
-const GROUP_FILTERS = ["Giao tiếp", "Chứng chỉ", "Quốc tịch", "CELPIP", "IELTS"];
+const GROUP_FILTERS = ["Giao tiếp", "Chứng chỉ", "Quốc tịch", "CELPIP"];
 
 /** Tất cả khóa học: lọc theo ngôn ngữ và nhóm. */
 export default function CourseExplorer() {

@@ -1,17 +1,17 @@
 /** Nội dung dùng chung nhiều trang (số liệu, đối tác, cảm nhận). Lấy từ các trang cũ của site. */
 
 export const STATS = [
-  { value: 12000, label: "Học viên đã theo học", suffix: "+" },
-  { value: 7200, label: "Học viên tiếng Anh", suffix: "+" },
-  { value: 4800, label: "Học viên tiếng Đức", suffix: "+" },
+  { value: 6000, label: "Học viên đã theo học", suffix: "+" },
+  { value: 3600, label: "Học viên tiếng Anh", suffix: "+" },
+  { value: 2400, label: "Học viên tiếng Đức", suffix: "+" },
   { value: 16, label: "Đơn vị hợp tác", suffix: "" },
 ];
 
 /** Dải số liệu nổi dưới banner trang chủ. */
 export const HOME_STATS = [
-  { value: 10, suffix: "+", label: "Năm kinh nghiệm", icon: "fa-trophy" },
-  { value: 7200, suffix: "+", label: "Học viên tiếng Anh", icon: "fa-graduation-cap" },
-  { value: 4800, suffix: "+", label: "Học viên tiếng Đức", icon: "fa-users" },
+  { value: 5, suffix: "+", label: "Năm kinh nghiệm", icon: "fa-trophy" },
+  { value: 3600, suffix: "+", label: "Học viên tiếng Anh", icon: "fa-graduation-cap" },
+  { value: 2400, suffix: "+", label: "Học viên tiếng Đức", icon: "fa-users" },
   { value: 16, suffix: "", label: "Đơn vị hợp tác", icon: "fa-handshake-o" },
 ];
 

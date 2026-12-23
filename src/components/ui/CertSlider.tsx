@@ -17,7 +17,7 @@ export default function CertSlider({ slides, delay = 4000 }: { slides: CertSlide
       rewind
       speed={800}
       autoplay={{ delay, disableOnInteraction: false, pauseOnMouseEnter: true }}
-      pagination={{ clickable: true }}
+      pagination={slides.length > 1 ? { clickable: true } : false}
     >
       {slides.map((s) => (
         <SwiperSlide key={s.src}>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CourseCard from "@/components/blocks/CourseCard";
 import Newsletter from "@/components/blocks/Newsletter";
-import TeamCard from "@/components/blocks/TeamCard";
 import PageHeader from "@/components/PageHeader";
 import Accordion from "@/components/ui/Accordion";
 import ConsultTrigger from "@/components/ui/ConsultTrigger";
@@ -13,7 +12,6 @@ import { COURSES, getCourse, groupUrl, LANG_NAME, type Entry, type LangKey } fro
 import { FEEDBACK_IMAGES } from "@/data/content";
 import { FAQ_GROUPS } from "@/data/faq";
 import { CONTACT, SHOW_FEE } from "@/data/site";
-import { TEACHERS } from "@/data/teachers";
 
 export const dynamicParams = false;
 
@@ -44,7 +42,6 @@ export default async function CoursePage({ params }: Props) {
   const g = c.group;
 
   const related = [...COURSES.filter((x) => x.group === g && x !== c), ...COURSES.filter((x) => x.group.lang === g.lang && x.group !== g)].slice(0, 3);
-  const teachers = TEACHERS.filter((t) => t.languages.includes(g.lang === "tieng-duc" ? "duc" : "anh")).slice(0, 2);
   const faqItems = FAQ_GROUPS[0].items.slice(0, 5);
   const hasFeedback = g.lang === "tieng-anh"; // mới có ảnh phản hồi của học viên tiếng Anh
 
@@ -103,23 +100,6 @@ export default async function CoursePage({ params }: Props) {
     });
   }
   tabs.push(
-    {
-      id: "t-teach",
-      label: "Giảng viên",
-      content: (
-        <div className="content pt-30 pb-30 pl-30 pr-30 white-bg">
-          <h3 className="instructor-title">Giáo viên {LANG_NAME[g.lang as LangKey]}</h3>
-          <div className="row rs-team style1 transparent-bg clearfix">
-            {teachers.map((t) => (
-              <div className="col-lg-6 col-md-6 col-sm-12 sm-mb-30" key={t.name}>
-                <TeamCard teacher={t} />
-              </div>
-            ))}
-          </div>
-          <p className="mt-20"><Link className="readon" href="/gioi-thieu/doi-ngu-giao-vien">Xem toàn bộ đội ngũ</Link></p>
-        </div>
-      ),
-    },
     {
       id: "t-faq",
       label: "Hỏi đáp",

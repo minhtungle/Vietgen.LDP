@@ -18,7 +18,7 @@ import { TEACHERS } from "@/data/teachers";
 export const metadata: Metadata = {
   title: { absolute: "VIETGEN - Học tiếng Anh, tiếng Đức 1 kèm 1 online" },
   description:
-    "VIETGEN – học tiếng Anh, tiếng Đức, CELPIP, IELTS và ôn thi quốc tịch 1 kèm 1 online, lộ trình riêng, lịch học linh động 24/7.",
+    "VIETGEN – học tiếng Anh, tiếng Đức, CELPIP và ôn thi quốc tịch 1 kèm 1 online, lộ trình riêng, lịch học linh động 24/7.",
   alternates: { canonical: "/" },
 };
 
@@ -37,7 +37,6 @@ const LANGS = [
 ];
 const CAT_ICON: Record<string, string> = {
   "giao-tiep": "fa-comments-o",
-  ielts: "fa-graduation-cap",
   celpip: "fa-file-text-o",
   "chung-chi": "fa-certificate",
   "quoc-tich": "fa-id-card-o",
@@ -68,7 +67,7 @@ export default function HomePage() {
         <div className="container">
           <div className="banner-content text-center">
             <h1 className="banner-title capitalize vg-type-title">
-              10 năm đồng hành cùng người Việt chinh phục <br />
+              5+ năm đồng hành cùng người Việt chinh phục <br />
               <TypingWord words={["Tiếng Anh", "Tiếng Đức", "CELPIP", "Ôn thi quốc tịch"]} />
             </h1>
             <div className="desc mb-35">
@@ -97,7 +96,7 @@ export default function HomePage() {
                   <div className="sub-title primary">Về VIETGEN</div>
                   <h2 className="title">Đồng hành cùng người Việt chinh phục ngoại ngữ</h2>
                   <div className="desc">
-                    VIETGEN đào tạo tiếng Anh và tiếng Đức trực tuyến theo mô hình 1 giáo viên – 1 học viên, giúp bạn hoàn thiện toàn diện 4 kỹ năng nghe, nói, đọc, viết và chuẩn bị cho các kỳ thi chứng chỉ, quốc tịch. Với hơn 10 năm kinh nghiệm đào tạo hàng chục ngàn học viên người Việt trên khắp thế giới, chúng tôi luôn lắng nghe và thấu hiểu từng học viên để cải thiện chất lượng mỗi ngày.
+                    VIETGEN đào tạo tiếng Anh và tiếng Đức trực tuyến theo mô hình 1 giáo viên – 1 học viên, giúp bạn hoàn thiện toàn diện 4 kỹ năng nghe, nói, đọc, viết và chuẩn bị cho các kỳ thi chứng chỉ, quốc tịch. Với hơn 5 năm kinh nghiệm đào tạo hàng nghìn học viên người Việt trên khắp thế giới, chúng tôi luôn lắng nghe và thấu hiểu từng học viên để cải thiện chất lượng mỗi ngày.
                   </div>
                 </div>
                 <div className="btn-part mt-25">
@@ -148,7 +147,6 @@ export default function HomePage() {
                 <h5 className="vg-cert-list-title">Tiếng Anh</h5>
                 <ul className="vg-cert-list vg-cert-list-alt">
                   <li><i className="fa fa-check-circle" /> <strong>CELPIP</strong> 0 → 9+</li>
-                  <li><i className="fa fa-check-circle" /> <strong>IELTS</strong> 0.0 → 7+</li>
                   <li><i className="fa fa-check-circle" /> <strong>Quốc tịch</strong> Canada/Mỹ</li>
                 </ul>
                 <ConsultTrigger className="readon banner-style uppercase">Nhận tư vấn lộ trình</ConsultTrigger>
@@ -158,7 +156,6 @@ export default function HomePage() {
                   <CertSlider
                     slides={[
                       { src: "/images/chung-chi/toeic-910.jpg", alt: "Chứng chỉ TOEIC 910 của học viên" },
-                      { src: "/images/chung-chi/ielts-7-5.jpg", alt: "Bảng điểm IELTS Overall 7.5 của học viên" },
                     ]}
                   />
                 </div>

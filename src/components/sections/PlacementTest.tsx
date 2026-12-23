@@ -21,7 +21,7 @@ type Score = {
 };
 
 const FLAGS: Record<TestLang, { flag: string; tone: string; blurb: string }> = {
-  "tieng-anh": { flag: "co_nuoc_anh.jpg", tone: "uk", blurb: "Ngữ pháp, từ vựng, đọc hiểu. Gợi ý lộ trình Tiếng Anh giao tiếp và IELTS." },
+  "tieng-anh": { flag: "co_nuoc_anh.jpg", tone: "uk", blurb: "Ngữ pháp, từ vựng, đọc hiểu. Gợi ý lộ trình Tiếng Anh giao tiếp, CELPIP." },
   "tieng-duc": { flag: "co_nuoc_duc.jpg", tone: "de", blurb: "Ngữ pháp, từ vựng, đọc hiểu theo khung A1 – B2. Gợi ý lộ trình giao tiếp hoặc chứng chỉ." },
 };
 
