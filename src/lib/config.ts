@@ -1,5 +1,5 @@
 export const SITE_URL = "https://www.vietgeneducation.edu.vn";
-export const FACEBOOK_URL = "https://www.facebook.com/vietgeneducation";
+export const FACEBOOK_URL = "https://www.facebook.com/vietgenacademy";
 
 /**
  * Địa chỉ server API gửi mail đăng ký (server/index.js). Để trống = cùng domain với site
