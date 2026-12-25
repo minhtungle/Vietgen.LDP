@@ -285,7 +285,8 @@
 .ldp-cert-slider { width: 100%; height: 580px; }
 .ldp-cert-slider .swiper-slide { display: flex; align-items: center; justify-content: center; padding: 10px 10px 34px; background: #f3f4f8; }
 .ldp-cert-slider .swiper-slide img { width: auto; max-width: 100%; height: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
-.ldp-cert-slider .swiper-slide:has(img[src*="toeic"]) img { height: auto; }
+.ldp-cert-slider .swiper-slide { height: 100%; }
+.ldp-cert-slider .swiper-slide:has(img[src*="celpip"]) img { height: auto; }
 .ldp-cert-slider .swiper-pagination { bottom: 10px; }
 .ldp-cert-slider .swiper-pagination-bullet-active { background: #ff5421; }
 @media (max-width: 991px) { .ldp-cert-slider { height: 460px; } }
