@@ -4,7 +4,7 @@ export const CONTACT = {
   phone: "0866.538.942",
   phoneRaw: "0866538942",
   locations: "Hà Nội - TP.HCM - Học online toàn quốc",
-  facebook: "https://www.facebook.com/vietgeneducation",
+  facebook: "https://www.facebook.com/vietgenacademy",
   zalo: "https://zalo.me/0866538942",
   whatsapp: "https://wa.me/840866538942",
 } as const;
