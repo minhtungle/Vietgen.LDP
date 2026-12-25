@@ -155,7 +155,7 @@ export default function HomePage() {
                 <div className="vg-cert-img">
                   <CertSlider
                     slides={[
-                      { src: "/images/chung-chi/toeic-910.jpg", alt: "Chứng chỉ TOEIC 910 của học viên" },
+                      { src: "/images/chung-chi/celpip-10.jpg", alt: "Bảng điểm CELPIP-General trung bình 10 của học viên" },
                     ]}
                   />
                 </div>
